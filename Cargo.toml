@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sovereign-crypto",
+    "crates/sovereign-storage",
+]
+
+[workspace.package]
+edition = "2021"
+license = "AGPL-3.0-only"
+version = "0.1.0"
+authors = ["SovereignChat contributors"]
+repository = "https://github.com/giorgio/s0v3rn"
+
+[workspace.dependencies]
+aes-gcm = "0.10"
+argon2 = "0.5"
+bip39 = { version = "2.1", features = ["zeroize"] }
+bs58 = { version = "0.5", features = ["check"] }
+ed25519-dalek = { version = "2", features = ["zeroize"] }
+getrandom = "0.2"
+hex = "0.4"
+hkdf = "0.12"
+keyring = "3"
+rand = "0.8"
+sha2 = "0.10"
+sharks = "0.5"
+sovereign-crypto = { path = "crates/sovereign-crypto" }
+thiserror = "2"
+x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
+zeroize = { version = "1", features = ["derive"] }

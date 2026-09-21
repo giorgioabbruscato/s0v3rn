@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
+Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
+
+## [Unreleased]
+
+### Added
+
+- FEAT-005 Shamir N=5/K=3 recovery shares, guardian AEAD seal, and 24h recovery vault (TASK-005)
+- FEAT-004 BIP-39 12/24-word mnemonic export/restore via HKDF master entropy (TASK-004)
+- FEAT-003 Secure identity seal (AES-256-GCM + Argon2id PIN) and `sovereign-storage` keystore (memory + OS keyring) (TASK-003, ADR-001)
+- FEAT-002 Cryptographic identity generation in `sovereign-crypto` (`Identity::generate`, `Sov_` public IDs) (TASK-002)
+- FEAT-001 Cursor-centric ICM workspace layout (`AGENTS.md`, `CONTEXT.md`, `stages/`, `_config/`) for agent navigation (TASK-001)
+
+### Changed
+
+- TASK-001 Relocated historical specs and living doc roots from `docs/` to `_config/`
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security

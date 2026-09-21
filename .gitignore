@@ -1,0 +1,23 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Coverage / tooling
+/coverage/
+*.profraw
+*.profdata
+lcov.info
+tarpaulin-report.html
+cobertura.xml
+
+# Flutter / Node (future)
+.dart_tool/
+build/
+node_modules/
