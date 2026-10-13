@@ -1,0 +1,13 @@
+[package]
+name = "sovereign-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Wire formats and client send path for SovereignChat"
+repository.workspace = true
+
+[dependencies]
+sha2 = { workspace = true }
+sovereign-crypto = { workspace = true }
+thiserror = { workspace = true }

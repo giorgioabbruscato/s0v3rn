@@ -71,6 +71,11 @@ impl PowSolution {
         self.nonce
     }
 
+    /// Wrap a previously solved nonce for verification on the receive path.
+    pub fn from_nonce(nonce: u64) -> Self {
+        Self { nonce }
+    }
+
     /// Search for a nonce meeting the difficulty target.
     pub fn solve(challenge: &PowChallenge, difficulty: u32) -> Result<Self, CryptoError> {
         validate_difficulty(difficulty)?;
@@ -212,7 +217,9 @@ mod tests {
         let challenge = PowChallenge::new(b"nonce-api").unwrap();
         let solution = PowSolution::solve(&challenge, MIN_DIFFICULTY).unwrap();
         assert!(solution.verify(&challenge, MIN_DIFFICULTY));
-        let _ = solution.nonce();
+        let wrapped = PowSolution::from_nonce(solution.nonce());
+        assert!(wrapped.verify(&challenge, MIN_DIFFICULTY));
+        assert_eq!(wrapped.nonce(), solution.nonce());
     }
 
     #[test]

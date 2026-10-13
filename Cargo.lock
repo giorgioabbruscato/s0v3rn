@@ -542,6 +542,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sovereign-protocol"
+version = "0.1.0"
+dependencies = [
+ "sha2",
+ "sovereign-crypto",
+ "thiserror",
+]
+
+[[package]]
 name = "sovereign-storage"
 version = "0.1.0"
 dependencies = [

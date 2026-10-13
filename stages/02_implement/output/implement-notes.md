@@ -47,3 +47,9 @@
 - Created real `mobile/` Flutter app (`sovereignchat`)
 - `lib/verification/`: SafetyNumberView, StatusChip, QR payload helpers, VerificationScreen, video mockup
 - Fixture bridge only (no Dart crypto); `flutter test` green
+
+## Sprint 2 — FEAT-012 / TASK-012 (2026-10-13)
+
+- New crate `sovereign-protocol` with `MessageSender` (rate limit + PoW envelope)
+- `_config/pow-calibration.md` for Task 2.6 calibration / battery methodology notes
+- `PowSolution::from_nonce` for receive-path verify
