@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8 Done; Sprint 9.1–9.3 (FEAT-057–059) **Done**; next Task 9.4 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8–9 Done (FEAT-057–060); next Task 10.1 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -124,11 +124,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Sync completes within Phase 5 acceptance window (<30s target)
 - [x] UI for link / revoke / list linked devices
 
-### Roadmap Task 9.4: Mobile biometric + integrity gates → [FEAT-060](../features/FEAT-060-biometric-integrity.md) / [TASK-060](../tasks/TASK-060-biometric-integrity.md)
-- [ ] Biometric unlock path on supported iOS/Android devices
-- [ ] Jailbreak/root detection gates with clear UX on fail
-- [ ] PIN / secure-element fallback per Phase 5 key hierarchy
-- [ ] Evidence recorded for beta cohort ops
+### Roadmap Task 9.4: Mobile biometric + integrity gates → [FEAT-060](../features/FEAT-060-biometric-integrity.md) / [TASK-060](../tasks/TASK-060-biometric-integrity.md) **Done**
+- [x] Biometric unlock path on supported iOS/Android devices
+- [x] Jailbreak/root detection gates with clear UX on fail
+- [x] PIN / secure-element fallback per Phase 5 key hierarchy
+- [x] Evidence recorded for beta cohort ops
 
 ## Sprint 10 — Launch ops (M6 user goal)
 
@@ -142,23 +142,23 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [ ] Internal/test track uploads documented
 - [ ] Rollback / hotfix packaging path recorded
 
-### Roadmap Task 10.2: Beta cohort ops (~1,000 users)
+### Roadmap Task 10.2: Beta cohort ops (~1,000 users) → [FEAT-062](../features/FEAT-062-beta-cohort-ops.md) / [TASK-062](../tasks/TASK-062-beta-cohort-ops.md)
 - [ ] Acquisition/runbooks owning the user goal (instrumentation already in FEAT-052)
 - [ ] Support / incident triage runbook for beta
 - [ ] Capacity watch against Sprint 8 load baselines
 - [ ] Cohort health dashboard or report template (no PII)
 
-### Roadmap Task 10.3: Legal / GDPR–FADP review
+### Roadmap Task 10.3: Legal / GDPR–FADP review → [FEAT-063](../features/FEAT-063-legal-gdpr-fadp.md) / [TASK-063](../tasks/TASK-063-legal-gdpr-fadp.md)
 - [ ] Legal review against GDPR + Swiss FADP (Risk Month 16)
 - [ ] DPIA / processing records updated for self-host + hosted beta paths
 - [ ] Retention / deletion / export claims verified against product behavior
 
-### Roadmap Task 10.4: Node sponsorship / adoption program
+### Roadmap Task 10.4: Node sponsorship / adoption program → [FEAT-064](../features/FEAT-064-node-sponsorship.md) / [TASK-064](../tasks/TASK-064-node-sponsorship.md)
 - [ ] Sponsorship program materials ready (Risk mitigation)
 - [ ] Operator onboarding checklist for sponsored nodes
 - [ ] Success metrics (uptime, geographic spread) without PII
 
-### Roadmap Task 10.5: Public docs site + self-host quickstart polish
+### Roadmap Task 10.5: Public docs site + self-host quickstart polish → [FEAT-065](../features/FEAT-065-public-docs-site.md) / [TASK-065](../tasks/TASK-065-public-docs-site.md)
 - [ ] Public docs site published (architecture, threat model, self-host)
 - [ ] Self-host quickstart polished from Docker path
 - [ ] Links from launch checklist and store listings

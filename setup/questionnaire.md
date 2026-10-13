@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-059 / TASK-059 (Sprint 9 Task 9.3 — multi-device sync); FEAT-057–058 Done
-- **Next:** Sprint 9 Task 9.4 — FEAT/TASK-060 (biometric + integrity gates) — promoted Proposed
-- **Continue?** Yes — FEAT-059 Done. Soft gap #12 remains for full Tauri WebView. Next: 9.4.
+- **Last finished:** FEAT-060 / TASK-060 (Sprint 9 Task 9.4 — biometric + integrity); Sprint 9 closed
+- **Next:** Sprint 10 Task 10.1 — FEAT/TASK-061 (store packaging readiness)
+- **Continue?** Yes — Sprint 9 Done. Soft gaps: #12; FEAT-060 host plugins. Next: 10.1.

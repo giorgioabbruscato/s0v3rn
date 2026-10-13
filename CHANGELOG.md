@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-060 Mobile biometric + integrity gates with PIN/secure-element fallback; CI fixture smoke; device-lab soft gap (TASK-060)
 - FEAT-059 Multi-device sync: QR+ECDH pairing, conflict rules, &lt;30s merge smoke, link/revoke/list UI (TASK-059)
 - FEAT-058 Emergency web React + WASM client with mandatory security gate, threat deltas, local-node smoke (TASK-058)
 - FEAT-057 Tauri desktop Done: keychain path, security UX, `desktop_smoke.sh`; WebView soft gap #12 (TASK-057)
