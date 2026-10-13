@@ -152,6 +152,12 @@ impl PreKeyBundle {
         Ok(())
     }
 
+
+    /// User-facing / audit message for a verification failure (no secret material).
+    pub fn verification_failure_message(kind: &str) -> String {
+        format!("pre-key verification failed: {kind}")
+    }
+
     /// Verify all SPK signatures against the bundle identity key (Task 4.3).
     pub fn verify_signatures(&self) -> Result<(), CryptoError> {
         for spk in &self.signed_pre_keys {
@@ -193,6 +199,13 @@ mod tests {
         let id = Identity::generate().unwrap();
         assert!(PreKeyBundle::generate(&id, 0, 3).is_err());
         assert!(PreKeyBundle::generate(&id, 10, 0).is_err());
+    }
+
+    #[test]
+    fn verification_failure_message_is_safe() {
+        let msg = PreKeyBundle::verification_failure_message("mitm");
+        assert!(msg.contains("mitm"));
+        assert!(!msg.contains("Sov_"));
     }
 
     #[test]

@@ -93,3 +93,7 @@
 ## Sprint 4 — FEAT-021 / TASK-021 (2026-10-13)
 
 - `x3dh::{initiate,respond}` HKDF-SHA512 root; OPK consume; SPK-only fallback
+
+## Sprint 4 — FEAT-022 / TASK-022 (2026-10-13)
+
+- SPK verify / MITM reject / OPK used counter via PreKeyDirectory

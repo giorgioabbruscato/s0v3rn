@@ -36,11 +36,11 @@ assert_eq!(alice_session.shared_secret, bob_session.shared_secret);
 ```
 
 ### Task 4.3: Pre-Key Verification
-- [ ] Verify SPK signature with IK_B
-- [ ] Check OPK not used before (local counter)
-- [ ] Detect and reject MITM attempts
-- [ ] Show user warning on verification failure
-- [ ] Log all verification failures for audit
+- [x] Verify SPK signature with IK_B
+- [x] Check OPK not used before (local counter)
+- [x] Detect and reject MITM attempts
+- [x] Show user warning on verification failure
+- [x] Log all verification failures for audit
 
 **Acceptance Criteria:**
 - MITM attack detected and blocked
