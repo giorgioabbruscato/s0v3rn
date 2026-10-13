@@ -18,8 +18,8 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | M2 | 8 | Network Alpha | 3-hop routing works |
 | M3 | 12 | Protocol Beta | E2EE 1:1 chat working |
 | M4 | 16 | Server RC1 | Self-hostable Docker |
-| M5 | 18 | Mobile Beta | iOS + Android testable |
-| M6 | 20 | Public Launch | 1,000 beta users |
+| M5 | 18 | Mobile Beta | iOS + Android testable — **engineering Done** (FEAT-051) |
+| M6 | 20 | Public Launch | Readiness **engineering Done** (FEAT-052); ~1,000 users = ops/marketing Out |
 
 ## Sprint Structure
 
@@ -51,8 +51,8 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Band | Reality |
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
-| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–049 Done; ADR-002 Accepted; 050–052 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Not started — task lists below |
+| Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
+| Post-M6 (Sprint 8–10) | Next: FEAT-053 Task 8.1 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -68,9 +68,9 @@ Authoritative checkboxes live in [`_config/sprints/13_SPRINT_7_TASKS.md`](../spr
 | 7.6 | Live IPFS **Done** | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
 | 7.7 | Live federation **Done** | [FEAT-050](../features/FEAT-050-live-federation.md) / [TASK-050](../tasks/TASK-050-live-federation.md) |
 | 7.8 | Mobile beta M5 **Done** | [FEAT-051](../features/FEAT-051-mobile-beta-m5.md) / [TASK-051](../tasks/TASK-051-mobile-beta-m5.md) |
-| 7.9 | Public launch readiness M6 | [FEAT-052](../features/FEAT-052-public-launch-m6.md) / [TASK-052](../tasks/TASK-052-public-launch-m6.md) |
+| 7.9 | Public launch readiness M6 **Done** | [FEAT-052](../features/FEAT-052-public-launch-m6.md) / [TASK-052](../tasks/TASK-052-public-launch-m6.md) |
 
-Provisional labels below (`Roadmap Task 8.x / 9.x / 10.x`) are **not** FEAT IDs; promote to FEAT-053+ when each sprint starts.
+Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Task 8.x / 9.x / 10.x` labels promote when each task starts.
 
 ## Sprint 8 — Scale & hardening
 
@@ -78,7 +78,7 @@ Provisional labels below (`Roadmap Task 8.x / 9.x / 10.x`) are **not** FEAT IDs;
 **Phase:** Post-M6  
 **Goal:** Address load, battery, and audit cadence risks after Sprint 7 readiness
 
-### Roadmap Task 8.1: Network load test harness
+### Roadmap Task 8.1: Network load test harness → [FEAT-053](../features/FEAT-053-network-load-harness.md) / [TASK-053](../tasks/TASK-053-network-load-harness.md)
 - [ ] Harness beyond FEAT-018 unit/integration coverage (multi-peer, sustained load)
 - [ ] Measure latency p50/p95 under 3-hop routing load
 - [ ] Swarm failure / reassignment scenarios scripted and recorded

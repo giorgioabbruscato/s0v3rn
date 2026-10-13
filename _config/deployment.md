@@ -105,6 +105,16 @@ export SOVEREIGN_IPFS_LIVE=true SOVEREIGN_IPFS_API=http://127.0.0.1:5001
 - App-level TTL still applies via unpin/`delete`; Kubo pin TTL gaps are documented in verify-notes.
 - Evidence: `stages/03_verify/output/verify-notes-feat-049.md`
 
+### M6 launch readiness (FEAT-052)
+
+Engineering readiness pack (local only; no cloud prod / store upload):
+
+- Pack: `_config/m6-launch-readiness-pack.md`
+- GDPR/FADP ops: `_config/gdpr-fadp-ops.md`
+- Capacity plan: `_config/capacity-instrumentation-plan.md`
+- Evidence: `stages/03_verify/output/verify-notes-feat-052.md`
+- Human-owned: security sign-off [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7), legal copy [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8), stores [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+
 ### Live multi-node federation (FEAT-050)
 
 Outbound peer URLs (`http://` or `https://`) via `[federation].peers` / `SOVEREIGN_FEDERATION_PEERS`. Automated proof does not require Docker:

@@ -112,12 +112,12 @@ Desktop/web explicitly Out for M5
 **Layer 3:** `_config/features/FEAT-051-mobile-beta-m5.md`, `_config/tasks/TASK-051-mobile-beta-m5.md`
 
 ### Task 7.9: Public launch readiness M6 (FEAT/TASK-052)
-- [ ] Prerequisites: Tasks 7.3–7.7 (046–050) and Task 7.8 (051) Done or triage/waived with issues
-- [ ] Security sign-off or findings triage complete
-- [ ] SQLCipher + TLS + live IPFS + live federation demonstrated
-- [ ] Docker self-host path + GDPR/ops docs
-- [ ] Capacity and instrumentation plan toward roadmap ~1,000 beta users
-- [ ] Launch checklist complete (this section)
+- [x] Prerequisites: Tasks 7.3–7.7 (046–050) and Task 7.8 (051) Done or triage/waived with issues
+- [x] Security sign-off or findings triage complete
+- [x] SQLCipher + TLS + live IPFS + live federation demonstrated
+- [x] Docker self-host path + GDPR/ops docs
+- [x] Capacity and instrumentation plan toward roadmap ~1,000 beta users
+- [x] Launch checklist complete (this section)
 
 **Acceptance Criteria:**
 ```
@@ -156,12 +156,14 @@ Out: acquiring 1,000 real users (ops/marketing)
 
 ## Definition of Done
 
-- [ ] Tasks 7.1–7.7 soft gaps closed (or explicitly waived with issues)
-- [ ] Task 7.8 M5 mobile beta accepted
-- [ ] Task 7.9 M6 launch *readiness* accepted (not “1,000 users acquired”)
-- [ ] FEAT/TASK-044–052 promoted; Status values accurate
-- [ ] Architecture + documentation gates pass where code/docs changed
-- [ ] Demo: installable mobile beta + self-hosted TLS/federated node path
+- [x] Tasks 7.1–7.7 soft gaps closed (or explicitly waived with issues)
+- [x] Task 7.8 M5 mobile beta accepted
+- [x] Task 7.9 M6 launch *readiness* accepted (not “1,000 users acquired”)
+- [x] FEAT/TASK-044–052 promoted; Status values accurate
+- [x] Architecture + documentation gates pass where code/docs changed
+- [x] Demo: installable mobile beta + self-hosted TLS/federated node path
+
+**Sprint 7 closed.** Next: Sprint 8 / [FEAT-053](../features/FEAT-053-network-load-harness.md) (Roadmap Task 8.1). Human-owned residuals: [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7), [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8), [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 
 ## Blockers
 

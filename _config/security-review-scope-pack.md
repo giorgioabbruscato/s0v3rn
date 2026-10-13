@@ -57,19 +57,18 @@ Clients (review boundary, not Rust crates):
 | FEAT-044 | Device APK/iOS builds | Done (iOS host soft-gapped → CI) | verify-notes-feat-044 |
 | FEAT-045 | Camera lighting + 5-participant QA | Done with waivers | [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3), [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4) |
 | FEAT-046 | External review engagement | Pack Done; hire human-owned | [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5) |
-| FEAT-047 / ADR-002 | Native SQLCipher | Proposed | — |
-| FEAT-048 | gRPC TLS 1.3 | Proposed | — |
-| FEAT-049 | Live IPFS | Proposed | — |
-| FEAT-050 | Live federation | Proposed | — |
-| FEAT-051 / M5 | Mobile beta | Proposed (blocked on 044–045 Done ✓) | — |
-| FEAT-052 / M6 | Public launch readiness | Proposed (needs 046–050 + 051) | — |
+| FEAT-047 / ADR-002 | Native SQLCipher | Done | verify-notes-feat-047 |
+| FEAT-048 | gRPC TLS 1.3 | Done | verify-notes-feat-048 |
+| FEAT-049 | Live IPFS | Done | verify-notes-feat-049 |
+| FEAT-050 | Live federation | Done | verify-notes-feat-050 |
+| FEAT-051 / M5 | Mobile beta | Done | verify-notes-feat-051 |
+| FEAT-052 / M6 | Public launch readiness | Done (eng.); auditor human-owned | [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7), m6-launch-readiness-pack |
 
 Additional residual themes for reviewers:
 
-- Server DB currently uses portable SQLite + column AEAD (SQLCipher soft gap)
-- gRPC may be cleartext behind a future TLS terminator (document in FEAT-048)
-- Mobile Keychain/Keystore FFI backends still Phase 5 / M5 work
-- No formal external sign-off yet (this pack’s purpose)
+- Formal external sign-off still human-owned ([#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7); this pack’s purpose)
+- Mobile Rust AEAD cdylib soft gap (FEAT-051 FixtureIdentityFfi)
+- Store distribution Out of M6 ([#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9))
 
 ## 4. Suggested review depth
 
