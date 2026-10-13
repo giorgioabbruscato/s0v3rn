@@ -195,6 +195,24 @@ mod tests {
             calculate_pow_difficulty(1.0, 1.0, f64::NAN, 1.0),
             Err(CryptoError::InvalidParameter)
         ));
+        // device_factor overflows to +inf
+        assert!(matches!(
+            calculate_pow_difficulty(f64::MAX, f64::MIN_POSITIVE, 1.0, 1.0),
+            Err(CryptoError::InvalidParameter)
+        ));
+        // raw difficulty overflows to +inf (tiny device_factor)
+        assert!(matches!(
+            calculate_pow_difficulty(f64::MIN_POSITIVE, 1.0, 5.0, 1.0),
+            Err(CryptoError::InvalidParameter)
+        ));
+    }
+
+    #[test]
+    fn solution_exposes_nonce() {
+        let challenge = PowChallenge::new(b"nonce-api").unwrap();
+        let solution = PowSolution::solve(&challenge, MIN_DIFFICULTY).unwrap();
+        assert!(solution.verify(&challenge, MIN_DIFFICULTY));
+        let _ = solution.nonce();
     }
 
     #[test]
