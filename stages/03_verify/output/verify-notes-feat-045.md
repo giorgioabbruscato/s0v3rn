@@ -1,6 +1,7 @@
 # Verify notes — FEAT-045 / TASK-045
 
-**Date:** 2026-10-14
+**Date:** 2026-10-14  
+**Status:** Done (FEAT/TASK-045)
 
 ## Implementation
 
@@ -13,8 +14,8 @@
 
 | Item | Result |
 |------|--------|
-| Camera/lighting | Waived → https://github.com/giorgioabbruscato/s0v3rn/issues/1 |
-| 5-participant study | Waived → https://github.com/giorgioabbruscato/s0v3rn/issues/2 |
+| Camera/lighting | Waived → https://github.com/giorgioabbruscato/s0v3rn/issues/3 |
+| 5-participant study | Waived → https://github.com/giorgioabbruscato/s0v3rn/issues/4 |
 | Protocol | `stages/03_verify/output/manual-qa-feat-045.md` |
 
 ## Gates
