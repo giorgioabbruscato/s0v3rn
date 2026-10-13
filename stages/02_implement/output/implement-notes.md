@@ -97,3 +97,7 @@
 ## Sprint 4 — FEAT-022 / TASK-022 (2026-10-13)
 
 - SPK verify / MITM reject / OPK used counter via PreKeyDirectory
+
+## Sprint 4 — FEAT-023 / TASK-023 (2026-10-13)
+
+- `Session` root/chain KDFs; `seal_session`/`open_session` AES-GCM device-key store

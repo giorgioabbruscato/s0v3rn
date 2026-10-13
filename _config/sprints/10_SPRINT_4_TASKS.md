@@ -50,11 +50,11 @@ assert_eq!(alice_session.shared_secret, bob_session.shared_secret);
 ## Week 3: Double Ratchet
 
 ### Task 4.4: Ratchet State Management
-- [ ] Implement root key derivation
-- [ ] Implement sending chain key ratchet
-- [ ] Implement receiving chain key ratchet
-- [ ] Add message counter tracking
-- [ ] Encrypt ratchet state for local storage
+- [x] Implement root key derivation
+- [x] Implement sending chain key ratchet
+- [x] Implement receiving chain key ratchet
+- [x] Add message counter tracking
+- [x] Encrypt ratchet state for local storage
 
 **Acceptance Criteria:**
 ```rust

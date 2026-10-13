@@ -49,9 +49,11 @@ mod master;
 mod mnemonic;
 pub mod pow;
 pub mod prekey;
+pub mod ratchet;
 mod public_id;
 mod safety;
 mod seal;
+pub mod session_store;
 mod shamir;
 mod vault;
 pub mod x3dh;
@@ -69,6 +71,8 @@ pub use pow::{
     benchmark_hashes_per_sec, calculate_pow_difficulty, PowChallenge, PowSolution, BASE_DIFFICULTY,
     MAX_DIFFICULTY, MIN_DIFFICULTY,
 };
+pub use ratchet::{RatchetMessage, Session};
+pub use session_store::{open_session, seal_session};
 pub use prekey::{
     OneTimePreKey, PreKeyBundle, PreKeySecrets, SignedPreKey, DEFAULT_OPK_COUNT, DEFAULT_SPK_COUNT,
     OPK_REPLENISH_THRESHOLD,
