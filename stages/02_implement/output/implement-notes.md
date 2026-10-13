@@ -6,6 +6,7 @@
 - `sovereign-crypto`: HKDF master entropy, seal/PIN, BIP-39, Shamir N=5/K=3, guardian AEAD, recovery vault
 - `sovereign-storage`: `IdentityKeyStore`, `MemoryIdentityStore`, `OsKeyringStore` (hex password in OS keychain)
 - FEAT/TASK-006: recovery + persist integration tests, `<2s` keygen assert, secret non-leakage tests
+- FEAT/TASK-007: crate rustdoc lifecycle example, `_config/crypto-security.md`, `_config/ffi-flutter-identity.md`
 
 ## Coverage
 
@@ -14,11 +15,14 @@
 
 ## Open follow-ups
 
-- Flutter iOS Keychain / Android Keystore FFI backends for `IdentityKeyStore`
+- Flutter iOS Keychain / Android Keystore FFI backends for `IdentityKeyStore` (contract documented; no `mobile/` yet)
 - Network guardian protocol / server vault
 - Sprint 2 identity verification / anti-spam (new FEAT/TASK required)
 
-## Verify notes
+## Verify pass (2026-10-13)
 
-- TASK-006 integration/perf/security tests landed; coverage script excludes storage dilution for crypto 100% gate
-- Full Week 4 verify (including TASK-007 docs) follows in next commit
+- All TASK-001–007 Done; ran `stages/03_verify`
+- Architecture + documentation gates clean; coverage script exit 0 (crypto 100%)
+- Pre-commit skipped (no `.pre-commit-config.yaml`)
+- Notes: `stages/03_verify/output/verify-notes.md`
+- Decision: Sprint 1 Week 4 polish ready for human review / PR; no further implement ticks for FEAT-006/007

@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-007 Sprint 1.6 crypto security considerations and Flutter FFI identity contract docs (TASK-007)
 - FEAT-006 Sprint 1.5 recovery/persist integration tests, key-gen performance assert, secret non-leakage checks (TASK-006)
 - FEAT-005 Shamir N=5/K=3 recovery shares, guardian AEAD seal, and 24h recovery vault (TASK-005)
 - FEAT-004 BIP-39 12/24-word mnemonic export/restore via HKDF master entropy (TASK-004)
