@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-043 Federation protocol endpoints and Dockerfile (TASK-043)
 - FEAT-042 gRPC NodeService with four RPCs (TASK-042)
 - FEAT-041 Recovery vault API with hard 24h TTL (TASK-041)
 - FEAT-040 Swarm assignment and rotation API (TASK-040)

@@ -177,3 +177,7 @@
 ## Sprint 6 — FEAT-042 / TASK-042 (2026-10-13)
 
 - gRPC NodeService with four RPCs
+
+## Sprint 6 — FEAT-043 / TASK-043 (2026-10-13)
+
+- Federation protocol endpoints and Dockerfile

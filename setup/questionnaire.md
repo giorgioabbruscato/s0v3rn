@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-042 (Sprint 6)
-- **Next:** FEAT-043
-- **Continue?** Yes
+- **Last finished:** FEAT-043 (Sprint 6)
+- **Next:** All sprint tasks complete
+- **Continue?** No — project sprint tasks complete
