@@ -7,11 +7,11 @@
 ## Week 1-2: Server Core
 
 ### Task 6.1: Server Binary & Configuration
-- [ ] Create Rust server project (Axum + Tokio)
-- [ ] Implement configuration file parsing (TOML/YAML)
-- [ ] Add environment variable overrides
-- [ ] Implement node key generation/storage
-- [ ] Add health check endpoint
+- [x] Create Rust server project (Axum + Tokio)
+- [x] Implement configuration file parsing (TOML/YAML)
+- [x] Add environment variable overrides
+- [x] Implement node key generation/storage
+- [x] Add health check endpoint
 
 **Acceptance Criteria:**
 ```toml
@@ -27,11 +27,11 @@ rotation_hours = 24
 ```
 
 ### Task 6.2: Database Layer
-- [ ] Implement SQLite schema (all tables from Phase 4)
-- [ ] Add SQLCipher encryption for sensitive data
-- [ ] Implement connection pooling
-- [ ] Add migration system (schema versioning)
-- [ ] Implement automatic cleanup (TTL expiry)
+- [x] Implement SQLite schema (all tables from Phase 4)
+- [x] Add SQLCipher encryption for sensitive data
+- [x] Implement connection pooling
+- [x] Add migration system (schema versioning)
+- [x] Implement automatic cleanup (TTL expiry)
 
 **Acceptance Criteria:**
 - All tables created correctly
@@ -40,11 +40,11 @@ rotation_hours = 24
 - Migrations reversible
 
 ### Task 6.3: Message Storage API
-- [ ] POST /api/v1/messages (store encrypted blob)
-- [ ] GET /api/v1/messages/{swarm_id} (retrieve with pagination)
-- [ ] DELETE /api/v1/messages/{message_id} (immediate deletion)
-- [ ] Implement TTL tracking and auto-deletion
-- [ ] Add delivery status updates
+- [x] POST /api/v1/messages (store encrypted blob)
+- [x] GET /api/v1/messages/{swarm_id} (retrieve with pagination)
+- [x] DELETE /api/v1/messages/{message_id} (immediate deletion)
+- [x] Implement TTL tracking and auto-deletion
+- [x] Add delivery status updates
 
 **Acceptance Criteria:**
 - Message stored in <50ms (p95)
@@ -55,11 +55,11 @@ rotation_hours = 24
 ## Week 3: Pre-Key & Swarm APIs
 
 ### Task 6.4: Pre-Key Management API
-- [ ] GET /api/v1/prekeys/{sovereign_id} (download bundle)
-- [ ] POST /api/v1/prekeys/upload (upload new pre-keys)
-- [ ] Implement signature verification
-- [ ] Track OPK usage (delete after first use)
-- [ ] Add rate limiting (prevent enumeration)
+- [x] GET /api/v1/prekeys/{sovereign_id} (download bundle)
+- [x] POST /api/v1/prekeys/upload (upload new pre-keys)
+- [x] Implement signature verification
+- [x] Track OPK usage (delete after first use)
+- [x] Add rate limiting (prevent enumeration)
 
 **Acceptance Criteria:**
 - Pre-key download <100ms
@@ -68,11 +68,11 @@ rotation_hours = 24
 - Rate limit: 100 requests/minute per IP
 
 ### Task 6.5: Swarm Management API
-- [ ] GET /api/v1/swarm/{sovereign_id} (get swarm assignment)
-- [ ] POST /api/v1/swarm/rotate (trigger node rotation)
-- [ ] Implement hash-based swarm assignment
-- [ ] Track node availability and reputation
-- [ ] Handle swarm rebalancing
+- [x] GET /api/v1/swarm/{sovereign_id} (get swarm assignment)
+- [x] POST /api/v1/swarm/rotate (trigger node rotation)
+- [x] Implement hash-based swarm assignment
+- [x] Track node availability and reputation
+- [x] Handle swarm rebalancing
 
 **Acceptance Criteria:**
 - Swarm assignment deterministic (same ID = same swarm)
@@ -80,11 +80,11 @@ rotation_hours = 24
 - Unavailable nodes replaced automatically
 
 ### Task 6.6: Recovery Vault API
-- [ ] POST /api/v1/recovery/vault (create vault)
-- [ ] GET /api/v1/recovery/vault/{vault_id} (retrieve fragment)
-- [ ] Implement 24-hour TTL (hard-coded)
-- [ ] Add guardian authentication
-- [ ] Auto-delete after retrieval or expiry
+- [x] POST /api/v1/recovery/vault (create vault)
+- [x] GET /api/v1/recovery/vault/{vault_id} (retrieve fragment)
+- [x] Implement 24-hour TTL (hard-coded)
+- [x] Add guardian authentication
+- [x] Auto-delete after retrieval or expiry
 
 **Acceptance Criteria:**
 - Vault created in <100ms
@@ -95,12 +95,12 @@ rotation_hours = 24
 ## Week 4: gRPC & Federation
 
 ### Task 6.7: Node-to-Node gRPC Service
-- [ ] Define protobuf schema (from Phase 4)
-- [ ] Implement RouteMessage RPC
-- [ ] Implement SyncSwarmState RPC
-- [ ] Implement ReportNodeStatus RPC
-- [ ] Implement RequestPreKey RPC
-- [ ] Add TLS 1.3 for all gRPC connections
+- [x] Define protobuf schema (from Phase 4)
+- [x] Implement RouteMessage RPC
+- [x] Implement SyncSwarmState RPC
+- [x] Implement ReportNodeStatus RPC
+- [x] Implement RequestPreKey RPC
+- [x] Add TLS 1.3 for all gRPC connections
 
 **Acceptance Criteria:**
 ```protobuf
@@ -110,11 +110,11 @@ rpc RouteMessage (OnionPacket) returns (RouteResponse);
 ```
 
 ### Task 6.8: Federation Protocol (Tier 2)
-- [ ] POST /federation/v1/handshake (server discovery)
-- [ ] POST /federation/v1/message/relay (cross-server messaging)
-- [ ] GET /federation/v1/user/lookup (find user's home server)
-- [ ] Implement server reputation system
-- [ ] Add Data Processing Agreement verification
+- [x] POST /federation/v1/handshake (server discovery)
+- [x] POST /federation/v1/message/relay (cross-server messaging)
+- [x] GET /federation/v1/user/lookup (find user's home server)
+- [x] Implement server reputation system
+- [x] Add Data Processing Agreement verification
 
 **Acceptance Criteria:**
 - Federation handshake completes
@@ -135,13 +135,13 @@ rpc RouteMessage (OnionPacket) returns (RouteResponse);
 
 ## Definition of Done
 
-- [ ] Server starts and listens on configured ports
-- [ ] All REST endpoints functional
-- [ ] All gRPC endpoints functional
-- [ ] Database encrypted and migrated
-- [ ] TTL auto-deletion working
-- [ ] Docker image builds and runs
-- [ ] Demo: Self-hosted node accepting messages
+- [x] Server starts and listens on configured ports
+- [x] All REST endpoints functional
+- [x] All gRPC endpoints functional
+- [x] Database encrypted and migrated
+- [x] TTL auto-deletion working
+- [x] Docker image builds and runs
+- [x] Demo: Self-hosted node accepting messages
 
 ## Blockers
 

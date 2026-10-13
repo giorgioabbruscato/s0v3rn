@@ -1,0 +1,46 @@
+syntax = "proto3";
+package sovereign.node;
+
+service NodeService {
+  rpc RouteMessage (OnionPacket) returns (RouteResponse);
+  rpc SyncSwarmState (SwarmStateRequest) returns (SwarmStateResponse);
+  rpc ReportNodeStatus (NodeStatus) returns (StatusAck);
+  rpc RequestPreKey (PreKeyRequest) returns (PreKeyResponse);
+}
+
+message OnionPacket {
+  bytes packet = 1;
+}
+
+message RouteResponse {
+  bool accepted = 1;
+  string error = 2;
+}
+
+message SwarmStateRequest {
+  bytes sovereign_id = 1;
+}
+
+message SwarmStateResponse {
+  repeated bytes node_ids = 1;
+  uint64 epoch = 2;
+}
+
+message NodeStatus {
+  bytes node_id = 1;
+  double reputation = 2;
+  bool available = 3;
+}
+
+message StatusAck {
+  bool ok = 1;
+}
+
+message PreKeyRequest {
+  string sovereign_id = 1;
+}
+
+message PreKeyResponse {
+  bytes bundle_json = 1;
+  string error = 2;
+}

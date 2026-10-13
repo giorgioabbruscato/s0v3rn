@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-036 Server binary with TOML/env config and /health (TASK-036)
 - FEAT-035 File sharing e2e across tiers with erasure survival (TASK-035)
 - FEAT-034 Group chat e2e (5 members, 100 messages, add/remove) (TASK-034)
 - FEAT-033 File size tiers and in-memory IPFS stub with 24h TTL (TASK-033)

@@ -149,3 +149,7 @@
 ## Sprint 5 — FEAT-035 / TASK-035 (2026-10-13)
 
 - tests/files_e2e.rs
+
+## Sprint 6 — FEAT-036 / TASK-036 (2026-10-13)
+
+- Server binary with TOML/env config and /health

@@ -5,6 +5,7 @@ members = [
     "crates/sovereign-network",
     "crates/sovereign-protocol",
     "crates/sovereign-storage",
+    "server",
 ]
 
 [workspace.package]
@@ -17,6 +18,7 @@ repository = "https://github.com/giorgio/s0v3rn"
 [workspace.dependencies]
 aes-gcm = "0.10"
 argon2 = "0.5"
+axum = { version = "0.8", features = ["json"] }
 bip39 = { version = "2.1", features = ["zeroize"] }
 bs58 = { version = "0.5", features = ["check"] }
 ed25519-dalek = { version = "2", features = ["zeroize"] }
@@ -25,13 +27,26 @@ hex = "0.4"
 hkdf = "0.12"
 hmac = "0.12"
 keyring = "3"
+prost = "0.13"
 rand = "0.8"
 reed-solomon-erasure = "6"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 sha2 = "0.10"
 sharks = "0.5"
 sovereign-crypto = { path = "crates/sovereign-crypto" }
 sovereign-network = { path = "crates/sovereign-network" }
 sovereign-protocol = { path = "crates/sovereign-protocol" }
+sovereign-storage = { path = "crates/sovereign-storage" }
 thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs"] }
+toml = "0.8"
+tonic = "0.12"
+tonic-build = "0.12"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
 zeroize = { version = "1", features = ["derive"] }

@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-035
-- **Next:** Sprint 6 FEAT-036 server binary
+- **Last finished:** FEAT-036 (Sprint 6)
+- **Next:** FEAT-037
 - **Continue?** Yes

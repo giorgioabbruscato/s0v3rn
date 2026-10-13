@@ -1,0 +1,235 @@
+//! SovereignChat self-hostable node binary.
+
+mod api;
+mod config;
+mod db;
+mod grpc;
+mod state;
+
+use std::net::SocketAddr;
+use std::path::PathBuf;
+use std::time::Duration;
+
+use tracing_subscriber::EnvFilter;
+
+use crate::config::Config;
+use crate::db::Db;
+use crate::state::AppState;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    tracing_subscriber::fmt()
+        .with_env_filter(EnvFilter::from_default_env().add_directive("info".parse()?))
+        .init();
+
+    let cfg_path = std::env::args()
+        .nth(1)
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("server/config/default.toml"));
+    let config = Config::load(&cfg_path)?;
+    let db = Db::open(&config.node.data_dir, config.db_key())?;
+    let state = AppState {
+        config: std::sync::Arc::new(config.clone()),
+        db: db.clone(),
+    };
+
+    // Hourly TTL cleanup.
+    let db_cleanup = db.clone();
+    tokio::spawn(async move {
+        let mut tick = tokio::time::interval(Duration::from_secs(3600));
+        loop {
+            tick.tick().await;
+            if let Ok(n) = db_cleanup.cleanup_expired() {
+                tracing::info!(purged = n, "ttl cleanup");
+            }
+        }
+    });
+
+    let rest_addr: SocketAddr = config.node.bind_address.parse()?;
+    let grpc_addr: SocketAddr = config.node.grpc_address.parse()?;
+
+    let app = api::router(state.clone());
+    let rest = async move {
+        let listener = tokio::net::TcpListener::bind(rest_addr).await?;
+        tracing::info!(%rest_addr, "REST listening");
+        axum::serve(listener, app).await?;
+        Ok::<_, Box<dyn std::error::Error + Send + Sync>>(())
+    };
+    let grpc = async move { grpc::serve(state, grpc_addr).await };
+
+    tokio::try_join!(rest, grpc)?;
+    Ok(())
+}
+
+/// Test helper: build router with in-memory DB.
+#[cfg(test)]
+pub fn test_app() -> (axum::Router, AppState) {
+    let key = [9u8; 32];
+    let db = Db::open_memory(key).expect("db");
+    let config = Config {
+        node: config::NodeConfig {
+            id: "test-node".into(),
+            bind_address: "127.0.0.1:0".into(),
+            grpc_address: "127.0.0.1:0".into(),
+            data_dir: PathBuf::from("/tmp"),
+            db_key_hex: hex::encode(key),
+        },
+        swarm: config::SwarmConfig {
+            assignment: "hash-based".into(),
+            rotation_hours: 24,
+        },
+        federation: config::FederationConfig { enabled: true },
+    };
+    let state = AppState {
+        config: std::sync::Arc::new(config),
+        db,
+    };
+    (api::router(state.clone()), state)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::Body;
+    use axum::http::{Request, StatusCode};
+    use http_body_util::BodyExt;
+    use tower::ServiceExt;
+
+    #[tokio::test]
+    async fn health_and_message_round_trip() {
+        let (app, _) = test_app();
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/health")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+
+        let body = serde_json::json!({
+            "message_id": "m1",
+            "swarm_id": "s1",
+            "ciphertext_hex": hex::encode(b"cipher"),
+            "ttl_secs": 60
+        });
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/messages")
+                    .header("content-type", "application/json")
+                    .body(Body::from(body.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::CREATED);
+
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/api/v1/messages/by-swarm/s1")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+        let bytes = res.into_body().collect().await.unwrap().to_bytes();
+        let v: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(v.as_array().unwrap().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn prekeys_swarm_recovery_federation() {
+        let (app, _) = test_app();
+        let bundle = serde_json::json!({
+            "identity_key": "aa",
+            "signed_pre_keys": [{"id":1}]
+        });
+        let up = serde_json::json!({
+            "sovereign_id": "Sov_t",
+            "bundle": bundle,
+        });
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/prekeys/upload")
+                    .header("content-type", "application/json")
+                    .body(Body::from(up.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::CREATED);
+
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/api/v1/prekeys/Sov_t")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+
+        let dir: Vec<_> = (0..8).map(|i| format!("n{i}")).collect();
+        let rot = serde_json::json!({"sovereign_id":"Sov_t","directory":dir});
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/swarm/rotate")
+                    .header("content-type", "application/json")
+                    .body(Body::from(rot.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+
+        let vault = serde_json::json!({
+            "vault_id":"v1",
+            "fragment_hex": hex::encode(b"share"),
+            "guardian_token":"tok"
+        });
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/recovery/vault")
+                    .header("content-type", "application/json")
+                    .body(Body::from(vault.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+
+        let hs = serde_json::json!({"peer_server":"peer.example","dpa_accepted":true});
+        let res = app
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/federation/v1/handshake")
+                    .header("content-type", "application/json")
+                    .body(Body::from(hs.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+    }
+}
