@@ -141,3 +141,7 @@
 ## Sprint 5 — FEAT-033 / TASK-033 (2026-10-13)
 
 - FileTier + IpfsStub
+
+## Sprint 5 — FEAT-034 / TASK-034 (2026-10-13)
+
+- tests/group_e2e.rs
