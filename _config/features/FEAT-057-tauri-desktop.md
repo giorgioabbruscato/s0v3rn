@@ -1,7 +1,7 @@
 # FEAT-057: Tauri desktop app
 
 **ID:** FEAT-057  
-**Status:** In progress  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -12,48 +12,46 @@ Phase 5 requires a local-first desktop client (Tauri + Rust) with OS keychain pe
 
 ## Behavior
 
-Happy path: `desktop/` Tauri app builds; sealed identity persists via OS keychain (`OsKeyringStore` / ADR-001); smoke identity + 1:1 ciphertext chat against local `sovereign-node`.
+Happy path: `desktop/` ships with Rust identity/keychain helpers and security UX copy; `./scripts/desktop_smoke.sh` proves identity + 1:1 ciphertext chat against local `sovereign-node`. Full Tauri WebView GUI build is host-dependent (soft gap #12).
 
 ## Architecture
 
-- UI: Tauri webview (minimal HTML/JS; no Dart crypto)
-- Crypto: `sovereign-crypto` in Rust commands only
-- Store: `sovereign-storage::OsKeyringStore`
-- Network smoke: HTTP to local node (same as FEAT-051 chat smoke)
+- UI shell: `desktop/index.html` + `tauri.conf.json` (WebView when available)
+- Crypto/store: `sovereign-desktop` → `sovereign-crypto` + `OsKeyringStore`
+- CI/host path: `sovereign-desktop-smoke` (no WebKit required)
 
 ## Public APIs / UI Surfaces
 
-- Tauri commands: identity seal/store/load, chat health/send/fetch
-- `desktop/README.md` operate notes
+- `create_and_persist` / `restore` / `os_keychain_store` / `chat_smoke`
+- `./scripts/desktop_smoke.sh`
 
 ## Security and Privacy
 
-No PII in logs; sealed blobs only in keychain; local node only for smoke.
-
-## Configuration, Limits, and TTLs
-
-`SOVEREIGN_NODE_URL` default `http://127.0.0.1:8443`
-
-## Testing
-
-- `cargo test -p sovereign-desktop` (lib helpers)
-- Optional `cargo tauri build` when toolchain present (soft gap otherwise)
-
-## Related Documents
-
-- ADRs: ADR-001; `_config/architecture-decisions.md`
-- Tasks: TASK-057
-- Phase: `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md`
-- Roadmap Task 9.1
+Security UX warnings in UI; sealed blobs only; local node smoke; no PII logs.
 
 ## Soft gaps
 
 | Gap | Tracker |
 |-----|---------|
-| Full Tauri WebView / `tauri build` | [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) |
+| Full `tauri build` / WebView on CI | [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) |
+
+## Configuration, Limits, and TTLs
+
+`SOVEREIGN_NODE_URL` (smoke default via script: `http://127.0.0.1:18443`)
+
+## Testing
+
+- `cargo test -p sovereign-desktop`
+- `./scripts/desktop_smoke.sh`
+
+## Related Documents
+
+- ADRs: ADR-001; `_config/architecture-decisions.md`
+- Tasks: TASK-057
+- Evidence: `stages/03_verify/output/verify-notes-feat-057.md`
 
 ## How to Operate / Debug
 
-1. `cargo test -p sovereign-desktop` / `cargo run -p sovereign-desktop --bin sovereign-desktop-smoke`
-2. `cd desktop && npm install` then Tauri CLI when WebView available (#12)
+1. `./scripts/desktop_smoke.sh`
+2. Host with WebView: follow `desktop/README.md` + #12
 3. Never point smoke at production cloud

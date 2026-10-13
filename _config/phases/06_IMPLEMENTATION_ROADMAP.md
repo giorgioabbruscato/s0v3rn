@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8 Tasks 8.1–8.4 **Done**; next Sprint 9 Task 9.1 (FEAT-057) — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8 Done; Sprint 9.1 (FEAT-057) **Done**; next Task 9.2 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -106,11 +106,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 **Phase:** 5 (Clients) — detail in [`05_PHASE_5_CLIENT_SYSTEMS.md`](05_PHASE_5_CLIENT_SYSTEMS.md)  
 **Goal:** Desktop, emergency web, multi-device sync, and mobile hardening gates
 
-### Roadmap Task 9.1: Tauri desktop app → [FEAT-057](../features/FEAT-057-tauri-desktop.md) / [TASK-057](../tasks/TASK-057-tauri-desktop.md)
-- [ ] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
-- [ ] OS keychain for sealed identity material
-- [ ] Security UX consistent with mobile threat model
-- [ ] Smoke: identity + 1:1 chat against test node
+### Roadmap Task 9.1: Tauri desktop app → [FEAT-057](../features/FEAT-057-tauri-desktop.md) / [TASK-057](../tasks/TASK-057-tauri-desktop.md) **Done**
+- [x] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
+- [x] OS keychain for sealed identity material
+- [x] Security UX consistent with mobile threat model
+- [x] Smoke: identity + 1:1 chat against test node
 
 ### Roadmap Task 9.2: React + WASM emergency web client
 - [ ] Ship `web/` React + WASM emergency client
@@ -118,7 +118,7 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [ ] Document threat model deltas vs native clients
 - [ ] Smoke path against test node; no PII in client logs
 
-### Roadmap Task 9.3: Multi-device sync (Phase 5.4)
+### Roadmap Task 9.3: Multi-device sync (Phase 5.4) → [FEAT-059](../features/FEAT-059-multi-device-sync.md) / [TASK-059](../tasks/TASK-059-multi-device-sync.md)
 - [ ] QR link + ECDH channel for device pairing
 - [ ] Conflict rules implemented and documented
 - [ ] Sync completes within Phase 5 acceptance window (<30s target)

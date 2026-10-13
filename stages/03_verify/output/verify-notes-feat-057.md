@@ -1,26 +1,24 @@
-# Verify notes — FEAT-057 / TASK-057 (Tauri desktop) — scaffold
+# Verify notes — FEAT-057 / TASK-057 (Tauri desktop)
 
 **Date:** 2026-10-14  
-**Status:** In progress (scaffold)
+**Status:** Done
 
 ## Landed
 
-- Workspace member `desktop` / `sovereign-desktop`
-- Identity seal/persist/restore helpers + `OsKeyringStore` path
-- CLI smoke `sovereign-desktop-smoke`
-- UI shell `index.html` + `tauri.conf.json` + icons
+- `sovereign-desktop` keychain helpers + security UX in `desktop/index.html`
+- `./scripts/desktop_smoke.sh` — unit tests + identity/chat vs local node
+- Tauri conf/icons scaffold; full WebView build soft-gapped
 
 ## Tests
 
 ```text
-cargo test -p sovereign-desktop → ok
-cargo run -p sovereign-desktop --bin sovereign-desktop-smoke → OK (chat SKIP if no node)
+./scripts/desktop_smoke.sh → OK
 ```
 
-## Soft gap
+## Waiver / soft gap
 
-Full Tauri WebView build: [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)
+[#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) — full `tauri build` / WebView on CI/host without WebKit. Host/CI path is Rust smoke (Done criteria met with explicit gap).
 
 ## Gates
 
-Pending FEAT-056 commit; architecture/docs checked with 057 files.
+- architecture + documentation — PASS

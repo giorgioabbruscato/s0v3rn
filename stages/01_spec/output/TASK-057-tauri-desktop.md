@@ -3,7 +3,7 @@
 **ID:** TASK-057  
 **Feature:** FEAT-057  
 **Sprint:** Sprint 9  
-**Status:** In progress  
+**Status:** Done  
 
 ## Goal
 
@@ -11,37 +11,38 @@ Scaffold/ship `desktop/` Tauri + Rust with OS keychain identity and local-node c
 
 ## Acceptance Criteria
 
-- [ ] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
-- [ ] OS keychain for sealed identity material
-- [ ] Security UX consistent with mobile threat model
-- [ ] Smoke: identity + 1:1 chat against test node
-- [ ] FEAT/TASK-057 Done; CHANGELOG cites FEAT-057
+- [x] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
+- [x] OS keychain for sealed identity material (`OsKeyringStore` path)
+- [x] Security UX consistent with mobile threat model
+- [x] Smoke: identity + 1:1 chat against test node (`desktop_smoke.sh`)
+- [x] FEAT/TASK-057 Done; CHANGELOG cites FEAT-057
+- [x] Soft gap #12 documented for full WebView build
 
 ## Scope
 
-**In:** desktop scaffold, keychain wiring, smoke  
+**In:** desktop scaffold, keychain wiring, smoke, security UX  
 **Out:** store upload; full Phase 5 group/file UX
 
 ## Files and Crates
 
-`desktop/`, `sovereign-crypto`, `sovereign-storage`
+`desktop/`, `scripts/desktop_smoke.sh`
 
 ## Implementation Notes
 
-Prefer workspace member `sovereign-desktop` (src-tauri). Soft-gap full `tauri build` if WebKit/CI missing — document host path.
+CI uses Rust smoke; Tauri WebView is host soft gap #12.
 
 ## Test Plan
 
-- Unit tests for store/smoke helpers
-- Manual tauri dev when available
+- `./scripts/desktop_smoke.sh`
+- Gates pass
 
 ## Documentation Updates
 
-- Roadmap Task 9.1
-- CHANGELOG on Done
+- Roadmap Task 9.1 boxes
+- CHANGELOG; questionnaire → 058
 
 ## Definition of Done
 
-- [ ] Code + tests
-- [ ] Docs; gates pass
-- [ ] CHANGELOG cites FEAT-057
+- [x] Code + tests
+- [x] Docs; gates pass
+- [x] CHANGELOG cites FEAT-057

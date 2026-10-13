@@ -10,6 +10,7 @@
         font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
         --ink: #14231c;
         --leaf: #1b5e4b;
+        --warn: #6b3a1a;
         --mist: #e8f0ec;
       }
       body {
@@ -19,20 +20,22 @@
         color: var(--ink);
       }
       main {
-        max-width: 28rem;
+        max-width: 32rem;
         margin: 0 auto;
-        padding: 3rem 1.25rem;
+        padding: 2.5rem 1.25rem;
       }
       h1 {
         font-size: 2rem;
         font-weight: 600;
-        letter-spacing: -0.02em;
         color: var(--leaf);
         margin: 0 0 0.5rem;
       }
-      p {
-        margin: 0 0 1.25rem;
-        line-height: 1.45;
+      .warn {
+        border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+        background: #f7efe6;
+        color: var(--warn);
+        padding: 0.9rem 1rem;
+        margin: 1rem 0 1.25rem;
       }
       .panel {
         background: color-mix(in srgb, white 70%, var(--mist));
@@ -40,21 +43,32 @@
         padding: 1rem 1.1rem;
       }
       code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-family: ui-monospace, Menlo, monospace;
         font-size: 0.85em;
+      }
+      ul {
+        padding-left: 1.1rem;
       }
     </style>
   </head>
   <body>
     <main>
       <h1>SovereignChat</h1>
-      <p>Desktop beta shell (FEAT-057). Crypto and keychain stay in Rust.</p>
+      <p>Desktop client (FEAT-057). Cryptography and keychain access run in Rust only.</p>
+      <div class="warn" role="note">
+        <strong>Security UX (aligned with mobile):</strong>
+        <ul>
+          <li>Identity private material is sealed; OS keychain holds opaque blobs only.</li>
+          <li>Never enter a recovery phrase into chat or screenshots.</li>
+          <li>Point smoke only at a local <code>sovereign-node</code> — not production cloud.</li>
+          <li>Full Tauri WebView build is host-dependent (soft gap #12); CI uses Rust smoke.</li>
+        </ul>
+      </div>
       <div class="panel">
-        <p>
-          Run smoke:
-          <code>cargo run -p sovereign-desktop --bin sovereign-desktop-smoke</code>
-        </p>
-        <p>Tauri webview wiring: see <code>desktop/README.md</code> (host WebView soft gap on CI).</p>
+        <p>Identity + chat smoke (host/CI path):</p>
+        <p><code>./scripts/desktop_smoke.sh</code></p>
+        <p>Or: <code>cargo run -p sovereign-desktop --bin sovereign-desktop-smoke</code></p>
+        <p>Production persist path: <code>OsKeyringStore</code> via <code>os_keychain_store()</code>.</p>
       </div>
     </main>
   </body>
