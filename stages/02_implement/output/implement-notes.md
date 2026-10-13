@@ -145,3 +145,7 @@
 ## Sprint 5 — FEAT-034 / TASK-034 (2026-10-13)
 
 - tests/group_e2e.rs
+
+## Sprint 5 — FEAT-035 / TASK-035 (2026-10-13)
+
+- tests/files_e2e.rs
