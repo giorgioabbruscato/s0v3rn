@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-058 Emergency web React + WASM client with mandatory security gate, threat deltas, local-node smoke (TASK-058)
 - FEAT-057 Tauri desktop Done: keychain path, security UX, `desktop_smoke.sh`; WebView soft gap #12 (TASK-057)
 - FEAT-056 External-review finding burn-down: triage #3–#11 with risk acceptance and sprint ownership (TASK-056)
 - FEAT-055 Quarterly security audit cadence process, calendar template, and findings intake path (TASK-055)

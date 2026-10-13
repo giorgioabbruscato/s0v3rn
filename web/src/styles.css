@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  font-family: "Source Serif 4", "Iowan Old Style", Palatino, serif;
+  --ink: #1a1410;
+  --warn-bg: #2a1810;
+  --warn-fg: #f3e6d8;
+  --accent: #c45c26;
+  --panel: #f4efe8;
+  --line: #c9b8a6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 0%, #efe4d4 0%, transparent 50%),
+    linear-gradient(165deg, #f7f1e8 0%, #e4d5c3 55%, #d2c0aa 100%);
+  color: var(--ink);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.gate-card {
+  max-width: 36rem;
+  width: 100%;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  padding: 1.75rem 1.5rem;
+  border: 1px solid #5a3a28;
+}
+
+.gate-card h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+
+.gate-card ul {
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 1.15rem;
+  line-height: 1.45;
+}
+
+.gate-card button {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: #fff8f2;
+  font: inherit;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.shell {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.shell h1 {
+  margin: 0 0 0.35rem;
+  color: #5c2f16;
+}
+
+.banner {
+  border: 1px solid var(--line);
+  background: #fff7ef;
+  padding: 0.75rem 0.9rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, white 55%, var(--panel));
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  display: block;
+  margin: 0.5rem 0 0.25rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  font: inherit;
+}
+
+button.primary {
+  margin-top: 0.75rem;
+  appearance: none;
+  border: 0;
+  background: #5c2f16;
+  color: #fff8f2;
+  font: inherit;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.status {
+  margin-top: 0.75rem;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.85rem;
+}
