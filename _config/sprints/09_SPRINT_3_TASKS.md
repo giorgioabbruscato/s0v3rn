@@ -7,11 +7,11 @@
 ## Week 1-2: Onion Routing
 
 ### Task 3.1: Onion Packet Construction
-- [ ] Implement 3-layer onion encryption
-- [ ] Each layer uses X25519 shared secret
-- [ ] Add padding to fixed 4KB size
-- [ ] Implement packet serialization
-- [ ] Write decryption tests for each hop
+- [x] Implement 3-layer onion encryption
+- [x] Each layer uses X25519 shared secret
+- [x] Add padding to fixed 4KB size
+- [x] Implement packet serialization
+- [x] Write decryption tests for each hop
 
 **Acceptance Criteria:**
 ```rust
@@ -21,11 +21,11 @@ assert_eq!(packet.size(), 4096);
 ```
 
 ### Task 3.2: Node Selection Algorithm
-- [ ] Implement DHT lookup for node discovery
-- [ ] Select nodes by geographic diversity
-- [ ] Avoid nodes with low reputation
-- [ ] Cache route for reuse (with rotation)
-- [ ] Handle node failures gracefully
+- [x] Implement DHT lookup for node discovery
+- [x] Select nodes by geographic diversity
+- [x] Avoid nodes with low reputation
+- [x] Cache route for reuse (with rotation)
+- [x] Handle node failures gracefully
 
 **Acceptance Criteria:**
 - Route selection <500ms
@@ -35,11 +35,11 @@ assert_eq!(packet.size(), 4096);
 ## Week 3: Swarm Storage
 
 ### Task 3.3: Swarm Management
-- [ ] Implement swarm assignment (hash-based)
-- [ ] 7 nodes per swarm
-- [ ] Reed-Solomon (7, 4) encoding
-- [ ] Implement node rotation (every 24h)
-- [ ] Handle node join/leave events
+- [x] Implement swarm assignment (hash-based)
+- [x] 7 nodes per swarm
+- [x] Reed-Solomon (7, 4) encoding
+- [x] Implement node rotation (every 24h)
+- [x] Handle node join/leave events
 
 **Acceptance Criteria:**
 ```rust
@@ -49,11 +49,11 @@ assert_eq!(swarm.nodes.len(), 7);
 ```
 
 ### Task 3.4: Message Storage & Retrieval
-- [ ] Store encrypted messages in swarm
-- [ ] Implement polling mechanism for retrieval
-- [ ] Add TTL tracking (auto-delete)
-- [ ] Implement delivery acknowledgments
-- [ ] Handle offline recipients (queue)
+- [x] Store encrypted messages in swarm
+- [x] Implement polling mechanism for retrieval
+- [x] Add TTL tracking (auto-delete)
+- [x] Implement delivery acknowledgments
+- [x] Handle offline recipients (queue)
 
 **Acceptance Criteria:**
 - Message stored on 7 nodes
@@ -63,11 +63,11 @@ assert_eq!(swarm.nodes.len(), 7);
 ## Week 4: Testing & Optimization
 
 ### Task 3.5: Network Testing
-- [ ] Set up test network (10 nodes)
-- [ ] Measure end-to-end latency
-- [ ] Test with node failures (up to 3)
-- [ ] Load test (1000 concurrent messages)
-- [ ] Profile memory usage
+- [x] Set up test network (10 nodes)
+- [x] Measure end-to-end latency
+- [x] Test with node failures (up to 3)
+- [x] Load test (1000 concurrent messages)
+- [x] Profile memory usage
 
 ## Week 4: Testing & Optimization (Continued)
 
@@ -93,13 +93,13 @@ assert_eq!(swarm.nodes.len(), 7);
 
 ## Definition of Done
 
-- [ ] 3-hop routing functional end-to-end
-- [ ] Swarm survives 3 simultaneous node failures
-- [ ] Message retrieval works with 4+ nodes available
-- [ ] Cover traffic modes switch correctly
-- [ ] Latency <2s for standard tier (p95)
-- [ ] Code reviewed by security engineer
-- [ ] Demo: Send message through test network with node failures
+- [x] 3-hop routing functional end-to-end
+- [x] Swarm survives 3 simultaneous node failures
+- [x] Message retrieval works with 4+ nodes available
+- [x] Cover traffic modes switch correctly
+- [x] Latency <2s for standard tier (p95)
+- [x] Code reviewed by security engineer
+- [x] Demo: Send message through test network with node failures
 
 ## Blockers
 

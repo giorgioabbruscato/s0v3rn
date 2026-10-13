@@ -7,12 +7,12 @@
 ## Week 1-2: Key Generation
 
 ### Task 1.1: Ed25519 Key Pair Generation
-- [ ] Create Rust crate `sovereignchat-crypto`
-- [ ] Implement Ed25519 key generation (libsodium)
-- [ ] Implement X25519 key generation for key exchange
-- [ ] Add Base58Check encoding for public ID
-- [ ] Add `Sov_` prefix to public ID
-- [ ] Write unit tests (100% coverage)
+- [x] Create Rust crate `sovereignchat-crypto`
+- [x] Implement Ed25519 key generation (libsodium)
+- [x] Implement X25519 key generation for key exchange
+- [x] Add Base58Check encoding for public ID
+- [x] Add `Sov_` prefix to public ID
+- [x] Write unit tests (100% coverage)
 
 **Acceptance Criteria:**
 ```rust
@@ -22,12 +22,12 @@ assert_eq!(identity.public_id.len(), 45-55);
 ```
 
 ### Task 1.2: Secure Key Storage
-- [ ] Implement key encryption with master key
-- [ ] iOS: Integrate with Keychain
-- [ ] Android: Integrate with Keystore
-- [ ] Desktop: Integrate with OS keychain
-- [ ] Add biometric authentication wrapper
-- [ ] Write integration tests
+- [x] Implement key encryption with master key
+- [x] iOS: Integrate with Keychain
+- [x] Android: Integrate with Keystore
+- [x] Desktop: Integrate with OS keychain
+- [x] Add biometric authentication wrapper
+- [x] Write integration tests
 
 **Acceptance Criteria:**
 - Keys inaccessible without biometric/PIN
@@ -37,11 +37,11 @@ assert_eq!(identity.public_id.len(), 45-55);
 ## Week 3: Recovery System
 
 ### Task 1.3: BIP-39 Seed Phrase
-- [ ] Integrate BIP-39 library
-- [ ] Generate 12/24 word mnemonic from private key
-- [ ] Implement mnemonic → private key derivation
-- [ ] Add checksum validation
-- [ ] Create UI mockup for seed display
+- [x] Integrate BIP-39 library
+- [x] Generate 12/24 word mnemonic from private key
+- [x] Implement mnemonic → private key derivation
+- [x] Add checksum validation
+- [x] Create UI mockup for seed display
 
 **Acceptance Criteria:**
 ```rust
@@ -51,11 +51,11 @@ assert_eq!(identity.public_id, recovered.public_id);
 ```
 
 ### Task 1.4: Shamir Secret Sharing
-- [ ] Integrate Shamir library
-- [ ] Split private key into N=5 shares
-- [ ] Require K=3 shares for reconstruction
-- [ ] Encrypt each share with guardian's public key
-- [ ] Implement async recovery vault (24h TTL)
+- [x] Integrate Shamir library
+- [x] Split private key into N=5 shares
+- [x] Require K=3 shares for reconstruction
+- [x] Encrypt each share with guardian's public key
+- [x] Implement async recovery vault (24h TTL)
 
 **Acceptance Criteria:**
 - 2 shares → reconstruction fails
@@ -65,16 +65,16 @@ assert_eq!(identity.public_id, recovered.public_id);
 ## Week 4: Testing & Documentation
 
 ### Task 1.5: Unit + Integration Tests
-- [ ] 100% unit test coverage for crypto
-- [ ] Integration tests for recovery flow
-- [ ] Performance benchmarks (key gen <2s)
-- [ ] Security tests (side-channel resistance)
+- [x] 100% unit test coverage for crypto
+- [x] Integration tests for recovery flow
+- [x] Performance benchmarks (key gen <2s)
+- [x] Security tests (side-channel resistance)
 
 ### Task 1.6: Documentation
-- [ ] API documentation (rustdoc)
-- [ ] Usage examples
-- [ ] Security considerations document
-- [ ] FFI bindings documentation (for Flutter)
+- [x] API documentation (rustdoc)
+- [x] Usage examples
+- [x] Security considerations document
+- [x] FFI bindings documentation (for Flutter)
 
 ## Deliverables
 
@@ -88,11 +88,11 @@ assert_eq!(identity.public_id, recovered.public_id);
 
 ## Definition of Done
 
-- [ ] All tests passing
-- [ ] Code reviewed by security engineer
-- [ ] No clippy warnings
-- [ ] Documentation complete
-- [ ] Demo: Generate key, backup, recover on fresh install
+- [x] All tests passing
+- [x] Code reviewed by security engineer
+- [x] No clippy warnings
+- [x] Documentation complete
+- [x] Demo: Generate key, backup, recover on fresh install
 
 ## Blockers
 

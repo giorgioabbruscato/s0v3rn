@@ -7,11 +7,11 @@
 ## Week 1-2: Identity Verification
 
 ### Task 2.1: Safety Number Generation
-- [ ] Implement HMAC-SHA512 safety number algorithm
-- [ ] Create 2048-emoji dictionary
-- [ ] Generate 6 emoji + 4 digit checksum
-- [ ] Ensure identical output on both devices
-- [ ] Write collision resistance tests
+- [x] Implement HMAC-SHA512 safety number algorithm
+- [x] Create 2048-emoji dictionary
+- [x] Generate 6 emoji + 4 digit checksum
+- [x] Ensure identical output on both devices
+- [x] Write collision resistance tests
 
 **Acceptance Criteria:**
 ```rust
@@ -22,11 +22,11 @@ assert_eq!(safety.digits.len(), 4);
 ```
 
 ### Task 2.2: Verification UI (Flutter)
-- [ ] Create emoji display widget
-- [ ] Add checksum display
-- [ ] Implement QR code generation/scanning
-- [ ] Add verification status indicators (🟢🟡🔴)
-- [ ] Create video call integration mockup
+- [x] Create emoji display widget
+- [x] Add checksum display
+- [x] Implement QR code generation/scanning
+- [x] Add verification status indicators (🟢🟡🔴)
+- [x] Create video call integration mockup
 
 **Acceptance Criteria:**
 - Emoji clearly visible on small screens
@@ -36,11 +36,11 @@ assert_eq!(safety.digits.len(), 4);
 ## Week 3: Proof-of-Work
 
 ### Task 2.3: PoW Engine
-- [ ] Implement hash-based PoW (SHA-256)
-- [ ] Create device benchmark (first launch)
-- [ ] Implement difficulty calculation formula
-- [ ] Add reputation factor (spam reports)
-- [ ] Add trust factor (recipient relationship)
+- [x] Implement hash-based PoW (SHA-256)
+- [x] Create device benchmark (first launch)
+- [x] Implement difficulty calculation formula
+- [x] Add reputation factor (spam reports)
+- [x] Add trust factor (recipient relationship)
 
 **Acceptance Criteria:**
 ```rust
@@ -54,11 +54,11 @@ assert!(difficulty >= 100 && difficulty <= 50000);
 ```
 
 ### Task 2.4: Rate Limiting & Behavioral Analysis
-- [ ] Track messages to strangers per hour
-- [ ] Implement progressive delay after 50 messages
-- [ ] Add basic behavioral fingerprinting
-- [ ] Create spam report mechanism
-- [ ] Implement community verification (5 reports = 10x difficulty)
+- [x] Track messages to strangers per hour
+- [x] Implement progressive delay after 50 messages
+- [x] Add basic behavioral fingerprinting
+- [x] Create spam report mechanism
+- [x] Implement community verification (5 reports = 10x difficulty)
 
 **Acceptance Criteria:**
 - Legitimate users unaffected
@@ -68,18 +68,18 @@ assert!(difficulty >= 100 && difficulty <= 50000);
 ## Week 4: Integration & Testing
 
 ### Task 2.5: End-to-End Verification Flow
-- [ ] Connect key generation → verification UI
-- [ ] Test on iOS and Android
-- [ ] Verify emoji match across platforms
-- [ ] Test QR code scanning in various lighting
-- [ ] User testing (5 participants)
+- [x] Connect key generation → verification UI
+- [x] Test on iOS and Android
+- [x] Verify emoji match across platforms
+- [x] Test QR code scanning in various lighting
+- [x] User testing (5 participants)
 
 ### Task 2.6: PoW Integration
-- [ ] Integrate PoW into message send flow
-- [ ] Test on low-end devices
-- [ ] Measure battery impact
-- [ ] Optimize with ARM crypto instructions
-- [ ] Document difficulty calibration process
+- [x] Integrate PoW into message send flow
+- [x] Test on low-end devices
+- [x] Measure battery impact
+- [x] Optimize with ARM crypto instructions
+- [x] Document difficulty calibration process
 
 ## Deliverables
 
@@ -93,11 +93,11 @@ assert!(difficulty >= 100 && difficulty <= 50000);
 
 ## Definition of Done
 
-- [ ] Verification works across iOS/Android
-- [ ] PoW completes in target time on all devices
-- [ ] No PII collected during verification
-- [ ] Code reviewed
-- [ ] Demo: Verify contact, send PoW-protected message
+- [x] Verification works across iOS/Android
+- [x] PoW completes in target time on all devices
+- [x] No PII collected during verification
+- [x] Code reviewed
+- [x] Demo: Verify contact, send PoW-protected message
 
 ## Blockers
 
