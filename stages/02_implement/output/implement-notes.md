@@ -157,3 +157,7 @@
 ## Sprint 6 — FEAT-037 / TASK-037 (2026-10-13)
 
 - SQLite DB layer with migrations and sealed columns
+
+## Sprint 6 — FEAT-038 / TASK-038 (2026-10-13)
+
+- Message store/retrieve/delete REST endpoints
