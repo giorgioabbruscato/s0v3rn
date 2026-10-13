@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SovereignChat Desktop</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        --ink: #14231c;
+        --leaf: #1b5e4b;
+        --mist: #e8f0ec;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(160deg, #f3f7f5 0%, #dfece6 45%, #c5d9cf 100%);
+        color: var(--ink);
+      }
+      main {
+        max-width: 28rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--leaf);
+        margin: 0 0 0.5rem;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        line-height: 1.45;
+      }
+      .panel {
+        background: color-mix(in srgb, white 70%, var(--mist));
+        border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent);
+        padding: 1rem 1.1rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SovereignChat</h1>
+      <p>Desktop beta shell (FEAT-057). Crypto and keychain stay in Rust.</p>
+      <div class="panel">
+        <p>
+          Run smoke:
+          <code>cargo run -p sovereign-desktop --bin sovereign-desktop-smoke</code>
+        </p>
+        <p>Tauri webview wiring: see <code>desktop/README.md</code> (host WebView soft gap on CI).</p>
+      </div>
+    </main>
+  </body>
+</html>

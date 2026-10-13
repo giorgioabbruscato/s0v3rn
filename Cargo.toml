@@ -6,6 +6,7 @@ members = [
     "crates/sovereign-protocol",
     "crates/sovereign-storage",
     "server",
+    "desktop",
 ]
 
 [workspace.package]

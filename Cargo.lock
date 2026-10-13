@@ -2039,6 +2039,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sovereign-desktop"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sovereign-crypto",
+ "sovereign-storage",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "sovereign-network"
 version = "0.1.0"
 dependencies = [

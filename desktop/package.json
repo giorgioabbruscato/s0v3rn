@@ -1,0 +1,13 @@
+{
+  "name": "sovereignchat-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SovereignChat Tauri desktop shell (FEAT-057)",
+  "scripts": {
+    "tauri": "tauri",
+    "smoke": "cargo run -p sovereign-desktop --bin sovereign-desktop-smoke"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.2"
+  }
+}
