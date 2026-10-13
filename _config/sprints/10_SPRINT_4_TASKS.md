@@ -65,11 +65,11 @@ let message_key = session.ratchet_send();
 ```
 
 ### Task 4.5: Message Encryption/Decryption
-- [ ] Encrypt message with AES-256-GCM
-- [ ] Include message key index in header
-- [ ] Decrypt and verify MAC on receive
-- [ ] Handle out-of-order messages (buffer)
-- [ ] Implement message key caching (for reordering)
+- [x] Encrypt message with AES-256-GCM
+- [x] Include message key index in header
+- [x] Decrypt and verify MAC on receive
+- [x] Handle out-of-order messages (buffer)
+- [x] Implement message key caching (for reordering)
 
 **Acceptance Criteria:**
 - Message encryption <50ms

@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-024 Ratchet AES-GCM seal/open with out-of-order buffering (TASK-024)
 - FEAT-023 Double Ratchet state management and encrypted session store (TASK-023)
 - FEAT-022 Pre-key SPK verification and MITM rejection (TASK-022)
 - FEAT-021 X3DH handshake with OPK fallback and matched shared secrets (TASK-021)

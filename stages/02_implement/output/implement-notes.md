@@ -101,3 +101,7 @@
 ## Sprint 4 — FEAT-023 / TASK-023 (2026-10-13)
 
 - `Session` root/chain KDFs; `seal_session`/`open_session` AES-GCM device-key store
+
+## Sprint 4 — FEAT-024 / TASK-024 (2026-10-13)
+
+- `Session::seal`/`open` AES-256-GCM; skip buffer to MAX_SKIP=1000
