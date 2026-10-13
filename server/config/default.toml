@@ -20,3 +20,10 @@ rotation_hours = 24
 
 [federation]
 enabled = true
+
+# FEAT-049: Large-tier IPFS. Default stub; set live=true + api_url for Kubo.
+# Env: SOVEREIGN_IPFS_LIVE, SOVEREIGN_IPFS_API
+# Compose: docker compose -f docker-compose.ipfs.yml up -d
+[ipfs]
+live = false
+api_url = "http://127.0.0.1:5001"

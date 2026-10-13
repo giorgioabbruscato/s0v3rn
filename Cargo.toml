@@ -30,6 +30,7 @@ keyring = "3"
 prost = "0.13"
 rand = "0.8"
 reed-solomon-erasure = "6"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "multipart", "rustls-tls"] }
 # FEAT-047 / ADR-002: SQLCipher-compatible encryption at rest (vendored OpenSSL for portable CI).
 rusqlite = { version = "0.32", features = ["bundled-sqlcipher-vendored-openssl"] }
 serde = { version = "1", features = ["derive"] }

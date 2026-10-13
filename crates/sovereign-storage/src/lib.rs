@@ -14,7 +14,7 @@ mod memory;
 mod os_keyring;
 
 pub use error::StorageError;
-pub use ipfs::{IpfsStub, DEFAULT_FILE_TTL};
+pub use ipfs::{IpfsStore, IpfsStub, LiveIpfsClient, DEFAULT_FILE_TTL};
 pub use keystore::IdentityKeyStore;
 pub use local_db::{client_local_db_policy, ClientLocalDbPolicy};
 pub use memory::MemoryIdentityStore;

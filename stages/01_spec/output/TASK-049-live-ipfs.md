@@ -3,7 +3,7 @@
 **ID:** TASK-049  
 **Feature:** FEAT-049  
 **Sprint:** Sprint 7  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,12 +13,12 @@ Replace the IPFS stub-only Large-tier path with a configurable live Kubo/HTTP AP
 
 ## Acceptance Criteria
 
-- [ ] Configurable live IPFS HTTP API peer (TOML/env)
-- [ ] Large-tier upload/fetch works against live peer
-- [ ] Integration test against local daemon or documented compose service
-- [ ] Stub retained for offline unit tests
-- [ ] Timeouts/errors safe; no PII/plaintext in logs
-- [ ] FEAT/TASK-049 ready for promote after review
+- [x] Configurable live IPFS HTTP API peer (TOML/env)
+- [x] Large-tier upload/fetch works against live peer
+- [x] Integration test against local daemon or documented compose service
+- [x] Stub retained for offline unit tests
+- [x] Timeouts/errors safe; no PII/plaintext in logs
+- [x] FEAT/TASK-049 ready for promote after review
 
 ## Scope
 
@@ -56,10 +56,10 @@ Keep FEAT-033 tier/TTL semantics. Prefer Kubo HTTP API. Document CI optional job
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

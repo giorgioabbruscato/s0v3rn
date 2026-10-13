@@ -70,9 +70,9 @@
 **Maps to:** FEAT-048 / TASK-048 (`grpc-tls13`)
 
 ### Task 7.6: Live IPFS (FEAT/TASK-049)
-- [ ] Replace IPFS stub CID path with configurable live Kubo/HTTP API peer
-- [ ] Large-tier upload/fetch integration test against local daemon or documented compose service
-- [ ] No PII in IPFS-related logs
+- [x] Replace IPFS stub CID path with configurable live Kubo/HTTP API peer
+- [x] Large-tier upload/fetch integration test against local daemon or documented compose service
+- [x] No PII in IPFS-related logs
 
 **Acceptance Criteria:**
 - Live peer configurable; integration evidence linked

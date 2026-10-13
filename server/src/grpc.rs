@@ -188,6 +188,7 @@ mod tls_tests {
                 rotation_hours: 24,
             },
             federation: FederationConfig { enabled: true },
+            ipfs: crate::config::IpfsConfig::default(),
         };
         AppState {
             config: Arc::new(config),

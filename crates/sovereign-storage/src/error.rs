@@ -20,4 +20,16 @@ pub enum StorageError {
     /// Caller supplied an invalid argument.
     #[error("invalid storage parameter")]
     InvalidParameter,
+
+    /// Live IPFS HTTP API peer unreachable or connection failed.
+    #[error("ipfs peer unreachable")]
+    IpfsUnreachable,
+
+    /// Live IPFS request timed out.
+    #[error("ipfs request timed out")]
+    IpfsTimeout,
+
+    /// Live IPFS returned an unexpected status or body (no payload logged).
+    #[error("ipfs unexpected response")]
+    IpfsUnexpectedResponse,
 }

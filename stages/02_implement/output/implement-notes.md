@@ -214,3 +214,8 @@
 
 - tonic/rustls TLS on gRPC; compose overlay; `grpc::tls_tests` smoke
 - deployment.md TLS 1.3 checklist closed; Task 7.5 Done
+
+## Sprint 7 — FEAT-049 / TASK-049 (2026-10-14)
+
+- LiveIpfsClient + IpfsStore; docker-compose.ipfs.yml; skippable live_ipfs test
+- Task 7.6 Done; FEAT/TASK-049 Status Done

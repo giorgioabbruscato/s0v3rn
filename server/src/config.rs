@@ -18,6 +18,29 @@ pub struct Config {
     /// Federation section.
     #[serde(default)]
     pub federation: FederationConfig,
+    /// Large-tier IPFS backend (FEAT-049).
+    #[serde(default)]
+    pub ipfs: IpfsConfig,
+}
+
+/// `[ipfs]` — stub (default) or live Kubo HTTP API.
+#[derive(Clone, Debug, Deserialize)]
+pub struct IpfsConfig {
+    /// Use live Kubo/HTTP API when true.
+    #[serde(default)]
+    pub live: bool,
+    /// API base URL, e.g. `http://127.0.0.1:5001`.
+    #[serde(default)]
+    pub api_url: String,
+}
+
+impl Default for IpfsConfig {
+    fn default() -> Self {
+        Self {
+            live: false,
+            api_url: String::new(),
+        }
+    }
 }
 
 /// `[node]` table.
@@ -140,6 +163,15 @@ impl Config {
         if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_KEY") {
             cfg.node.grpc_tls.key_path = PathBuf::from(v);
         }
+        if let Ok(v) = env::var("SOVEREIGN_IPFS_LIVE") {
+            cfg.ipfs.live = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
+        }
+        if let Ok(v) = env::var("SOVEREIGN_IPFS_API") {
+            cfg.ipfs.api_url = v;
+        }
         if cfg.node.id == "auto-generate" || cfg.node.id.is_empty() {
             let mut bytes = [0u8; 16];
             rand::rngs::OsRng.fill_bytes(&mut bytes);
@@ -169,7 +201,29 @@ impl Config {
                 ));
             }
         }
+        if cfg.ipfs.live {
+            let url = cfg.ipfs.api_url.trim();
+            if url.is_empty()
+                || !(url.starts_with("http://") || url.starts_with("https://"))
+            {
+                return Err(ConfigError::Invalid(
+                    "ipfs.live=true requires ipfs.api_url http(s) base (or SOVEREIGN_IPFS_API)"
+                        .into(),
+                ));
+            }
+        }
         Ok(cfg)
+    }
+
+    /// Open configured IPFS backend (stub or live Kubo). Never logs ciphertext.
+    pub fn ipfs_store(&self) -> Result<sovereign_storage::IpfsStore, ConfigError> {
+        if self.ipfs.live {
+            sovereign_storage::IpfsStore::live(self.ipfs.api_url.trim()).map_err(|_| {
+                ConfigError::Invalid("invalid ipfs.api_url for live backend".into())
+            })
+        } else {
+            Ok(sovereign_storage::IpfsStore::stub())
+        }
     }
 
     /// Decode SQLCipher / column-seal key (32 bytes). Never log the result.
@@ -218,6 +272,38 @@ rotation_hours = 24
         assert_eq!(cfg.swarm.rotation_hours, 24);
         assert_eq!(cfg.db_key().len(), 32);
         assert!(!cfg.grpc_tls_enabled());
+        assert!(!cfg.ipfs.live);
+        assert!(matches!(
+            cfg.ipfs_store().unwrap(),
+            sovereign_storage::IpfsStore::Stub(_)
+        ));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn live_ipfs_requires_api_url() {
+        let dir = env::temp_dir().join(format!("sov-cfg-ipfs-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "127.0.0.1:0"
+data_dir = "/tmp/sov-test"
+db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+[ipfs]
+live = true
+api_url = ""
+"#
+        )
+        .unwrap();
+        assert!(Config::load(&path).is_err());
         let _ = fs::remove_dir_all(dir);
     }
 

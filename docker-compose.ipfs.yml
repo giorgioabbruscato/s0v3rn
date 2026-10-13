@@ -1,0 +1,22 @@
+# FEAT-049 — local Kubo (IPFS) for Large-tier live peer tests.
+# Never point this at production public gateways as the sole path.
+#
+#   docker compose -f docker-compose.ipfs.yml up -d
+#   export SOVEREIGN_IPFS_API=http://127.0.0.1:5001
+#   cargo test -p sovereign-storage --test live_ipfs -- --nocapture
+#   ./scripts/ipfs_live_smoke.sh
+services:
+  kubo:
+    image: ipfs/kubo:v0.32.1
+    ports:
+      - "5001:5001"   # API
+      - "8080:8080"   # gateway (optional)
+    environment:
+      IPFS_PROFILE: server
+    volumes:
+      - kubo-data:/data/ipfs
+    # API binds for host-local clients
+    command: ["daemon", "--migrate=true", "--agent-version-suffix=docker"]
+
+volumes:
+  kubo-data:

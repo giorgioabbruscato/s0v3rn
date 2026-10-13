@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-049 Live Kubo/HTTP IPFS peer for Large-tier put/get/delete; compose + skippable integration test (TASK-049)
 - FEAT-048 gRPC TLS 1.3 via tonic/rustls, compose overlay, and TLS smoke test (TASK-048)
 - FEAT-047 Native SQLCipher DB encryption at rest with soft-gap migration; ADR-002 Accepted (TASK-047)
 - FEAT-046 External security review scope pack, engagement runbook, sign-off placeholder; hire/findings tracked (#5/#6) (TASK-046)

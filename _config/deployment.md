@@ -64,6 +64,8 @@ curl https://your-server:8443/health
 | `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key PEMs (FEAT-048) |
 | `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
 | `SOVEREIGN_GRPC_TLS_KEY` | (empty) | Path to gRPC server private key PEM (never log) |
+| `SOVEREIGN_IPFS_LIVE` | `false` | When `true`, Large-tier uses live Kubo HTTP API (FEAT-049) |
+| `SOVEREIGN_IPFS_API` | `http://127.0.0.1:5001` | Kubo API base URL (local/compose only; not a public-cloud sole path) |
 
 ### Database encryption (FEAT-047 / ADR-002)
 
@@ -87,6 +89,21 @@ docker compose -f docker-compose.grpc-tls.yml up --build
 - Sidecar reverse-proxy TLS is an acceptable alternate topology; this repo ships tonic-native as the supported default.
 - Rotate certs by replacing PEMs and restarting the node; never commit production private keys.
 - Evidence: `stages/03_verify/output/verify-notes-feat-048.md`
+
+### Live IPFS / Kubo (FEAT-049)
+
+Large-tier ciphertext uses a configurable Kubo HTTP API peer. Default is the in-memory **stub** (`ipfs.live = false`). For local proof:
+
+```bash
+docker compose -f docker-compose.ipfs.yml up -d
+export SOVEREIGN_IPFS_LIVE=true SOVEREIGN_IPFS_API=http://127.0.0.1:5001
+./scripts/ipfs_live_smoke.sh
+# or: cargo test -p sovereign-storage --test live_ipfs -- --nocapture
+```
+
+- Upload **E2EE ciphertext only**; logs must not include payload bytes or PII.
+- App-level TTL still applies via unpin/`delete`; Kubo pin TTL gaps are documented in verify-notes.
+- Evidence: `stages/03_verify/output/verify-notes-feat-049.md`
 
 ## Monitoring
 

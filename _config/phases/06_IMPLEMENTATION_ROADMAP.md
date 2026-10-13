@@ -51,7 +51,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Band | Reality |
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
-| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–048 Done; ADR-002 Accepted; 049–052 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
+| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–049 Done; ADR-002 Accepted; 050–052 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Not started — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
@@ -65,7 +65,7 @@ Authoritative checkboxes live in [`_config/sprints/13_SPRINT_7_TASKS.md`](../spr
 | 7.3 | External security review **Done** (pack; hire → [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)) | [FEAT-046](../features/FEAT-046-external-security-review.md) / [TASK-046](../tasks/TASK-046-external-security-review.md) |
 | 7.4 | Native SQLCipher **Done** (ADR-002 Accepted) | [FEAT-047](../features/FEAT-047-native-sqlcipher.md) / [TASK-047](../tasks/TASK-047-native-sqlcipher.md) + [ADR-002](../adr/ADR-002-native-sqlcipher.md) |
 | 7.5 | gRPC TLS 1.3 **Done** | [FEAT-048](../features/FEAT-048-grpc-tls13.md) / [TASK-048](../tasks/TASK-048-grpc-tls13.md) |
-| 7.6 | Live IPFS | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
+| 7.6 | Live IPFS **Done** | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
 | 7.7 | Live federation | [FEAT-050](../features/FEAT-050-live-federation.md) / [TASK-050](../tasks/TASK-050-live-federation.md) |
 | 7.8 | Mobile beta M5 | [FEAT-051](../features/FEAT-051-mobile-beta-m5.md) / [TASK-051](../tasks/TASK-051-mobile-beta-m5.md) |
 | 7.9 | Public launch readiness M6 | [FEAT-052](../features/FEAT-052-public-launch-m6.md) / [TASK-052](../tasks/TASK-052-public-launch-m6.md) |

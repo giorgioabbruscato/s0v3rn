@@ -141,10 +141,19 @@ mod tests {
                     StorageError::NotFound
                     | StorageError::Backend
                     | StorageError::CorruptBlob
-                    | StorageError::InvalidParameter,
+                    | StorageError::InvalidParameter
+                    | StorageError::IpfsUnreachable
+                    | StorageError::IpfsTimeout
+                    | StorageError::IpfsUnexpectedResponse,
                 ) => {}
             },
-            Err(StorageError::Backend | StorageError::InvalidParameter) => {}
+            Err(
+                StorageError::Backend
+                | StorageError::InvalidParameter
+                | StorageError::IpfsUnreachable
+                | StorageError::IpfsTimeout
+                | StorageError::IpfsUnexpectedResponse,
+            ) => {}
             Err(other) => panic!("unexpected save error: {other:?}"),
         }
     }
@@ -165,7 +174,10 @@ mod tests {
             Err(
                 StorageError::NotFound
                 | StorageError::Backend
-                | StorageError::InvalidParameter,
+                | StorageError::InvalidParameter
+                | StorageError::IpfsUnreachable
+                | StorageError::IpfsTimeout
+                | StorageError::IpfsUnexpectedResponse,
             ) => {}
             Ok(_) => panic!("corrupt bytes should not parse"),
         }

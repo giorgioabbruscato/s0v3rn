@@ -89,6 +89,7 @@ pub fn test_app() -> (axum::Router, AppState) {
             rotation_hours: 24,
         },
         federation: config::FederationConfig { enabled: true },
+        ipfs: config::IpfsConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),
