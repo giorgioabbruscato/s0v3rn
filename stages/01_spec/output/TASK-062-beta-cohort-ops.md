@@ -3,41 +3,41 @@
 **ID:** TASK-062  
 **Feature:** FEAT-062  
 **Sprint:** Sprint 10  
-**Status:** Proposed  
+**Status:** Done  
 
 ## Goal
 
-Cohort ops runbooks + no-PII health reporting.
+Cohort ops runbooks + no-PII health reporting; no live recruit.
 
 ## Acceptance Criteria
 
-- [ ] Acquisition/runbooks owning the user goal
-- [ ] Support / incident triage runbook
-- [ ] Capacity watch vs Sprint 8 baselines
-- [ ] Cohort health dashboard or report template (no PII)
-- [ ] FEAT/TASK-062 Done; CHANGELOG cites FEAT-062
+- [x] Acquisition/runbooks owning the user goal (live recruit waived [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9))
+- [x] Support / incident triage runbook
+- [x] Capacity watch vs Sprint 8 baselines
+- [x] Cohort health dashboard or report template (no PII)
+- [x] FEAT/TASK-062 Done; CHANGELOG cites FEAT-062
 
 ## Scope
 
 **In:** runbooks + templates  
-**Out:** live store upload; production cloud deploy; secrets in git
+**Out:** live user acquisition; store upload; prod cloud deploy; secrets in git
 
 ## Files and Crates
 
-`_config/`, `scripts/`, related client docs as needed
+`_config/beta/cohort-*.md`, `capacity-watch.md`, `support-incident-triage.md`, `scripts/cohort_ops_dry_run.sh`
 
 ## Implementation Notes
 
-Promoted after FEAT-061; implement when starting Task 10.2.
+Live recruit explicitly waived via [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 
 ## Test Plan
 
-Docs gates; feature-specific dry-runs
+- `./scripts/cohort_ops_dry_run.sh`
 
 ## Documentation Updates
 
-Roadmap Task 10.2; CHANGELOG on Done
+Roadmap Task 10.2 Done; CHANGELOG FEAT-062
 
 ## Definition of Done
 
-- [ ] Pack + docs + gates + CHANGELOG
+- [x] Pack + docs + gates + CHANGELOG

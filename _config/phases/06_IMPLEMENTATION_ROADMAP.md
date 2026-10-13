@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8–9 Done (FEAT-057–060); Sprint 10.1 (FEAT-061) **Done**; next Task 10.2 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8–9 Done; Sprint 10.1–10.2 (FEAT-061–062) **Done**; next Task 10.3 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -142,11 +142,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Internal/test track uploads documented
 - [x] Rollback / hotfix packaging path recorded
 
-### Roadmap Task 10.2: Beta cohort ops (~1,000 users) → [FEAT-062](../features/FEAT-062-beta-cohort-ops.md) / [TASK-062](../tasks/TASK-062-beta-cohort-ops.md)
-- [ ] Acquisition/runbooks owning the user goal (instrumentation already in FEAT-052)
-- [ ] Support / incident triage runbook for beta
-- [ ] Capacity watch against Sprint 8 load baselines
-- [ ] Cohort health dashboard or report template (no PII)
+### Roadmap Task 10.2: Beta cohort ops (~1,000 users) → [FEAT-062](../features/FEAT-062-beta-cohort-ops.md) / [TASK-062](../tasks/TASK-062-beta-cohort-ops.md) **Done**
+- [x] Acquisition/runbooks owning the user goal (instrumentation already in FEAT-052); live recruit waived [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+- [x] Support / incident triage runbook for beta
+- [x] Capacity watch against Sprint 8 load baselines
+- [x] Cohort health dashboard or report template (no PII)
 
 ### Roadmap Task 10.3: Legal / GDPR–FADP review → [FEAT-063](../features/FEAT-063-legal-gdpr-fadp.md) / [TASK-063](../tasks/TASK-063-legal-gdpr-fadp.md)
 - [ ] Legal review against GDPR + Swiss FADP (Risk Month 16)
