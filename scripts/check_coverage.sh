@@ -22,7 +22,10 @@ if [[ "$have_workspace" -eq 1 ]]; then
     cargo tarpaulin --out Xml --fail-under 80
     if [[ -f crates/sovereign-crypto/Cargo.toml ]]; then
       echo "check_coverage: sovereign-crypto coverage (fail under 100%)"
-      cargo tarpaulin --packages sovereign-crypto --out Xml --fail-under 100
+      # Exclude sibling crates so leftover workspace profraws cannot dilute the 100% gate.
+      cargo tarpaulin --packages sovereign-crypto \
+        --exclude-files '**/sovereign-storage/**' \
+        --out Xml --fail-under 100
     fi
   else
     echo "check_coverage: cargo-tarpaulin not installed; run: cargo install cargo-tarpaulin" >&2
