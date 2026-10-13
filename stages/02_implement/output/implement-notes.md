@@ -129,3 +129,7 @@
 ## Sprint 5 — FEAT-030 / TASK-030 (2026-10-13)
 
 - seal_message/open_message
+
+## Sprint 5 — FEAT-031 / TASK-031 (2026-10-13)
+
+- encrypt_file/decrypt_file/progress

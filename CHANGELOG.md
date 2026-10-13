@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-031 AES-GCM file encryption with chunking and progress (TASK-031)
 - FEAT-030 Group message encryption and 200-member limit (TASK-030)
 - FEAT-029 Group member add/remove and admin MGK rotation (TASK-029)
 - FEAT-028 Hierarchical group MGK/epoch/message keys (TASK-028)

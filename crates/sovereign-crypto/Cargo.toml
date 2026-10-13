@@ -14,9 +14,11 @@ bip39 = { workspace = true }
 bs58 = { workspace = true }
 ed25519-dalek = { workspace = true }
 getrandom = { workspace = true }
+hex = { workspace = true }
 hkdf = { workspace = true }
 hmac = { workspace = true }
 rand = { workspace = true }
+reed-solomon-erasure = { workspace = true }
 sha2 = { workspace = true }
 sharks = { workspace = true }
 thiserror = { workspace = true }
