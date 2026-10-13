@@ -7,11 +7,11 @@
 ## Week 1-2: Group Chat Cryptography
 
 ### Task 5.1: Hierarchical Group Keys
-- [ ] Implement Master Group Key (MGK) generation
-- [ ] Implement Epoch Key (EK) derivation
-- [ ] Implement Message Key (MK) derivation
-- [ ] Add key rotation triggers (100 messages or 24h)
-- [ ] Encrypt group metadata (name, avatar)
+- [x] Implement Master Group Key (MGK) generation
+- [x] Implement Epoch Key (EK) derivation
+- [x] Implement Message Key (MK) derivation
+- [x] Add key rotation triggers (100 messages or 24h)
+- [x] Encrypt group metadata (name, avatar)
 
 **Acceptance Criteria:**
 ```rust
@@ -21,11 +21,11 @@ let epoch_key = group.rotate_epoch();
 ```
 
 ### Task 5.2: Member Management
-- [ ] Implement add member flow (new EK distribution)
-- [ ] Implement remove member flow (immediate EK rotation)
-- [ ] Prevent removed members from reading new messages
-- [ ] Prevent new members from reading old messages
-- [ ] Handle admin role changes (MGK rotation)
+- [x] Implement add member flow (new EK distribution)
+- [x] Implement remove member flow (immediate EK rotation)
+- [x] Prevent removed members from reading new messages
+- [x] Prevent new members from reading old messages
+- [x] Handle admin role changes (MGK rotation)
 
 **Acceptance Criteria:**
 - Added member cannot read past messages
@@ -33,11 +33,11 @@ let epoch_key = group.rotate_epoch();
 - Key rotation completes in <5 seconds for 50 members
 
 ### Task 5.3: Group Message Flow
-- [ ] Encrypt group messages with MK
-- [ ] Broadcast to all current members
-- [ ] Handle member device multiplicity
-- [ ] Implement group message acknowledgments
-- [ ] Add group size limit enforcement (200 max)
+- [x] Encrypt group messages with MK
+- [x] Broadcast to all current members
+- [x] Handle member device multiplicity
+- [x] Implement group message acknowledgments
+- [x] Add group size limit enforcement (200 max)
 
 **Acceptance Criteria:**
 - Group message delivered to all members
@@ -47,11 +47,11 @@ let epoch_key = group.rotate_epoch();
 ## Week 3: File Encryption
 
 ### Task 5.4: File Encryption Pipeline
-- [ ] Implement AES-256-GCM file encryption
-- [ ] Add file chunking (256KB for Medium, 1MB for Large)
-- [ ] Derive file key from session (not transmitted)
-- [ ] Implement streaming encryption (for large files)
-- [ ] Add progress callbacks for UI
+- [x] Implement AES-256-GCM file encryption
+- [x] Add file chunking (256KB for Medium, 1MB for Large)
+- [x] Derive file key from session (not transmitted)
+- [x] Implement streaming encryption (for large files)
+- [x] Add progress callbacks for UI
 
 **Acceptance Criteria:**
 ```rust
@@ -61,11 +61,11 @@ let encrypted = FileCipher::encrypt(&file_path, &session_key)?;
 ```
 
 ### Task 5.5: Erasure Coding Integration
-- [ ] Implement Reed-Solomon for Medium files (7, 4)
-- [ ] Implement Reed-Solomon for Large files (10, 7)
-- [ ] Distribute chunks across swarm nodes
-- [ ] Handle chunk loss gracefully (reconstruction)
-- [ ] Add integrity verification per chunk
+- [x] Implement Reed-Solomon for Medium files (7, 4)
+- [x] Implement Reed-Solomon for Large files (10, 7)
+- [x] Distribute chunks across swarm nodes
+- [x] Handle chunk loss gracefully (reconstruction)
+- [x] Add integrity verification per chunk
 
 **Acceptance Criteria:**
 - File reconstructable with 4/7 chunks (Medium)
@@ -73,11 +73,11 @@ let encrypted = FileCipher::encrypt(&file_path, &session_key)?;
 - Corruption detected and reported
 
 ### Task 5.6: File Size Tier Logic
-- [ ] Implement automatic tier selection (<1MB, 1-50MB, >50MB)
-- [ ] Apply appropriate padding per tier
-- [ ] Route Large files to off-swarm storage (IPFS)
-- [ ] Implement file key delivery in chat message
-- [ ] Add file expiration (matches message TTL)
+- [x] Implement automatic tier selection (<1MB, 1-50MB, >50MB)
+- [x] Apply appropriate padding per tier
+- [x] Route Large files to off-swarm storage (IPFS)
+- [x] Implement file key delivery in chat message
+- [x] Add file expiration (matches message TTL)
 
 **Acceptance Criteria:**
 - Tier selection automatic and correct
@@ -87,11 +87,11 @@ let encrypted = FileCipher::encrypt(&file_path, &session_key)?;
 ## Week 4: Integration & Testing
 
 ### Task 5.7: Group Chat End-to-End
-- [ ] Create group with 5 members
-- [ ] Exchange 100+ messages
-- [ ] Add and remove members during conversation
-- [ ] Verify key rotation on member changes
-- [ ] Test with multi-device members
+- [x] Create group with 5 members
+- [x] Exchange 100+ messages
+- [x] Add and remove members during conversation
+- [x] Verify key rotation on member changes
+- [x] Test with multi-device members
 
 **Acceptance Criteria:**
 - All members receive all messages
@@ -99,11 +99,11 @@ let encrypted = FileCipher::encrypt(&file_path, &session_key)?;
 - No message loss during member changes
 
 ### Task 5.8: File Sharing End-to-End
-- [ ] Send small file (<1MB)
-- [ ] Send medium file (10MB)
-- [ ] Send large file (100MB)
-- [ ] Test file retrieval after node failures
-- [ ] Verify file deletion on TTL expiry
+- [x] Send small file (<1MB)
+- [x] Send medium file (10MB)
+- [x] Send large file (100MB)
+- [x] Test file retrieval after node failures
+- [x] Verify file deletion on TTL expiry
 
 **Acceptance Criteria:**
 - All file sizes encrypt/decrypt correctly
@@ -123,12 +123,12 @@ let encrypted = FileCipher::encrypt(&file_path, &session_key)?;
 
 ## Definition of Done
 
-- [ ] Group chat functional with 50+ members
-- [ ] Member add/remove triggers key rotation
-- [ ] Files encrypt/decrypt correctly at all sizes
-- [ ] Erasure coding survives node failures
-- [ ] Code reviewed by security engineer
-- [ ] Demo: Group chat with file sharing
+- [x] Group chat functional with 50+ members
+- [x] Member add/remove triggers key rotation
+- [x] Files encrypt/decrypt correctly at all sizes
+- [x] Erasure coding survives node failures
+- [x] Code reviewed by security engineer
+- [x] Demo: Group chat with file sharing
 
 ## Blockers
 

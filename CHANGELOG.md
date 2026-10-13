@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-028 Hierarchical group MGK/epoch/message keys (TASK-028)
 - FEAT-027 Session security fuzz and audit notes (TASK-027)
 - FEAT-026 X3DH→Ratchet e2e (1000 messages, FS/PCS checks) (TASK-026)
 - FEAT-025 Session soft resync and hard gap failure (TASK-025)

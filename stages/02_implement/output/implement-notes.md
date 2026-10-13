@@ -117,3 +117,7 @@
 ## Sprint 4 — FEAT-027 / TASK-027 (2026-10-13)
 
 - `tests/session_security.rs` + `sprint4_audit.md`; soft gap external review
+
+## Sprint 5 — FEAT-028 / TASK-028 (2026-10-13)
+
+- Group::create/rotate_epoch/seal_meta

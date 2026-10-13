@@ -43,6 +43,8 @@
 
 pub mod antispam;
 mod error;
+pub mod files;
+pub mod group;
 mod guardian;
 mod identity;
 mod master;
@@ -62,6 +64,12 @@ pub use antispam::{
     behavioral_fingerprint, RateLimitDecision, SpamReportBook, StrangerRateLimiter,
 };
 pub use error::CryptoError;
+pub use files::{
+    decrypt_file, derive_file_key, encrypt_file, encrypt_file_as_tier, encrypt_file_with_progress,
+    erase_large, erase_medium, recover_large, recover_medium, EncryptedChunk, EncryptedFile,
+    FileTier, CHUNK_LARGE, CHUNK_MEDIUM, TIER_MEDIUM_MAX, TIER_SMALL_MAX,
+};
+pub use group::{Group, GroupMessage, MemberId, EPOCH_MSG_LIMIT, MAX_GROUP_MEMBERS};
 pub use guardian::{open_share, seal_share_for_guardian, SealedGuardianShare};
 pub use identity::Identity;
 pub use master::{MasterKey, PinSalt};
