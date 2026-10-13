@@ -6,6 +6,7 @@
 
 #![deny(missing_docs)]
 
+pub mod battery_profile;
 pub mod cover;
 mod error;
 pub mod load_harness;
@@ -16,6 +17,10 @@ pub mod storage;
 pub mod swarm;
 pub mod testnet;
 
+pub use battery_profile::{
+    packets_per_hour, profile_all_modes, profile_report_markdown, recommended_beta_policy,
+    relative_energy, ModeBatteryProfile, PROFILE_MODES,
+};
 pub use cover::{CoverMode, CoverPolicy};
 pub use error::NetworkError;
 pub use load_harness::{

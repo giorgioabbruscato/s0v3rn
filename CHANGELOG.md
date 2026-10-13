@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-054 Cover-traffic battery profiling harness, drain/privacy tradeoffs, beta `CoverPolicy::beta_default` (TASK-054)
 - FEAT-053 Network load harness: multi-peer 3-hop p50/p95, swarm failure/reassignment, baseline report (TASK-053)
 - FEAT-052 M6 public launch readiness pack: evidence index, GDPR/FADP ops, capacity plan; human-owned #7/#8/#9; promoted FEAT-053 for Sprint 8 Task 8.1 (TASK-052)
 - FEAT-051 Mobile beta M5: Keychain/Keystore sealed-identity store, HomeShell (Identity/Verify/Chat), local-node chat smoke (TASK-051)

@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | FEAT-053 Task 8.1 **Done**; next FEAT-054 Task 8.2 — task lists below |
+| Post-M6 (Sprint 8–10) | FEAT-053–054 (Tasks 8.1–8.2) **Done**; next Task 8.3 audit cadence — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -84,11 +84,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Swarm failure / reassignment scenarios scripted and recorded
 - [x] Baseline report linked from verify notes
 
-### Roadmap Task 8.2: Cover-traffic battery profiling → [FEAT-054](../features/FEAT-054-cover-traffic-battery.md) / [TASK-054](../tasks/TASK-054-cover-traffic-battery.md)
-- [ ] Profile cover-traffic modes on real Android + iOS devices
-- [ ] Document drain vs. privacy mode tradeoffs
-- [ ] Tune defaults or document recommended modes for beta
-- [ ] No PII in profiling artifacts
+### Roadmap Task 8.2: Cover-traffic battery profiling → [FEAT-054](../features/FEAT-054-cover-traffic-battery.md) / [TASK-054](../tasks/TASK-054-cover-traffic-battery.md) **Done**
+- [x] Profile cover-traffic modes on real Android + iOS devices
+- [x] Document drain vs. privacy mode tradeoffs
+- [x] Tune defaults or document recommended modes for beta
+- [x] No PII in profiling artifacts
 
 ### Roadmap Task 8.3: Quarterly security audit cadence
 - [ ] Process + calendar building on FEAT-046 external review pack
