@@ -137,9 +137,14 @@ mod tests {
                     assert_eq!(identity.public_id(), restored.public_id());
                     store.delete(identity.public_id()).expect("delete");
                 }
-                Err(StorageError::NotFound | StorageError::Backend | StorageError::CorruptBlob) => {}
+                Err(
+                    StorageError::NotFound
+                    | StorageError::Backend
+                    | StorageError::CorruptBlob
+                    | StorageError::InvalidParameter,
+                ) => {}
             },
-            Err(StorageError::Backend) => {}
+            Err(StorageError::Backend | StorageError::InvalidParameter) => {}
             Err(other) => panic!("unexpected save error: {other:?}"),
         }
     }
@@ -157,7 +162,11 @@ mod tests {
         }
         match store.load(public_id) {
             Err(StorageError::CorruptBlob) => {}
-            Err(StorageError::NotFound | StorageError::Backend) => {}
+            Err(
+                StorageError::NotFound
+                | StorageError::Backend
+                | StorageError::InvalidParameter,
+            ) => {}
             Ok(_) => panic!("corrupt bytes should not parse"),
         }
         let _ = store.delete(public_id);

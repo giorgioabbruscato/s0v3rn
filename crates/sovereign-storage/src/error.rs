@@ -16,4 +16,8 @@ pub enum StorageError {
     /// Stored bytes were not a valid sealed identity.
     #[error("stored identity blob corrupt")]
     CorruptBlob,
+
+    /// Caller supplied an invalid argument.
+    #[error("invalid storage parameter")]
+    InvalidParameter,
 }

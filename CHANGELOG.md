@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-033 File size tiers and in-memory IPFS stub with 24h TTL (TASK-033)
 - FEAT-032 File Reed-Solomon RS(7,4) and RS(10,7) (TASK-032)
 - FEAT-031 AES-GCM file encryption with chunking and progress (TASK-031)
 - FEAT-030 Group message encryption and 200-member limit (TASK-030)

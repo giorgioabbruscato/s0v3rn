@@ -137,3 +137,7 @@
 ## Sprint 5 — FEAT-032 / TASK-032 (2026-10-13)
 
 - erase_medium/erase_large recover helpers
+
+## Sprint 5 — FEAT-033 / TASK-033 (2026-10-13)
+
+- FileTier + IpfsStub

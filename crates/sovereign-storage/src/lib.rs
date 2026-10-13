@@ -7,11 +7,13 @@
 #![deny(missing_docs)]
 
 mod error;
+pub mod ipfs;
 mod keystore;
 mod memory;
 mod os_keyring;
 
 pub use error::StorageError;
+pub use ipfs::{IpfsStub, DEFAULT_FILE_TTL};
 pub use keystore::IdentityKeyStore;
 pub use memory::MemoryIdentityStore;
 pub use os_keyring::OsKeyringStore;
