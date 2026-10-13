@@ -46,6 +46,7 @@ mod guardian;
 mod identity;
 mod master;
 mod mnemonic;
+pub mod pow;
 mod public_id;
 mod safety;
 mod seal;
@@ -58,6 +59,10 @@ pub use identity::Identity;
 pub use master::{MasterKey, PinSalt};
 pub use mnemonic::MnemonicLength;
 pub use public_id::verifying_key_from_public_id;
+pub use pow::{
+    benchmark_hashes_per_sec, calculate_pow_difficulty, PowChallenge, PowSolution, BASE_DIFFICULTY,
+    MAX_DIFFICULTY, MIN_DIFFICULTY,
+};
 pub use safety::SafetyNumber;
 pub use seal::SealedIdentity;
 pub use shamir::RecoveryShare;

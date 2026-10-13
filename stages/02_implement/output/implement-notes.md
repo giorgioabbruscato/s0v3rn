@@ -32,3 +32,8 @@
 - `SafetyNumber::generate` in `sovereign-crypto` (canonical key order, HMAC-SHA512 key `SovereignChat_v3`)
 - Embedded 2048-emoji dictionary (`emoji_dictionary.txt`); workspace `hmac` dependency
 - Flutter verification UI (Sprint 2 Task 2.2) still deferred — no `mobile/` stubs
+
+## Sprint 2 — FEAT-009 / TASK-009 (2026-10-13)
+
+- `pow` module: `calculate_pow_difficulty`, `PowChallenge`/`PowSolution` SHA-256 solve+verify, `benchmark_hashes_per_sec`
+- Difficulty clamp 100..=50000; BASE=1000 per Phase 1
