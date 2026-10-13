@@ -121,3 +121,7 @@
 ## Sprint 5 — FEAT-028 / TASK-028 (2026-10-13)
 
 - Group::create/rotate_epoch/seal_meta
+
+## Sprint 5 — FEAT-029 / TASK-029 (2026-10-13)
+
+- add_member/remove_member/set_admin

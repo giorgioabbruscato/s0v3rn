@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-029 Group member add/remove and admin MGK rotation (TASK-029)
 - FEAT-028 Hierarchical group MGK/epoch/message keys (TASK-028)
 - FEAT-027 Session security fuzz and audit notes (TASK-027)
 - FEAT-026 X3DH→Ratchet e2e (1000 messages, FS/PCS checks) (TASK-026)
