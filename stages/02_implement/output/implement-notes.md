@@ -105,3 +105,7 @@
 ## Sprint 4 — FEAT-024 / TASK-024 (2026-10-13)
 
 - `Session::seal`/`open` AES-256-GCM; skip buffer to MAX_SKIP=1000
+
+## Sprint 4 — FEAT-025 / TASK-025 (2026-10-13)
+
+- `try_resync` / soft skip >100; `SessionFailed` beyond MAX_SKIP

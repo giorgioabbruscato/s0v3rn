@@ -77,11 +77,11 @@ let message_key = session.ratchet_send();
 - Out-of-order messages handled (up to 1000 gap)
 
 ### Task 4.6: Session Resync Protocol
-- [ ] Detect desynchronization (gap >100 messages)
-- [ ] Request resync from sender
-- [ ] Reconstruct chain from previous root key
-- [ ] Fallback to new X3DH if resync fails
-- [ ] Notify user only on full reset
+- [x] Detect desynchronization (gap >100 messages)
+- [x] Request resync from sender
+- [x] Reconstruct chain from previous root key
+- [x] Fallback to new X3DH if resync fails
+- [x] Notify user only on full reset
 
 **Acceptance Criteria:**
 - Resync succeeds for gaps <1000 messages

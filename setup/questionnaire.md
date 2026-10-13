@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-024 Ratchet (Sprint 4)
-- **Next:** FEAT-025 session resync (Task 4.6)
+- **Last finished:** FEAT-025 Session (Sprint 4)
+- **Next:** FEAT-026 session e2e (Task 4.7)
 - **Continue?** Yes
