@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/sovereign-crypto",
+    "crates/sovereign-network",
     "crates/sovereign-protocol",
     "crates/sovereign-storage",
 ]
@@ -28,6 +29,7 @@ rand = "0.8"
 sha2 = "0.10"
 sharks = "0.5"
 sovereign-crypto = { path = "crates/sovereign-crypto" }
+sovereign-network = { path = "crates/sovereign-network" }
 sovereign-protocol = { path = "crates/sovereign-protocol" }
 thiserror = "2"
 x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }

@@ -1,0 +1,13 @@
+//! Networking primitives for SovereignChat (onion routing, later swarm).
+//!
+//! # Security
+//!
+//! Onion packets are fixed-size. Hop secrets never appear in errors or logs.
+
+#![deny(missing_docs)]
+
+mod error;
+pub mod onion;
+
+pub use error::NetworkError;
+pub use onion::{peel_bytes, recover_payload, OnionPacket, ONION_HOPS, ONION_PACKET_SIZE};

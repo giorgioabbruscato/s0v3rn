@@ -542,6 +542,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "sovereign-network"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "hkdf",
+ "rand",
+ "sha2",
+ "sovereign-crypto",
+ "sovereign-protocol",
+ "thiserror",
+ "x25519-dalek",
+ "zeroize",
+]
+
+[[package]]
 name = "sovereign-protocol"
 version = "0.1.0"
 dependencies = [

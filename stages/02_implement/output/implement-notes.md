@@ -59,3 +59,7 @@
 - Golden vectors from Rust `SafetyNumber` → `mobile/assets/safety_vectors.json`
 - `RustVectorVerificationBridge` + E2E Flutter test (both key orders match)
 - QA checklist for camera/user study; platform SDKs not present on this agent host
+
+## Sprint 3 — FEAT-014 / TASK-014 (2026-10-13)
+
+- New `sovereign-network` crate: `OnionPacket::build` / `peel` / `peel_bytes`, 4096-byte X25519+AES-GCM layers

@@ -1,0 +1,19 @@
+[package]
+name = "sovereign-network"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Onion routing and swarm networking for SovereignChat"
+repository.workspace = true
+
+[dependencies]
+aes-gcm = { workspace = true }
+hkdf = { workspace = true }
+rand = { workspace = true }
+sha2 = { workspace = true }
+sovereign-crypto = { workspace = true }
+sovereign-protocol = { workspace = true }
+thiserror = { workspace = true }
+x25519-dalek = { workspace = true }
+zeroize = { workspace = true }
