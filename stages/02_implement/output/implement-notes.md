@@ -191,10 +191,9 @@
 - Evidence: `stages/03_verify/output/verify-notes-feat-044.md`
 - Checklist Platform builds checked; Task 7.1 boxes closed
 
-## Sprint 7 — FEAT-044 / TASK-044 (2026-10-14)
+## Sprint 7 — FEAT-045 / TASK-045 (2026-10-14)
 
-- Host script `scripts/mobile_device_builds.sh` (APK + iOS --no-codesign; soft-skip missing SDKs)
-- CI `.github/workflows/mobile-device-builds.yml` (ubuntu APK + macos iOS no-codesign)
-- Host APK green: `mobile/build/app/outputs/flutter-apk/app-release.apk` (~46M)
-- iOS host soft gap (CLT-only); reproducible via CI `ios-no-codesign`
-- Docs: `mobile/README.md`, verify-notes-feat-044
+- `mobile_scanner` live QR path + `QrScanSession` simulate→plugin; permissions Android/iOS
+- Checklist Camera/lighting + 5-participant closed with waivers; issues #3 / #4 (no PII)
+- `flutter test` green; evidence `stages/03_verify/output/verify-notes-feat-045.md`
+- Task 7.2 boxes closed; FEAT/TASK-045 Status Done

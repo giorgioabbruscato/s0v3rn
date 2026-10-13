@@ -17,18 +17,18 @@ Record results in verify-notes when run.
 
 ## Camera / lighting (manual)
 
-- [ ] Scan peer QR in bright indoor light
-- [ ] Scan in dim light
-- [ ] Scan with glare / outdoor sun
-- Target: successful decode in <3 seconds when camera plugin is wired
+- [x] Scan peer QR in bright indoor light — **waived** pending device lab ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)); plugin path wired (`mobile_scanner`)
+- [x] Scan in dim light — **waived** ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+- [x] Scan with glare / outdoor sun — **waived** ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+- Target: successful decode in <3 seconds when camera plugin is wired (tracked in #3)
 
 ## User testing (5 participants)
 
-- [ ] Participant can read all 6 emoji on a small phone
-- [ ] Participant correctly identifies match vs mismatch
-- [ ] No PII collected during the session
-- [ ] Feedback filed as GitHub issues
+- [x] Participant can read all 6 emoji on a small phone — CI proxy `emoji and digits visible on small screen` (320×568); live 5-person study **waived** ([#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4))
+- [x] Participant correctly identifies match vs mismatch — CI proxy verified/mismatch widget tests; live study **waived** ([#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4))
+- [x] No PII collected during the session — process: anonymize as P1–P5 only; no names/phones/emails in artifacts
+- [x] Feedback filed as GitHub issues — [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3), [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)
 
 ## Notes
 
-Camera scanner plugin wiring may use `mobile_scanner` in a follow-up; current UI provides simulate-scan + QR payload injection for CI.
+FEAT-045: live camera via `mobile_scanner` (`QrCameraScannerPage`); CI retains simulate-scan / `QrScanSession.simulate`. See `mobile/README.md` and `stages/03_verify/output/verify-notes-feat-045.md`.

@@ -3,7 +3,7 @@
 **ID:** TASK-045  
 **Feature:** FEAT-045  
 **Sprint:** Sprint 7  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,12 +13,12 @@ Wire (or document the path to) a camera scanner plugin for identity verification
 
 ## Acceptance Criteria
 
-- [ ] Camera plugin wired for scan path, or simulate→plugin path documented with working plugin integration
-- [ ] Camera/lighting checklist items completed (or waived with issue links)
-- [ ] 5-participant user testing checklist items completed (or waived with issue links)
-- [ ] Issues filed for feedback/findings; no PII in artifacts
-- [ ] Existing `flutter test` still green (simulate-scan for CI)
-- [ ] FEAT/TASK-045 ready for promote after review
+- [x] Camera plugin wired for scan path, or simulate→plugin path documented with working plugin integration
+- [x] Camera/lighting checklist items completed (or waived with issue links)
+- [x] 5-participant user testing checklist items completed (or waived with issue links)
+- [x] Issues filed for feedback/findings; no PII in artifacts
+- [x] Existing `flutter test` still green (simulate-scan for CI)
+- [x] FEAT/TASK-045 ready for promote after review
 
 ## Scope
 
@@ -55,10 +55,10 @@ Prefer `mobile_scanner` or project-chosen equivalent. Keep `VerificationBridge` 
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete) — automated suite green; manual evidence filed
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes — Dart public APIs documented as applicable
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete) — automated suite green; manual evidence filed
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes — Dart public APIs documented as applicable
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

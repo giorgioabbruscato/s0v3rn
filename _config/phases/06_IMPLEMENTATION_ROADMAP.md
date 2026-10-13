@@ -51,7 +51,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Band | Reality |
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
-| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044 Done; 045–052 + ADR-002 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
+| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–045 Done; 046–052 + ADR-002 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Not started — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)

@@ -1,7 +1,7 @@
 # FEAT-045: Verification manual QA (camera and 5 participants)
 
 **ID:** FEAT-045  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

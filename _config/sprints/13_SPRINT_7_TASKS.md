@@ -20,10 +20,10 @@
 **Maps to:** FEAT-044 / TASK-044 (`device-builds`)
 
 ### Task 7.2: Verification manual QA (FEAT/TASK-045)
-- [ ] Wire camera plugin (or document simulate→plugin path)
-- [ ] Complete Camera/lighting section of verification QA checklist
-- [ ] Complete 5-participant section of verification QA checklist
-- [ ] Issues filed for residuals; no PII in study artifacts
+- [x] Wire camera plugin (or document simulate→plugin path)
+- [x] Complete Camera/lighting section of verification QA checklist
+- [x] Complete 5-participant section of verification QA checklist
+- [x] Issues filed for residuals; no PII in study artifacts
 
 **Acceptance Criteria:**
 - Checklist sections closed or waived with issue links

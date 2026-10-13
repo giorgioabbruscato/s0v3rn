@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sovereignchat/verification/models.dart';
 import 'package:sovereignchat/verification/qr_payload.dart';
+import 'package:sovereignchat/verification/qr_scan_session.dart';
 import 'package:sovereignchat/verification/safety_number_view.dart';
 import 'package:sovereignchat/verification/status_chip.dart';
 import 'package:sovereignchat/verification/verification_screen.dart';
@@ -12,6 +13,12 @@ import 'package:sovereignchat/verification/video_verify_mockup.dart';
 void main() {
   final local = Uint8List.fromList(List<int>.generate(32, (i) => i));
   final peer = Uint8List.fromList(List<int>.generate(32, (i) => 100 + i));
+
+  test('qr scan session decodes sovvk1 payload', () {
+    final encoded = QrPayload.encodeVerifyingKey(peer);
+    expect(QrScanSession.keyFromPayload(encoded), peer);
+    expect(QrScanSession.keyFromPayload('not-a-sov-qr'), isNull);
+  });
 
   test('qr payload round-trip', () {
     final encoded = QrPayload.encodeVerifyingKey(local);
@@ -80,10 +87,28 @@ void main() {
           localVerifyingKey: local,
           bridge: FixtureVerificationBridge(),
           onSimulateScan: () async => peer,
+          useLiveCamera: false,
         ),
       ),
     );
     expect(find.byKey(const Key('status-pending')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('btn-simulate-scan')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('status-verified')), findsOneWidget);
+  });
+
+  testWidgets('scan session injection updates status (simulate→plugin path)',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VerificationScreen(
+          localVerifyingKey: local,
+          bridge: FixtureVerificationBridge(),
+          scanSession: QrScanSession.simulate(() async => peer),
+          useLiveCamera: false,
+        ),
+      ),
+    );
     await tester.tap(find.byKey(const Key('btn-simulate-scan')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('status-verified')), findsOneWidget);

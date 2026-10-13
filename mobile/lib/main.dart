@@ -22,10 +22,10 @@ class SovereignChatApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1B5E4B)),
         useMaterial3: true,
       ),
+      // FEAT-045: default scan uses live mobile_scanner; CI/tests inject simulate.
       home: VerificationScreen(
         localVerifyingKey: localVk,
         bridge: FixtureVerificationBridge(),
-        onSimulateScan: () async => localVk, // demo: scan self → verified
       ),
     );
   }

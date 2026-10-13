@@ -38,6 +38,20 @@ Expected artifacts:
 
 Evidence: `stages/03_verify/output/verify-notes-feat-044.md`
 
+## Verification scan path (FEAT/TASK-045)
+
+Simulate → plugin path:
+
+| Mode | When | How |
+|------|------|-----|
+| **Live camera** | Production / device lab | `VerificationScreen` with no `onSimulateScan` / `scanSession` → `QrCameraScannerPage` (`mobile_scanner`) |
+| **Simulate (CI)** | `flutter test` / no camera | Inject `onSimulateScan` or `QrScanSession.simulate(...)`; keep `useLiveCamera: false` in tests that must not open camera |
+| **Payload injection** | Widget tests | Hidden `qr-payload-input` field submits a `sovvk1:` string |
+
+Permissions: Android `CAMERA` in `AndroidManifest.xml`; iOS `NSCameraUsageDescription` in `Info.plist`. Crypto stays in Rust/FFI — Dart only transports public verifying-key bytes.
+
+Manual lighting + 5-participant residuals: GitHub issues [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3), [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4). Evidence: `stages/03_verify/output/verify-notes-feat-045.md`.
+
 ## Tests
 
 ```bash
