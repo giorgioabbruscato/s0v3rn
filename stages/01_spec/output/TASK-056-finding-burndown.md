@@ -3,7 +3,7 @@
 **ID:** TASK-056  
 **Feature:** FEAT-056  
 **Sprint:** Sprint 8  
-**Status:** Proposed  
+**Status:** Done  
 
 ## Goal
 
@@ -11,10 +11,10 @@ Triage open external-review findings: Critical/High closed or risk-accepted; Med
 
 ## Acceptance Criteria
 
-- [ ] Triage all open findings from Sprint 7 / FEAT-046
-- [ ] Critical/High closed or waived with documented risk acceptance
-- [ ] Medium/Low owned with target sprint or backlog link
-- [ ] FEAT/TASK-056 Done; CHANGELOG cites FEAT-056 when complete
+- [x] Triage all open findings from Sprint 7 / FEAT-046
+- [x] Critical/High closed or waived with documented risk acceptance (none returned; #5/#7 risk-accepted for engineering)
+- [x] Medium/Low owned with target sprint or backlog link
+- [x] FEAT/TASK-056 Done; CHANGELOG cites FEAT-056
 
 ## Scope
 
@@ -23,11 +23,11 @@ Triage open external-review findings: Critical/High closed or risk-accepted; Med
 
 ## Files and Crates
 
-Issues, `stages/03_verify/output/`, FEAT-046 artifacts
+`stages/03_verify/output/verify-notes-feat-056.md`, GitHub #3–#11
 
 ## Implementation Notes
 
-Promote when starting Task 8.4.
+Posted triage comments + sev/backlog labels. Human-owned #5/#7 remain open.
 
 ## Test Plan
 
@@ -35,10 +35,10 @@ Promote when starting Task 8.4.
 
 ## Documentation Updates
 
-- Roadmap Task 8.4 → FEAT/TASK-056
-- CHANGELOG on completion
+- Roadmap Task 8.4 boxes
+- CHANGELOG; questionnaire → FEAT-057
 
 ## Definition of Done
 
-- [ ] Triage complete or explicit residual list
-- [ ] Gates pass; CHANGELOG cites FEAT-056
+- [x] Triage complete or explicit residual list
+- [x] Gates pass; CHANGELOG cites FEAT-056

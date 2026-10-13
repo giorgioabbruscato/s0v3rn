@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-056 External-review finding burn-down: triage #3–#11 with risk acceptance and sprint ownership (TASK-056)
 - FEAT-055 Quarterly security audit cadence process, calendar template, and findings intake path (TASK-055)
 - FEAT-054 Cover-traffic battery profiling harness, drain/privacy tradeoffs, beta `CoverPolicy::beta_default` (TASK-054)
 - FEAT-053 Network load harness: multi-peer 3-hop p50/p95, swarm failure/reassignment, baseline report (TASK-053)

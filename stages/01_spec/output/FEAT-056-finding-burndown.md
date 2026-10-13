@@ -1,7 +1,7 @@
 # FEAT-056: External-review finding burn-down
 
 **ID:** FEAT-056  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -16,16 +16,16 @@ Happy path: triage all open security findings; Critical/High closed or waived wi
 
 ## Architecture
 
-GitHub issues + FEAT-046/#6/#7 trackers; cadence from FEAT-055.
+GitHub issues + FEAT-046/#5/#6/#7 trackers; cadence from FEAT-055. Evidence: `stages/03_verify/output/verify-notes-feat-056.md`.
 
 ## Public APIs / UI Surfaces
 
 - Triage notes under `stages/03_verify/output/`
-- Issue dispositions
+- Issue dispositions + labels
 
 ## Security and Privacy
 
-No secrets in triage notes; residual risk explicit.
+No secrets in triage notes; residual risk explicit (unreviewed surface until #5/#7).
 
 ## Configuration, Limits, and TTLs
 
@@ -34,7 +34,6 @@ None beyond issue severity labels and FEAT-055 quarterly windows.
 ## Testing
 
 - Docs gates; triage notes link valid issue URLs
-- No code coverage requirement for pure triage
 
 ## Related Documents
 
@@ -45,5 +44,5 @@ None beyond issue severity labels and FEAT-055 quarterly windows.
 
 ## How to Operate / Debug
 
-1. Promote TASK-056; triage open `security` / sev:* issues.
-2. Record dispositions in verify-notes.
+1. When #6 gains child findings, re-triage under FEAT-055 cadence.
+2. Do not claim marketing sign-off until #7 closes.

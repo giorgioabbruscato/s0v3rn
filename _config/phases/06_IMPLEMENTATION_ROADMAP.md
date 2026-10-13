@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | FEAT-053–055 (Tasks 8.1–8.3) **Done**; next Task 8.4 burn-down — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8 Tasks 8.1–8.4 **Done**; next Sprint 9 Task 9.1 (FEAT-057) — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -95,10 +95,10 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Recurring audit slots scheduled (owners, scope template)
 - [x] Intake path for findings → issues with severity labels
 
-### Roadmap Task 8.4: External-review finding burn-down → [FEAT-056](../features/FEAT-056-finding-burndown.md) / [TASK-056](../tasks/TASK-056-finding-burndown.md)
-- [ ] Triage all open findings from Sprint 7 / FEAT-046
-- [ ] Critical/High closed or waived with documented risk acceptance
-- [ ] Medium/Low owned with target sprint or backlog link
+### Roadmap Task 8.4: External-review finding burn-down → [FEAT-056](../features/FEAT-056-finding-burndown.md) / [TASK-056](../tasks/TASK-056-finding-burndown.md) **Done**
+- [x] Triage all open findings from Sprint 7 / FEAT-046
+- [x] Critical/High closed or waived with documented risk acceptance
+- [x] Medium/Low owned with target sprint or backlog link
 
 ## Sprint 9 — Remaining Phase 5 clients
 
@@ -106,7 +106,7 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 **Phase:** 5 (Clients) — detail in [`05_PHASE_5_CLIENT_SYSTEMS.md`](05_PHASE_5_CLIENT_SYSTEMS.md)  
 **Goal:** Desktop, emergency web, multi-device sync, and mobile hardening gates
 
-### Roadmap Task 9.1: Tauri desktop app
+### Roadmap Task 9.1: Tauri desktop app → [FEAT-057](../features/FEAT-057-tauri-desktop.md) / [TASK-057](../tasks/TASK-057-tauri-desktop.md)
 - [ ] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
 - [ ] OS keychain for sealed identity material
 - [ ] Security UX consistent with mobile threat model
