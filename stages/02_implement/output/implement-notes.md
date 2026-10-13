@@ -89,3 +89,7 @@
 - `PreKeyBundle::generate` (100 OPK / 3 SPK), replenish, SPK Ed25519 signatures
 - `PreKeyDirectory` upload/download/consume_opk in `sovereign-network`
 - `Identity::sign` / `verify` / `verify_with_verifying_key`
+
+## Sprint 4 — FEAT-021 / TASK-021 (2026-10-13)
+
+- `x3dh::{initiate,respond}` HKDF-SHA512 root; OPK consume; SPK-only fallback

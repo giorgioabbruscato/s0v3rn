@@ -54,6 +54,7 @@ mod safety;
 mod seal;
 mod shamir;
 mod vault;
+pub mod x3dh;
 
 pub use antispam::{
     behavioral_fingerprint, RateLimitDecision, SpamReportBook, StrangerRateLimiter,
@@ -76,3 +77,4 @@ pub use safety::SafetyNumber;
 pub use seal::SealedIdentity;
 pub use shamir::RecoveryShare;
 pub use vault::RecoveryVault;
+pub use x3dh::{initiate as x3dh_initiate, respond as x3dh_respond, reject_mitm, X3DHInitiation};

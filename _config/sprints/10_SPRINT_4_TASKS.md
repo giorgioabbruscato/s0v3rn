@@ -22,11 +22,11 @@ assert_eq!(prekeys.signed_pre_keys.len(), 3);
 ```
 
 ### Task 4.2: X3DH Key Exchange Protocol
-- [ ] Implement full X3DH handshake
-- [ ] Compute shared secret: DH(IK_A, SPK_B) + DH(EK_A, IK_B) + DH(EK_A, SPK_B) + DH(EK_A, OPK_B)
-- [ ] Derive session key with HKDF-SHA512
-- [ ] Mark OPK as used, notify swarm for deletion
-- [ ] Handle fallback to SPK when OPK exhausted
+- [x] Implement full X3DH handshake
+- [x] Compute shared secret: DH(IK_A, SPK_B) + DH(EK_A, IK_B) + DH(EK_A, SPK_B) + DH(EK_A, OPK_B)
+- [x] Derive session key with HKDF-SHA512
+- [x] Mark OPK as used, notify swarm for deletion
+- [x] Handle fallback to SPK when OPK exhausted
 
 **Acceptance Criteria:**
 ```rust

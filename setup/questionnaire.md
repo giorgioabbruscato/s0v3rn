@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-020 pre-key management (Sprint 4 Task 4.1)
-- **Next:** FEAT-021 X3DH handshake (Task 4.2)
+- **Last finished:** FEAT-021 X3DH handshake (Sprint 4 Task 4.2)
+- **Next:** FEAT-022 pre-key verification (Task 4.3)
 - **Continue?** Yes
