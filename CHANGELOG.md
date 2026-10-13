@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-042 gRPC NodeService with four RPCs (TASK-042)
 - FEAT-041 Recovery vault API with hard 24h TTL (TASK-041)
 - FEAT-040 Swarm assignment and rotation API (TASK-040)
 - FEAT-039 Pre-key management API with rate limiting (TASK-039)

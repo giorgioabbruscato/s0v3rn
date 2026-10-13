@@ -173,3 +173,7 @@
 ## Sprint 6 — FEAT-041 / TASK-041 (2026-10-13)
 
 - Recovery vault API with hard 24h TTL
+
+## Sprint 6 — FEAT-042 / TASK-042 (2026-10-13)
+
+- gRPC NodeService with four RPCs
