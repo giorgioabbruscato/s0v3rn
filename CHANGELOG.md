@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-051 Mobile beta M5: Keychain/Keystore sealed-identity store, HomeShell (Identity/Verify/Chat), local-node chat smoke (TASK-051)
 - FEAT-050 Live multi-node federation (outbound peer client, compose topology, dual-node smoke; TLS-aware `https://` peers) (TASK-050)
 - FEAT-049 Live Kubo/HTTP IPFS peer for Large-tier put/get/delete; compose + skippable integration test (TASK-049)
 - FEAT-048 gRPC TLS 1.3 via tonic/rustls, compose overlay, and TLS smoke test (TASK-048)

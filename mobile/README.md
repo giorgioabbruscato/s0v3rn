@@ -52,6 +52,18 @@ Permissions: Android `CAMERA` in `AndroidManifest.xml`; iOS `NSCameraUsageDescri
 
 Manual lighting + 5-participant residuals: GitHub issues [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3), [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4). Evidence: `stages/03_verify/output/verify-notes-feat-045.md`.
 
+## Mobile beta M5 (FEAT/TASK-051)
+
+Home shell tabs: **Identity** (Keychain/Keystore sealed blobs) · **Verify** · **Chat smoke** (local node).
+
+```bash
+cd mobile && flutter test
+./scripts/mobile_device_builds.sh android   # host APK
+./scripts/mobile_chat_smoke.sh              # local sovereign-node send+receive
+```
+
+Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); Rust AEAD cdylib not in APK (`FixtureIdentityFfi`); chat smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`.
+
 ## Tests
 
 ```bash
@@ -60,4 +72,4 @@ cd mobile && flutter test
 
 ## Out of scope here
 
-App Store / Play Store codesign and upload (Roadmap Task 10.1).
+App Store / Play Store codesign and upload (Roadmap Task 10.1). Desktop/web Out of M5.

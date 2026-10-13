@@ -11,7 +11,8 @@ const SERVICE: &str = "sovereignchat.identity";
 
 /// Persist sealed identities in the platform OS keychain.
 ///
-/// Mobile Keychain/Keystore backends should implement [`IdentityKeyStore`] via FFI.
+/// Mobile Keychain/Keystore: Flutter plugin path in `mobile/lib/identity/` (FEAT-051)
+/// mirrors [`IdentityKeyStore`] (`store_save`/`load`/`delete`); seal/unseal stay in Rust FFI.
 pub struct OsKeyringStore {
     service: String,
 }

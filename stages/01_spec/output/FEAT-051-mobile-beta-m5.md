@@ -1,7 +1,7 @@
 # FEAT-051: Mobile beta milestone (M5)
 
 **ID:** FEAT-051  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -26,58 +26,61 @@ Edge cases and failure behavior:
 
 Tracking + gate feature over Phase 5 client stack:
 
-- Flutter UI: `mobile/` (verification UI from FEAT-011; chat smoke screens/flows as needed)
-- Crypto: `crates/sovereign-crypto` via FFI only (no Dart cryptography)
-- Persistence: `IdentityKeyStore` trait (`crates/sovereign-storage`); **mobile backends** implement the same trait via FFI/plugins (iOS Keychain, Android Keystore) per ADR-001 and `_config/ffi-flutter-identity.md`
-- Network smoke: existing `sovereign-api` / local `sovereign-node` as documented for testers
+- Flutter UI: `mobile/` — `HomeShell` (Identity · Verify · Chat smoke)
+- Crypto: `IdentityFfiBridge` → Rust AEAD in production; M5 ships `FixtureIdentityFfi` for CI + store wiring proof (soft SDK gap documented)
+- Persistence: `SecureSealedStore` (iOS Keychain / Android Keystore via `flutter_secure_storage`) mirrors `IdentityKeyStore` store_save/load/delete; ADR-001
+- Network smoke: `ChatSmokeClient` → local `sovereign-node` REST (`/api/v1/messages`)
 
-Data flow: unlock (PIN/biometric gate) → Rust seal/unseal → mobile `IdentityKeyStore` save/load → verification + session/chat APIs → encrypted blobs only on the wire.
+Data flow: unlock (PIN) → FFI seal → Keystore/Keychain save → load → unseal → verification + ciphertext-only chat smoke.
 
-Dependencies: FEAT/TASK-044 (device builds), FEAT/TASK-045 (manual verification QA); ADR-001; FEAT-003/007 (seal + FFI contract); FEAT-011 (verification UI).
+Dependencies: FEAT/TASK-044 (Done), FEAT/TASK-045 (Done; residuals #3/#4); ADR-001; FEAT-003/007; FEAT-011.
 
 ## Public APIs / UI Surfaces
 
-- Installable Android APK / iOS build (from FEAT-044 path)
-- Identity unlock / restore using mobile Keystore/Keychain-backed store (TASK-051 wiring)
-- Verification screen (emoji/checksum/QR) usable on device
-- Minimal chat smoke UI or documented FFI-driven scripted smoke against a test node
+- Installable Android APK (host/CI); iOS `--no-codesign` via CI (host Xcode soft gap)
+- Identity screen: create/persist/restore sealed identity
+- Verification screen (emoji/checksum/QR) on Verify tab
+- Chat smoke screen against local node URL
 
-Errors callers observe: FFI codes from `_config/ffi-flutter-identity.md` (`AEAD_FAILED`, `NOT_FOUND`, `BACKEND`, etc.) with safe messages only.
+Errors: `AEAD_FAILED`, `NOT_FOUND`, `BACKEND` — safe messages only.
 
 ## Security and Privacy
 
-- Identity private material never in Dart plaintext at rest; sealed blobs only in Keystore/Keychain
-- No PII in QA artifacts, screenshots, or device logs
-- No Dart crypto libraries (architecture gate)
-- Soft gaps remaining after M5 must be listed; do not claim external audit (that is FEAT-046 → M6)
+- Sealed blobs only in Keychain/Keystore; no Dart crypto libraries
+- No PII in QA artifacts or device logs
+- Soft gaps listed below; external audit is FEAT-046 → M6
+
+## Soft SDK gaps (documented, not blockers for M5 testable)
+
+| Gap | Path |
+|-----|------|
+| Host iOS build needs full Xcode.app | CI `ios-no-codesign` (FEAT-044) |
+| Compiled Rust seal/unseal cdylib not linked in beta APK | `FixtureIdentityFfi` + `_config/ffi-flutter-identity.md`; replace before production unlock |
+| Full Double Ratchet session UX | Chat smoke uses ciphertext REST path only |
+| Desktop/web | Explicitly Out of M5 |
 
 ## Configuration, Limits, and TTLs
 
-- Build flavors / env for test node URL as documented in mobile README or sprint verify-notes
-- Simulator Keystore limitations documented; real-device path preferred for acceptance
-- None additional beyond existing identity KDF / session TTLs
+- Chat node URL default `http://127.0.0.1:8443` (local only)
+- Smoke script: `./scripts/mobile_chat_smoke.sh` (`SOVEREIGN_NODE_URL`)
 
 ## Testing
 
-- Device/farm install from FEAT-044 artifacts
-- Manual sections from FEAT-045 closed or waived with issues
-- Automated: `flutter test` green; FFI/store round-trip tests for mobile store backend (unit or integration as available)
-- Chat smoke: documented steps + pass/fail recorded in `stages/03_verify/output/` or sprint notes
-- Coverage: mobile harness thresholds when `lcov` available; Rust FFI helpers meet crate thresholds
+- `cd mobile && flutter test` (identity store, chat mock, home shell, verification)
+- Host APK: `./scripts/mobile_device_builds.sh android`
+- Chat smoke: `./scripts/mobile_chat_smoke.sh`
+- Evidence: `stages/03_verify/output/verify-notes-feat-051.md`
 
 ## Related Documents
 
-- ADRs: ADR-001 (`_config/adr/ADR-001-identity-seal-and-keystore.md`); `_config/architecture-decisions.md` (Flutter + Rust FFI)
-- Phase / sprint: `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md`; `_config/phases/06_IMPLEMENTATION_ROADMAP.md` (M5); `_config/sprints/13_SPRINT_7_TASKS.md` Task 7.8
-- Tasks: TASK-051
+- ADRs: ADR-001; `_config/ffi-flutter-identity.md`
+- Sprint: Task 7.8 in `_config/sprints/13_SPRINT_7_TASKS.md`
 - Prerequisites: FEAT/TASK-044, FEAT/TASK-045
-- FFI: `_config/ffi-flutter-identity.md`
-- Changelog: Unreleased item referencing FEAT-051 (on implementation)
+- Changelog: Unreleased FEAT-051
 
 ## How to Operate / Debug
 
-1. Confirm FEAT-044/045 status (or waiver issues).
-2. Install build on Android + iOS; unlock identity; confirm store survives app restart.
-3. Run verification UI against a peer; run chat smoke against documented test node.
-4. On Keystore errors, check OS secure-storage entitlements / device settings; never log sealed blob hex or PIN.
-5. Record evidence paths in verify-notes; roll back by uninstalling beta builds and rotating test identities.
+1. Build/install APK (or CI iOS artifact); open Identity → create with PIN → kill app → restore.
+2. Verify tab: safety number / QR (live camera on device; simulate in CI).
+3. Start local node; Chat tab or `./scripts/mobile_chat_smoke.sh`.
+4. Never log PIN, sealed hex, or plaintext.

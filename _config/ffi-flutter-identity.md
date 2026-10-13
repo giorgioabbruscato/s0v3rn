@@ -1,6 +1,13 @@
-# Flutter FFI contract — identity (Sprint 1)
+# Flutter FFI contract — identity (Sprint 1 → M5)
 
-Documents the planned Dart ↔ Rust boundary for identity APIs (FEAT-007 / Sprint 1 Task 1.6). **No `mobile/` tree or stub crate is created by this document.** Implement bindings in a later mobile TASK.
+Documents the Dart ↔ Rust boundary for identity APIs (FEAT-007 / FEAT-051).
+
+**M5 status (FEAT-051):** `mobile/lib/identity/` implements sealed-blob persistence via
+iOS Keychain / Android Keystore (`flutter_secure_storage` plugin) and an
+`IdentityFfiBridge` surface matching the table below. CI uses `FixtureIdentityFfi`
++ `MemorySealedStore`. Soft gap: compiled `sovereign-crypto` cdylib / flutter_rust_bridge
+for production AEAD seal/unseal is not linked in the beta APK — replace
+`FixtureIdentityFfi` with the native channel before production unlock claims.
 
 ## Rules
 

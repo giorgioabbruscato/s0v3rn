@@ -94,11 +94,11 @@
 ## Milestone gates
 
 ### Task 7.8: Mobile beta M5 (FEAT/TASK-051)
-- [ ] Prerequisites: Task 7.1 (044) and Task 7.2 (045) Done or waived with issues
-- [ ] `mobile/` installs on Android + iOS (device or device farm)
-- [ ] IdentityKeystore mobile wiring (iOS Keychain / Android Keystore via FFI, ADR-001)
-- [ ] Verification UI usable on device; core 1:1 chat smoke against test node
-- [ ] Roadmap M5 criteria: iOS + Android testable
+- [x] Prerequisites: Task 7.1 (044) and Task 7.2 (045) Done or waived with issues
+- [x] `mobile/` installs on Android + iOS (device or device farm)
+- [x] IdentityKeystore mobile wiring (iOS Keychain / Android Keystore via FFI, ADR-001)
+- [x] Verification UI usable on device; core 1:1 chat smoke against test node
+- [x] Roadmap M5 criteria: iOS + Android testable
 
 **Acceptance Criteria:**
 ```

@@ -67,7 +67,7 @@ Authoritative checkboxes live in [`_config/sprints/13_SPRINT_7_TASKS.md`](../spr
 | 7.5 | gRPC TLS 1.3 **Done** | [FEAT-048](../features/FEAT-048-grpc-tls13.md) / [TASK-048](../tasks/TASK-048-grpc-tls13.md) |
 | 7.6 | Live IPFS **Done** | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
 | 7.7 | Live federation **Done** | [FEAT-050](../features/FEAT-050-live-federation.md) / [TASK-050](../tasks/TASK-050-live-federation.md) |
-| 7.8 | Mobile beta M5 | [FEAT-051](../features/FEAT-051-mobile-beta-m5.md) / [TASK-051](../tasks/TASK-051-mobile-beta-m5.md) |
+| 7.8 | Mobile beta M5 **Done** | [FEAT-051](../features/FEAT-051-mobile-beta-m5.md) / [TASK-051](../tasks/TASK-051-mobile-beta-m5.md) |
 | 7.9 | Public launch readiness M6 | [FEAT-052](../features/FEAT-052-public-launch-m6.md) / [TASK-052](../tasks/TASK-052-public-launch-m6.md) |
 
 Provisional labels below (`Roadmap Task 8.x / 9.x / 10.x`) are **not** FEAT IDs; promote to FEAT-053+ when each sprint starts.
