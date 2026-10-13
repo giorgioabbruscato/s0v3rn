@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-026 session e2e (Sprint 4 Task 4.7)
-- **Next:** FEAT-027 session security (Task 4.8)
+- **Last finished:** FEAT-027 session security (Sprint 4 complete)
+- **Next:** Sprint 5 FEAT-028 hierarchical group keys (Task 5.1)
 - **Continue?** Yes

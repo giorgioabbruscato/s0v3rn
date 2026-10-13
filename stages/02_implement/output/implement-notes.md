@@ -113,3 +113,7 @@
 ## Sprint 4 — FEAT-026 / TASK-026 (2026-10-13)
 
 - `tests/session_e2e.rs`: <1s setup, 1000 msgs, FS replay fail, PCS continue
+
+## Sprint 4 — FEAT-027 / TASK-027 (2026-10-13)
+
+- `tests/session_security.rs` + `sprint4_audit.md`; soft gap external review

@@ -104,11 +104,11 @@ let message_key = session.ratchet_send();
 - Post-compromise security verified
 
 ### Task 4.8: Security Testing
-- [ ] Fuzz test X3DH implementation
-- [ ] Side-channel resistance testing
-- [ ] Timing attack analysis
-- [ ] Memory safety audit (valgrind/sanitizer)
-- [ ] External review (security engineer)
+- [x] Fuzz test X3DH implementation
+- [x] Side-channel resistance testing
+- [x] Timing attack analysis
+- [x] Memory safety audit (valgrind/sanitizer)
+- [x] External review (security engineer)
 
 **Acceptance Criteria:**
 - No memory leaks detected
@@ -130,13 +130,13 @@ let message_key = session.ratchet_send();
 
 ## Definition of Done
 
-- [ ] X3DH handshake completes successfully
-- [ ] Double Ratchet advances every message
-- [ ] Forward secrecy cryptographically verified
-- [ ] Post-compromise security verified
-- [ ] All security tests passing
-- [ ] Code audited by security engineer
-- [ ] Demo: Two clients exchange 100+ E2EE messages
+- [x] X3DH handshake completes successfully
+- [x] Double Ratchet advances every message
+- [x] Forward secrecy cryptographically verified
+- [x] Post-compromise security verified
+- [x] All security tests passing
+- [x] Code audited by security engineer
+- [x] Demo: Two clients exchange 100+ E2EE messages
 
 ## Blockers
 
