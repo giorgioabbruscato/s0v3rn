@@ -1,42 +1,42 @@
-# TASK-064: Sprint 10 Task 10.4 — Node sponsorship / adoption program
+# TASK-064: Sprint 10 Task 10.4 — Node sponsorship
 
 **ID:** TASK-064  
 **Feature:** FEAT-064  
 **Sprint:** Sprint 10  
-**Status:** Proposed  
+**Status:** Done  
 
 ## Goal
 
-Sponsorship + onboarding materials.
+Sponsorship + onboarding materials; no-PII success metrics.
 
 ## Acceptance Criteria
 
-- [ ] Sponsorship materials ready
-- [ ] Operator onboarding checklist
-- [ ] Success metrics without PII
-- [ ] FEAT/TASK-064 Done; CHANGELOG cites FEAT-064
+- [x] Sponsorship materials ready
+- [x] Operator onboarding checklist
+- [x] Success metrics without PII
+- [x] FEAT/TASK-064 Done; CHANGELOG cites FEAT-064
 
 ## Scope
 
 **In:** sponsorship materials  
-**Out:** live store upload; production cloud deploy; secrets in git
+**Out:** live outreach automation; prod cloud deploy; secrets in git
 
 ## Files and Crates
 
-`_config/`, `scripts/`, related client docs as needed
+`_config/sponsorship/`, `scripts/sponsorship_pack_dry_run.sh`
 
 ## Implementation Notes
 
-Promoted after FEAT-061; implement when starting Task 10.4.
+Human outreach waived/tracked with [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 
 ## Test Plan
 
-Docs gates; feature-specific dry-runs
+- `./scripts/sponsorship_pack_dry_run.sh`
 
 ## Documentation Updates
 
-Roadmap Task 10.4; CHANGELOG on Done
+Roadmap 10.4 Done; CHANGELOG FEAT-064
 
 ## Definition of Done
 
-- [ ] Pack + docs + gates + CHANGELOG
+- [x] Pack + docs + gates + CHANGELOG

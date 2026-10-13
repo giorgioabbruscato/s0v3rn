@@ -1,7 +1,7 @@
 # FEAT-064: Node sponsorship / adoption program
 
 **ID:** FEAT-064  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 ## Problem / User Value
@@ -10,35 +10,39 @@ Roadmap Task 10.4: sponsorship materials, operator onboarding, success metrics w
 
 ## Behavior
 
-Program materials and onboarding checklist ready for human outreach.
+Program pack ready for human outreach; no automated sponsor/operator recruitment from engineering.
 
 ## Architecture
 
-Docs/runbooks under `_config/`; no production cloud deploy from this feature.
+- `_config/sponsorship/program-overview.md`
+- `_config/sponsorship/operator-onboarding-checklist.md`
+- `_config/sponsorship/success-metrics.md`
+- `scripts/sponsorship_pack_dry_run.sh`
 
 ## Public APIs / UI Surfaces
 
-Operator-facing runbooks and templates only (unless noted at implement time).
+Operator checklists and metrics templates only.
 
 ## Security and Privacy
 
-No PII in templates; no secrets in git; human-owned external actions stay waived via issues.
+No PII in metrics; keys never in git; follows GDPR ops notes.
 
 ## Configuration, Limits, and TTLs
 
-Documented at implement time.
+Deployment minimums per `_config/deployment.md`; capacity watch shared with FEAT-062.
 
 ## Testing
 
-Docs gates; dry-run checklists where applicable.
+- `./scripts/sponsorship_pack_dry_run.sh`
 
 ## Related Documents
 
 - ADRs: `_config/architecture-decisions.md`
 - Tasks: TASK-064
+- Human outreach: [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
 - Roadmap Task 10.4
 
 ## How to Operate / Debug
 
-1. Promote TASK-064 when starting the roadmap task.
-2. Prefer local/docs-only work; no store/prod cloud automation.
+1. `./scripts/sponsorship_pack_dry_run.sh`
+2. Humans run outreach; agents must not.

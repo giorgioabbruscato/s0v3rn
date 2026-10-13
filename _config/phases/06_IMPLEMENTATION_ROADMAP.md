@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8–9 Done; Sprint 10.1–10.3 (FEAT-061–063) **Done**; next Task 10.4 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8–9 Done; Sprint 10.1–10.4 (FEAT-061–064) **Done**; next Task 10.5 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -153,10 +153,10 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] DPIA / processing records updated for self-host + hosted beta paths
 - [x] Retention / deletion / export claims verified against product behavior
 
-### Roadmap Task 10.4: Node sponsorship / adoption program → [FEAT-064](../features/FEAT-064-node-sponsorship.md) / [TASK-064](../tasks/TASK-064-node-sponsorship.md)
-- [ ] Sponsorship program materials ready (Risk mitigation)
-- [ ] Operator onboarding checklist for sponsored nodes
-- [ ] Success metrics (uptime, geographic spread) without PII
+### Roadmap Task 10.4: Node sponsorship / adoption program → [FEAT-064](../features/FEAT-064-node-sponsorship.md) / [TASK-064](../tasks/TASK-064-node-sponsorship.md) **Done**
+- [x] Sponsorship program materials ready (Risk mitigation)
+- [x] Operator onboarding checklist for sponsored nodes
+- [x] Success metrics (uptime, geographic spread) without PII
 
 ### Roadmap Task 10.5: Public docs site + self-host quickstart polish → [FEAT-065](../features/FEAT-065-public-docs-site.md) / [TASK-065](../tasks/TASK-065-public-docs-site.md)
 - [ ] Public docs site published (architecture, threat model, self-host)

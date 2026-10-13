@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-064 Node sponsorship/adoption pack: program overview, onboarding checklist, no-PII metrics (TASK-064)
 - FEAT-063 GDPR/FADP legal pack: DPIA/processing records + retention/export claims; counsel waived [#8] (TASK-063)
 - FEAT-062 Beta cohort ops: acquisition/support/capacity packs + no-PII health template; live recruit waived [#9] (TASK-062)
 - FEAT-061 App Store / Play packaging readiness pack (runbooks, nutrition labels, rollback); human upload [#9] (TASK-061)
