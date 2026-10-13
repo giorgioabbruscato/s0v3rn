@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-040 Swarm assignment and rotation API (TASK-040)
 - FEAT-039 Pre-key management API with rate limiting (TASK-039)
 - FEAT-038 Message store/retrieve/delete REST endpoints (TASK-038)
 - FEAT-037 SQLite DB layer with migrations and sealed columns (TASK-037)

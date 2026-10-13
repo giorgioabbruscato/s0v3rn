@@ -165,3 +165,7 @@
 ## Sprint 6 — FEAT-039 / TASK-039 (2026-10-13)
 
 - Pre-key management API with rate limiting
+
+## Sprint 6 — FEAT-040 / TASK-040 (2026-10-13)
+
+- Swarm assignment and rotation API

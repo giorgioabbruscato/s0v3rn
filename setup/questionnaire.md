@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-039 (Sprint 6)
-- **Next:** FEAT-040
+- **Last finished:** FEAT-040 (Sprint 6)
+- **Next:** FEAT-041
 - **Continue?** Yes
