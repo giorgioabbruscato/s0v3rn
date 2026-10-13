@@ -153,3 +153,7 @@
 ## Sprint 6 — FEAT-036 / TASK-036 (2026-10-13)
 
 - Server binary with TOML/env config and /health
+
+## Sprint 6 — FEAT-037 / TASK-037 (2026-10-13)
+
+- SQLite DB layer with migrations and sealed columns

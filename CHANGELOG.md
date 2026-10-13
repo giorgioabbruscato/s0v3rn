@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-037 SQLite DB layer with migrations and sealed columns (TASK-037)
 - FEAT-036 Server binary with TOML/env config and /health (TASK-036)
 - FEAT-035 File sharing e2e across tiers with erasure survival (TASK-035)
 - FEAT-034 Group chat e2e (5 members, 100 messages, add/remove) (TASK-034)
