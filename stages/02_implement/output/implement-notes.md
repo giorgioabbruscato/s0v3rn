@@ -161,3 +161,7 @@
 ## Sprint 6 — FEAT-038 / TASK-038 (2026-10-13)
 
 - Message store/retrieve/delete REST endpoints
+
+## Sprint 6 — FEAT-039 / TASK-039 (2026-10-13)
+
+- Pre-key management API with rate limiting
