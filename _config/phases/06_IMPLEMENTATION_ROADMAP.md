@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8–9 Done (FEAT-057–060); next Task 10.1 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8–9 Done (FEAT-057–060); Sprint 10.1 (FEAT-061) **Done**; next Task 10.2 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -136,11 +136,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 **Phase:** 6 (Deployment / public launch ops)  
 **Goal:** Move from M6 *readiness* (FEAT-052) to store packaging, cohort ops, legal, and adoption
 
-### Roadmap Task 10.1: App Store / Play Store packaging
-- [ ] Codesign beyond `--no-codesign` for release artifacts
-- [ ] Store listing assets + privacy nutrition labels aligned with no-PII design
-- [ ] Internal/test track uploads documented
-- [ ] Rollback / hotfix packaging path recorded
+### Roadmap Task 10.1: App Store / Play Store packaging → [FEAT-061](../features/FEAT-061-store-packaging.md) / [TASK-061](../tasks/TASK-061-store-packaging.md) **Done**
+- [x] Codesign beyond `--no-codesign` for release artifacts
+- [x] Store listing assets + privacy nutrition labels aligned with no-PII design
+- [x] Internal/test track uploads documented
+- [x] Rollback / hotfix packaging path recorded
 
 ### Roadmap Task 10.2: Beta cohort ops (~1,000 users) → [FEAT-062](../features/FEAT-062-beta-cohort-ops.md) / [TASK-062](../tasks/TASK-062-beta-cohort-ops.md)
 - [ ] Acquisition/runbooks owning the user goal (instrumentation already in FEAT-052)
