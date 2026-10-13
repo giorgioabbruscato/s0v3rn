@@ -133,3 +133,7 @@
 ## Sprint 5 — FEAT-031 / TASK-031 (2026-10-13)
 
 - encrypt_file/decrypt_file/progress
+
+## Sprint 5 — FEAT-032 / TASK-032 (2026-10-13)
+
+- erase_medium/erase_large recover helpers

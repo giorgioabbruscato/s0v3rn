@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-031
-- **Next:** FEAT-032 file erasure
+- **Last finished:** FEAT-032
+- **Next:** FEAT-033 file tiers IPFS
 - **Continue?** Yes
