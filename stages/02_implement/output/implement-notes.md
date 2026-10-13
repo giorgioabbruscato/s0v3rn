@@ -53,3 +53,9 @@
 - New crate `sovereign-protocol` with `MessageSender` (rate limit + PoW envelope)
 - `_config/pow-calibration.md` for Task 2.6 calibration / battery methodology notes
 - `PowSolution::from_nonce` for receive-path verify
+
+## Sprint 2 — FEAT-013 / TASK-013 (2026-10-13)
+
+- Golden vectors from Rust `SafetyNumber` → `mobile/assets/safety_vectors.json`
+- `RustVectorVerificationBridge` + E2E Flutter test (both key orders match)
+- QA checklist for camera/user study; platform SDKs not present on this agent host
