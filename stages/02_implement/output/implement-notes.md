@@ -125,3 +125,7 @@
 ## Sprint 5 — FEAT-029 / TASK-029 (2026-10-13)
 
 - add_member/remove_member/set_admin
+
+## Sprint 5 — FEAT-030 / TASK-030 (2026-10-13)
+
+- seal_message/open_message
