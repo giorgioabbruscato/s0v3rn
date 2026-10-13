@@ -5,7 +5,6 @@ use axum::http::StatusCode;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
-use serde_json::json;
 use sha2::{Digest, Sha256};
 
 use crate::state::AppState;
@@ -102,6 +101,5 @@ mod tests {
         let b = assign_nodes("Sov_a", &dir, 1);
         assert_eq!(a, b);
         assert_eq!(a.len(), 7);
-        let _ = json!({});
     }
 }

@@ -105,6 +105,9 @@ pub struct FederationConfig {
     /// Whether federation endpoints are enabled.
     #[serde(default = "default_true")]
     pub enabled: bool,
+    /// Seed peer base URLs (`http://` or `https://`) for outbound handshake/relay/lookup (FEAT-050).
+    #[serde(default)]
+    pub peers: Vec<String>,
 }
 
 fn default_true() -> bool {
@@ -113,7 +116,10 @@ fn default_true() -> bool {
 
 impl Default for FederationConfig {
     fn default() -> Self {
-        Self { enabled: true }
+        Self {
+            enabled: true,
+            peers: Vec::new(),
+        }
     }
 }
 
@@ -171,6 +177,19 @@ impl Config {
         }
         if let Ok(v) = env::var("SOVEREIGN_IPFS_API") {
             cfg.ipfs.api_url = v;
+        }
+        if let Ok(v) = env::var("SOVEREIGN_FEDERATION_PEERS") {
+            cfg.federation.peers = v
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+        }
+        if let Ok(v) = env::var("SOVEREIGN_FEDERATION_ENABLED") {
+            cfg.federation.enabled = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
         }
         if cfg.node.id == "auto-generate" || cfg.node.id.is_empty() {
             let mut bytes = [0u8; 16];
@@ -304,6 +323,40 @@ api_url = ""
         )
         .unwrap();
         assert!(Config::load(&path).is_err());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn federation_peers_env_override() {
+        let dir = env::temp_dir().join(format!("sov-cfg-fed-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "127.0.0.1:0"
+data_dir = "/tmp/sov-test"
+db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+[federation]
+enabled = true
+peers = []
+"#
+        )
+        .unwrap();
+        env::set_var(
+            "SOVEREIGN_FEDERATION_PEERS",
+            "https://peer.example:8443,http://127.0.0.1:9",
+        );
+        let cfg = Config::load(&path).unwrap();
+        env::remove_var("SOVEREIGN_FEDERATION_PEERS");
+        assert_eq!(cfg.federation.peers.len(), 2);
+        assert!(cfg.federation.peers[0].starts_with("https://"));
         let _ = fs::remove_dir_all(dir);
     }
 

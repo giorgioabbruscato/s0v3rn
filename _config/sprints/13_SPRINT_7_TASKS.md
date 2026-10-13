@@ -81,9 +81,9 @@
 **Maps to:** FEAT-049 / TASK-049 (`live-ipfs`)
 
 ### Task 7.7: Live federation (FEAT/TASK-050)
-- [ ] Multi-node federation handshake/relay/lookup against ≥2 live `sovereign-node` instances (compose)
-- [ ] TLS-aware federation path
-- [ ] No PII logs
+- [x] Multi-node federation handshake/relay/lookup against ≥2 live `sovereign-node` instances (compose)
+- [x] TLS-aware federation path
+- [x] No PII logs
 
 **Acceptance Criteria:**
 - Compose (or equivalent) demo passes handshake, relay, and lookup

@@ -1,4 +1,6 @@
-//! Tier-2 federation REST endpoints.
+//! Tier-2 federation REST endpoints (FEAT-043) + live peer fan-out (FEAT-050).
+//!
+//! Handlers never log ciphertext, recovery material, or sovereign IDs at info level.
 
 use axum::extract::State;
 use axum::http::StatusCode;
@@ -6,9 +8,12 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use tracing::debug;
 
+use crate::federation_client::FederationClient;
 use crate::state::AppState;
 
+/// Federation REST routes.
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/federation/v1/handshake", post(handshake))
@@ -39,6 +44,7 @@ async fn handshake(
     if !body.dpa_accepted || body.peer_server.is_empty() {
         return Err(StatusCode::BAD_REQUEST);
     }
+    debug!(target: "sovereign_node::federation", "inbound handshake accepted");
     state
         .db
         .put_node_status(&body.peer_server, 1.0, true)
@@ -63,8 +69,16 @@ async fn relay(
         return Err(StatusCode::NOT_FOUND);
     }
     let ct = hex::decode(&body.ciphertext_hex).map_err(|_| StatusCode::BAD_REQUEST)?;
+    if ct.is_empty() || body.home_server.is_empty() {
+        return Err(StatusCode::BAD_REQUEST);
+    }
     // Store under a federation swarm id derived from home_server.
     let mid = format!("fed-{}", hex::encode(&ct[..ct.len().min(8)]));
+    debug!(
+        target: "sovereign_node::federation",
+        bytes = ct.len(),
+        "inbound relay stored"
+    );
     state
         .db
         .store_message(&mid, &format!("fed:{}", body.home_server), &ct, 3600)
@@ -84,15 +98,44 @@ async fn lookup(
     if !state.config.federation.enabled {
         return Err(StatusCode::NOT_FOUND);
     }
-    // Local node is home unless swarm assignment says otherwise.
-    let home = state
-        .db
-        .get_swarm(&q.sovereign_id)
-        .ok()
-        .map(|_| state.config.node.id.clone())
-        .unwrap_or_else(|| state.config.node.id.clone());
+    if q.sovereign_id.is_empty() {
+        return Err(StatusCode::BAD_REQUEST);
+    }
+
+    // Local assignment wins.
+    if state.db.get_swarm(&q.sovereign_id).is_ok() {
+        debug!(target: "sovereign_node::federation", "lookup satisfied locally");
+        return Ok(Json(json!({
+            "sovereign_id": q.sovereign_id,
+            "home_server": state.config.node.id,
+        })));
+    }
+
+    // Fan-out to configured peers (HTTP or HTTPS).
+    if !state.config.federation.peers.is_empty() {
+        if let Ok(client) = FederationClient::new() {
+            for peer in &state.config.federation.peers {
+                match client.lookup(peer, &q.sovereign_id).await {
+                    Ok(reply) if !reply.home_server.is_empty() => {
+                        debug!(target: "sovereign_node::federation", "lookup satisfied via peer");
+                        return Ok(Json(json!({
+                            "sovereign_id": q.sovereign_id,
+                            "home_server": reply.home_server,
+                        })));
+                    }
+                    Ok(_) => {}
+                    Err(_) => {
+                        debug!(target: "sovereign_node::federation", "lookup peer miss/unreachable");
+                    }
+                }
+            }
+        }
+    }
+
+    // Default: this node claims home (no PII beyond the public id in the response body).
+    debug!(target: "sovereign_node::federation", "lookup defaulting to local home");
     Ok(Json(json!({
         "sovereign_id": q.sovereign_id,
-        "home_server": home,
+        "home_server": state.config.node.id,
     })))
 }

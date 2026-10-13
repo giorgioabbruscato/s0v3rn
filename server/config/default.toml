@@ -20,6 +20,9 @@ rotation_hours = 24
 
 [federation]
 enabled = true
+# Seed peers for outbound federation (FEAT-050). Comma-separated via SOVEREIGN_FEDERATION_PEERS.
+# Use https:// for TLS-aware peers (FEAT-048). Example compose: http://node-b:8443
+peers = []
 
 # FEAT-049: Large-tier IPFS. Default stub; set live=true + api_url for Kubo.
 # Env: SOVEREIGN_IPFS_LIVE, SOVEREIGN_IPFS_API

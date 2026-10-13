@@ -1,0 +1,52 @@
+# FEAT-050 — local multi-node federation (≥2 sovereign-node instances).
+# Compose/local only — never use as a public cloud deploy.
+#
+#   docker compose -f docker-compose.federation.yml up --build -d
+#   ./scripts/federation_live_smoke.sh
+#
+# TLS-aware: set peers to https://… (reqwest/rustls). For gRPC TLS on each node,
+# combine with docker-compose.grpc-tls.yml / FEAT-048 certs.
+# Internal compose mesh uses http:// between services; host smoke may use either.
+
+services:
+  node-a:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      SOVEREIGN_NODE_ID: node-a
+      SOVEREIGN_BIND_ADDRESS: 0.0.0.0:8443
+      SOVEREIGN_GRPC_ADDRESS: 0.0.0.0:8444
+      SOVEREIGN_DATA_DIR: /var/lib/sovereignchat
+      SOVEREIGN_DB_KEY_HEX: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      SOVEREIGN_FEDERATION_ENABLED: "true"
+      SOVEREIGN_FEDERATION_PEERS: "http://node-b:8443"
+      RUST_LOG: info
+    ports:
+      - "18443:8443"
+      - "18444:8444"
+    volumes:
+      - fed-a-data:/var/lib/sovereignchat
+
+  node-b:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      SOVEREIGN_NODE_ID: node-b
+      SOVEREIGN_BIND_ADDRESS: 0.0.0.0:8443
+      SOVEREIGN_GRPC_ADDRESS: 0.0.0.0:8444
+      SOVEREIGN_DATA_DIR: /var/lib/sovereignchat
+      SOVEREIGN_DB_KEY_HEX: "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+      SOVEREIGN_FEDERATION_ENABLED: "true"
+      SOVEREIGN_FEDERATION_PEERS: "http://node-a:8443"
+      RUST_LOG: info
+    ports:
+      - "28443:8443"
+      - "28444:8444"
+    volumes:
+      - fed-b-data:/var/lib/sovereignchat
+
+volumes:
+  fed-a-data:
+  fed-b-data:

@@ -187,7 +187,10 @@ mod tls_tests {
                 assignment: "hash-based".into(),
                 rotation_hours: 24,
             },
-            federation: FederationConfig { enabled: true },
+            federation: FederationConfig {
+                enabled: true,
+                peers: vec![],
+            },
             ipfs: crate::config::IpfsConfig::default(),
         };
         AppState {

@@ -105,6 +105,26 @@ export SOVEREIGN_IPFS_LIVE=true SOVEREIGN_IPFS_API=http://127.0.0.1:5001
 - App-level TTL still applies via unpin/`delete`; Kubo pin TTL gaps are documented in verify-notes.
 - Evidence: `stages/03_verify/output/verify-notes-feat-049.md`
 
+### Live multi-node federation (FEAT-050)
+
+Outbound peer URLs (`http://` or `https://`) via `[federation].peers` / `SOVEREIGN_FEDERATION_PEERS`. Automated proof does not require Docker:
+
+```bash
+./scripts/federation_live_smoke.sh
+# or: cargo test -p server --test federation_live -- --nocapture
+```
+
+Optional compose (≥2 containers, local only):
+
+```bash
+docker compose -f docker-compose.federation.yml up --build -d
+# node-a :18443  node-b :28443 — then re-run the smoke script
+```
+
+- TLS-aware: use `https://` peer bases (reqwest/rustls). Pair with FEAT-048 for gRPC TLS PEMs.
+- Logs: federation target is `sovereign_node::federation` — URLs and byte lengths only; never ciphertext or sovereign IDs at info.
+- Evidence: `stages/03_verify/output/verify-notes-feat-050.md`
+
 ## Monitoring
 
 ### Prometheus Metrics

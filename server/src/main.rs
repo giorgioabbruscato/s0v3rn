@@ -1,21 +1,16 @@
 //! SovereignChat self-hostable node binary.
 
-mod api;
-mod config;
-mod db;
-mod grpc;
-mod state;
-
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::time::Duration;
 
 use tracing_subscriber::EnvFilter;
 
-use crate::config::Config;
-use crate::db::Db;
-use crate::grpc::GrpcTlsMaterial;
-use crate::state::AppState;
+use server::api;
+use server::config::Config;
+use server::db::Db;
+use server::grpc::{self, GrpcTlsMaterial};
+use server::state::AppState;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
@@ -73,23 +68,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 /// Test helper: build router with in-memory DB.
 #[cfg(test)]
 pub fn test_app() -> (axum::Router, AppState) {
+    use server::config::{FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig, SwarmConfig};
+
     let key = [9u8; 32];
     let db = Db::open_memory(key).expect("db");
     let config = Config {
-        node: config::NodeConfig {
+        node: NodeConfig {
             id: "test-node".into(),
             bind_address: "127.0.0.1:0".into(),
             grpc_address: "127.0.0.1:0".into(),
             data_dir: PathBuf::from("/tmp"),
             db_key_hex: hex::encode(key),
-            grpc_tls: config::GrpcTlsConfig::default(),
+            grpc_tls: GrpcTlsConfig::default(),
         },
-        swarm: config::SwarmConfig {
+        swarm: SwarmConfig {
             assignment: "hash-based".into(),
             rotation_hours: 24,
         },
-        federation: config::FederationConfig { enabled: true },
-        ipfs: config::IpfsConfig::default(),
+        federation: FederationConfig {
+            enabled: true,
+            peers: vec![],
+        },
+        ipfs: IpfsConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),

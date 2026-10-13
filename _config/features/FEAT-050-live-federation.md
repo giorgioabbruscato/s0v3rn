@@ -1,7 +1,7 @@
 # FEAT-050: Live multi-node federation
 
 **ID:** FEAT-050  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -22,29 +22,30 @@ Edge cases:
 
 ## Architecture
 
-Extends `server/src/api/federation.rs` (FEAT-043) and gRPC node APIs (FEAT-042). Compose multi-node topology; optional dependency on FEAT-048 for TLS-aware smoke. No PII in federation logs.
+Extends `server/src/api/federation.rs` (FEAT-043) with outbound `FederationClient` (`server/src/federation_client.rs`) for peer fan-out lookup. Compose multi-node topology (`docker-compose.federation.yml`); HTTPS peer URLs via reqwest/rustls; gRPC TLS via FEAT-048. No PII in federation logs (debug: URL + byte lengths only).
 
 ## Public APIs / UI Surfaces
 
-- Existing federation REST/gRPC surfaces exercised live
-- Compose service names / env for peer addresses
-- Smoke/integration test entrypoint documented
+- Existing federation REST surfaces exercised live (`/federation/v1/handshake|message/relay|user/lookup`)
+- Env: `SOVEREIGN_FEDERATION_PEERS` (comma-separated `http(s)://` bases), `SOVEREIGN_FEDERATION_ENABLED`
+- Smoke: `scripts/federation_live_smoke.sh`; automated: `cargo test -p server --test federation_live`
 
 ## Security and Privacy
 
-- TLS-aware federation; no PII in logs.
-- Encrypted blobs only at rest (with FEAT-047 when promoted).
+- TLS-aware federation (`https://` peers); no PII in logs.
+- Encrypted blobs only at rest (FEAT-047).
 - Do not log recovery material or message plaintext.
 
 ## Configuration, Limits, and TTLs
 
-- Peer list / seed nodes via TOML/env
-- Existing TTLs and rate limits unchanged unless compose needs higher test limits (document)
+- Peer list / seed nodes via TOML `[federation].peers` or `SOVEREIGN_FEDERATION_PEERS`
+- Existing TTLs and rate limits unchanged
 
 ## Testing
 
-- Integration/smoke: ≥2 live nodes handshake, relay, lookup
-- Automate in CI if feasible; otherwise document compose + script in verify-notes
+- Integration: `server/tests/federation_live.rs` — ≥2 live loopback Axum stacks handshake, relay, lookup
+- Compose optional: `docker-compose.federation.yml` + curl path in smoke script
+- HTTPS URL shape accepted; connect failures map to `Unreachable`/`Timeout` (no panic)
 
 ## Related Documents
 
@@ -52,10 +53,11 @@ Extends `server/src/api/federation.rs` (FEAT-043) and gRPC node APIs (FEAT-042).
 - Phase / sprint: `_config/sprints/13_SPRINT_7_TASKS.md` Task 7.7
 - Tasks: TASK-050
 - Related: FEAT-043, FEAT-042, FEAT-048
-- Changelog: Unreleased item referencing FEAT-050 (on implementation)
+- Changelog: Unreleased item referencing FEAT-050
+- Evidence: `stages/03_verify/output/verify-notes-feat-050.md`
 
 ## How to Operate / Debug
 
-1. `docker compose` (or documented) up two nodes; run federation smoke.
-2. On failure, check peer URLs, TLS certs, and DPA handshake logs (redact secrets).
-3. Prefer FEAT-048 TLS profile for production-like smoke.
+1. Preferred automated proof: `./scripts/federation_live_smoke.sh` (or `cargo test -p server --test federation_live`).
+2. Optional compose: `docker compose -f docker-compose.federation.yml up --build -d` then re-run smoke (ports 18443/28443).
+3. On failure, check peer URLs, TLS certs, and DPA handshake logs (redact secrets). Prefer `https://` peers in production; FEAT-048 for gRPC TLS.
