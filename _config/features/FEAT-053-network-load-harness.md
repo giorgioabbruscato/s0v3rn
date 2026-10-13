@@ -1,7 +1,7 @@
 # FEAT-053: Network load test harness
 
 **ID:** FEAT-053  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -18,26 +18,28 @@ Edge cases: peer down mid-load → measured recovery; overload → clear backpre
 
 ## Architecture
 
-Extends `sovereign-network` / test harness patterns from FEAT-018. Local/compose only for CI; no cloud prod load against third parties without consent.
+`crates/sovereign-network/src/load_harness.rs` extends FEAT-018 `TestNetwork` with `sustained_onion_load`, `swarm_failure_reassignment`, and `run_baseline`. Local/in-process only.
 
 ## Public APIs / UI Surfaces
 
-- CLI or `cargo test` / script entrypoint for load scenarios
-- Report artifact under `stages/03_verify/output/`
+- `LoadConfig` / `LoadBaselineReport` / `percentile`
+- `cargo test -p sovereign-network load_harness`
+- `./scripts/network_load_harness.sh`
+- Report: `stages/03_verify/output/network-load-baseline.md`
 
 ## Security and Privacy
 
-No PII in load artifacts; ciphertext-only traffic.
+No PII in load artifacts; ciphertext-sized opaque bytes only.
 
 ## Configuration, Limits, and TTLs
 
-Document peer count, message rate, duration via env/TOML.
+- `SOVEREIGN_LOAD_ROUNDS` (default 200)
+- `SOVEREIGN_LOAD_PAYLOAD_LEN` (default 64, max 900)
 
 ## Testing
 
-- Multi-peer sustained load
-- Swarm failure / reassignment scripted
-- Baseline p50/p95 report
+- Unit: percentiles, sustained load, swarm failure reassignment
+- Integration: writes baseline markdown report
 
 ## Related Documents
 
@@ -46,9 +48,10 @@ Document peer count, message rate, duration via env/TOML.
 - Tasks: TASK-053
 - Capacity plan: `_config/capacity-instrumentation-plan.md`
 - Prior: FEAT-018
+- Evidence: `stages/03_verify/output/verify-notes-feat-053.md`
 
 ## How to Operate / Debug
 
-1. Promote TASK-053; implement harness under Sprint 8.
-2. Run locally/compose; attach report to verify-notes.
-3. Never run destructive load against production third-party nodes.
+1. `./scripts/network_load_harness.sh`
+2. Inspect `stages/03_verify/output/network-load-baseline.md`
+3. Never run against production third-party nodes.

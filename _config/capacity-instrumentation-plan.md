@@ -43,7 +43,7 @@ Expose / plan for (names illustrative; implement in Sprint 8+ as needed):
 ## Validation approach (not Done criteria for 052)
 
 1. Local compose smokes (TLS, federation, IPFS) — documented in M6 pack.  
-2. Sprint 8 FEAT-053 network load harness for p50/p95 under multi-peer load.  
+2. Sprint 8 FEAT-053 network load harness for p50/p95 under multi-peer load — **Done** (`stages/03_verify/output/network-load-baseline.md`).  
 3. Human ops for acquisition toward 1,000 users — **Out** of engineering Done.
 
 ## Related

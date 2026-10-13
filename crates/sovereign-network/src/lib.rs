@@ -8,6 +8,7 @@
 
 pub mod cover;
 mod error;
+pub mod load_harness;
 pub mod onion;
 pub mod prekey_dir;
 pub mod route;
@@ -17,6 +18,10 @@ pub mod testnet;
 
 pub use cover::{CoverMode, CoverPolicy};
 pub use error::NetworkError;
+pub use load_harness::{
+    percentile, LatencyStats, LoadBaselineReport, LoadConfig, SwarmFailureReport,
+    DEFAULT_LOAD_ROUNDS, DEFAULT_PAYLOAD_LEN,
+};
 pub use onion::{peel_bytes, recover_payload, OnionPacket, ONION_HOPS, ONION_PACKET_SIZE};
 pub use prekey_dir::PreKeyDirectory;
 pub use route::{NodeDirectory, RelayNode, Route, MIN_REPUTATION};

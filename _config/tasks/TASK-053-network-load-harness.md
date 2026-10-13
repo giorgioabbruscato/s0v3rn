@@ -3,7 +3,7 @@
 **ID:** TASK-053  
 **Feature:** FEAT-053  
 **Sprint:** Sprint 8  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,12 +13,12 @@ Deliver a multi-peer sustained load harness with p50/p95 latency and swarm failu
 
 ## Acceptance Criteria
 
-- [ ] Harness beyond FEAT-018 unit/integration coverage (multi-peer, sustained load)
-- [ ] Measure latency p50/p95 under 3-hop routing load
-- [ ] Swarm failure / reassignment scenarios scripted and recorded
-- [ ] Baseline report linked from verify notes
-- [ ] No PII in load artifacts
-- [ ] FEAT/TASK-053 Status Done when complete; CHANGELOG cites FEAT-053
+- [x] Harness beyond FEAT-018 unit/integration coverage (multi-peer, sustained load)
+- [x] Measure latency p50/p95 under 3-hop routing load
+- [x] Swarm failure / reassignment scenarios scripted and recorded
+- [x] Baseline report linked from verify notes
+- [x] No PII in load artifacts
+- [x] FEAT/TASK-053 Status Done when complete; CHANGELOG cites FEAT-053
 
 ## Scope
 
@@ -27,26 +27,27 @@ Deliver a multi-peer sustained load harness with p50/p95 latency and swarm failu
 
 ## Files and Crates
 
-`crates/sovereign-network/`, `tests/`, scripts, `stages/03_verify/output/`
+`crates/sovereign-network/src/load_harness.rs`, `tests/load_baseline.rs`, `scripts/network_load_harness.sh`, `stages/03_verify/output/network-load-baseline.md`
 
 ## Implementation Notes
 
-Promote at Sprint 8 start (Sprint 7 closed). Prefer compose/local peers.
+Extends `TestNetwork` (FEAT-018). Nearest-rank percentiles. Swarm epoch bump proves reassignment after `fail_nodes(3)`.
 
 ## Test Plan
 
-- Sustained multi-peer run
-- Failure injection + recovery metrics
+- `cargo test -p sovereign-network load_harness`
+- `./scripts/network_load_harness.sh`
 - Gates: architecture + documentation scripts
 
 ## Documentation Updates
 
-- Roadmap Task 8.1 links to FEAT/TASK-053
-- CHANGELOG on implementation
+- Roadmap Task 8.1 boxes checked
+- CHANGELOG Unreleased → FEAT-053
+- Questionnaire → FEAT-054
 
 ## Definition of Done
 
-- [ ] Code + tests
-- [ ] Baseline report
-- [ ] Docs complete; gates pass
-- [ ] CHANGELOG Unreleased cites FEAT-053
+- [x] Code + tests
+- [x] Baseline report
+- [x] Docs complete; gates pass
+- [x] CHANGELOG Unreleased cites FEAT-053
