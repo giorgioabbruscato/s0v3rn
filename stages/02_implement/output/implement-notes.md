@@ -75,3 +75,7 @@
 ## Sprint 3 — FEAT-017 / TASK-017 (2026-10-13)
 
 - `SwarmStore`: RS store on 7 nodes, retrieve ≥4, TTL purge, poll/ack offline queue
+
+## Sprint 3 — FEAT-018 / TASK-018 (2026-10-13)
+
+- `TestNetwork` 10-node harness: onion e2e latency, 3-failure reroute, 1000-message load, RSS helper
