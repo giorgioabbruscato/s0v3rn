@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-019 cover traffic (Sprint 3 complete)
-- **Next:** Sprint 4 FEAT-020 pre-key management (Task 4.1)
+- **Last finished:** FEAT-020 pre-key management (Sprint 4 Task 4.1)
+- **Next:** FEAT-021 X3DH handshake (Task 4.2)
 - **Continue?** Yes

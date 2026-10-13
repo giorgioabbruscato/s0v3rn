@@ -13,6 +13,8 @@ fn crypto_error_display_has_no_secret_payloads() {
         CryptoError::ShareRecoveryFailed.to_string(),
         CryptoError::VaultUnavailable.to_string(),
         CryptoError::InvalidParameter.to_string(),
+        CryptoError::SignatureFailed.to_string(),
+        CryptoError::SessionFailed.to_string(),
     ];
     for msg in msgs {
         assert!(!msg.contains("Sov_"), "unexpected id leak: {msg}");

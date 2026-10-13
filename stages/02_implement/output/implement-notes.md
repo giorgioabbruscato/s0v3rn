@@ -83,3 +83,9 @@
 ## Sprint 3 — FEAT-019 / TASK-019 (2026-10-13)
 
 - `CoverPolicy` / `CoverMode`: Max/Balanced/Power impacts, <20% battery off, wifi_only, 4096-byte cover blobs
+
+## Sprint 4 — FEAT-020 / TASK-020 (2026-10-13)
+
+- `PreKeyBundle::generate` (100 OPK / 3 SPK), replenish, SPK Ed25519 signatures
+- `PreKeyDirectory` upload/download/consume_opk in `sovereign-network`
+- `Identity::sign` / `verify` / `verify_with_verifying_key`

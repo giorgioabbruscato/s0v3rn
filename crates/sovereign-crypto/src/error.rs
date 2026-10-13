@@ -38,4 +38,12 @@ pub enum CryptoError {
     /// Caller supplied invalid lengths or thresholds.
     #[error("invalid cryptographic parameter")]
     InvalidParameter,
+
+    /// Signature verification failed (e.g. signed pre-key / MITM).
+    #[error("signature verification failed")]
+    SignatureFailed,
+
+    /// Session / ratchet desynchronization that cannot be repaired locally.
+    #[error("session resynchronization failed")]
+    SessionFailed,
 }

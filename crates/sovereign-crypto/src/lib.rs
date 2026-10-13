@@ -48,6 +48,7 @@ mod identity;
 mod master;
 mod mnemonic;
 pub mod pow;
+pub mod prekey;
 mod public_id;
 mod safety;
 mod seal;
@@ -66,6 +67,10 @@ pub use public_id::verifying_key_from_public_id;
 pub use pow::{
     benchmark_hashes_per_sec, calculate_pow_difficulty, PowChallenge, PowSolution, BASE_DIFFICULTY,
     MAX_DIFFICULTY, MIN_DIFFICULTY,
+};
+pub use prekey::{
+    OneTimePreKey, PreKeyBundle, PreKeySecrets, SignedPreKey, DEFAULT_OPK_COUNT, DEFAULT_SPK_COUNT,
+    OPK_REPLENISH_THRESHOLD,
 };
 pub use safety::SafetyNumber;
 pub use seal::SealedIdentity;

@@ -7,11 +7,11 @@
 ## Week 1-2: X3DH Implementation
 
 ### Task 4.1: Pre-Key Management
-- [ ] Implement pre-key generation (OPK + SPK + IK)
-- [ ] Create pre-key pool (100 OPK, 3 SPK)
-- [ ] Implement automatic replenishment (when OPK <20)
-- [ ] Add pre-key upload to swarm API
-- [ ] Implement pre-key download with verification
+- [x] Implement pre-key generation (OPK + SPK + IK)
+- [x] Create pre-key pool (100 OPK, 3 SPK)
+- [x] Implement automatic replenishment (when OPK <20)
+- [x] Add pre-key upload to swarm API
+- [x] Implement pre-key download with verification
 
 **Acceptance Criteria:**
 ```rust

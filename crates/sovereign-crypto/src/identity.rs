@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use ed25519_dalek::SigningKey;
+use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use x25519_dalek::{PublicKey as X25519PublicKey, StaticSecret};
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
@@ -109,6 +109,28 @@ impl Identity {
     /// Secret key material—never log or serialize outside OS-protected storage.
     pub fn x25519_secret(&self) -> &StaticSecret {
         &self.x25519_secret
+    }
+
+    /// Sign `message` with the identity Ed25519 key (e.g. signed pre-keys).
+    pub fn sign(&self, message: &[u8]) -> [u8; 64] {
+        self.signing_key.sign(message).to_bytes()
+    }
+
+    /// Verify an Ed25519 signature over `message` for this identity's verifying key.
+    pub fn verify(&self, message: &[u8], signature: &[u8; 64]) -> Result<(), CryptoError> {
+        Self::verify_with_verifying_key(&self.verifying_key_bytes(), message, signature)
+    }
+
+    /// Verify using raw verifying-key bytes (peer identity key).
+    pub fn verify_with_verifying_key(
+        verifying_key: &[u8; 32],
+        message: &[u8],
+        signature: &[u8; 64],
+    ) -> Result<(), CryptoError> {
+        let vk = VerifyingKey::from_bytes(verifying_key).map_err(|_| CryptoError::InvalidParameter)?;
+        let sig = Signature::from_bytes(signature);
+        vk.verify(message, &sig)
+            .map_err(|_| CryptoError::SignatureFailed)
     }
 
     /// Export a BIP-39 mnemonic matching this identity's master entropy length.
@@ -229,6 +251,14 @@ mod tests {
     use crate::verifying_key_from_public_id;
     use crate::{MasterKey, PinSalt};
     use std::collections::HashSet;
+
+    #[test]
+    fn sign_and_verify_round_trip() {
+        let identity = Identity::generate().expect("generate");
+        let sig = identity.sign(b"prekey");
+        identity.verify(b"prekey", &sig).unwrap();
+        assert!(identity.verify(b"other", &sig).is_err());
+    }
 
     #[test]
     fn generate_public_id_has_sov_prefix() {
