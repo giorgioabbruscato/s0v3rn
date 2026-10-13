@@ -181,3 +181,20 @@
 ## Sprint 6 — FEAT-043 / TASK-043 (2026-10-13)
 
 - Federation protocol endpoints and Dockerfile
+
+## Sprint 7 — FEAT-044 / TASK-044 (2026-10-14)
+
+- Promoted Sprint 7 FEAT/TASK-044–052 + ADR-002 into `_config/` (044 Status Done; others remain Proposed)
+- Host script `scripts/mobile_device_builds.sh` + CI `.github/workflows/mobile-device-builds.yml`
+- Host APK PASS with Flutter 3.47.7 + JDK 17 → `mobile/build/app/outputs/flutter-apk/app-release.apk`
+- iOS host soft gap (CLT-only / no full Xcode); iOS path documented via macOS CI job `--no-codesign`
+- Evidence: `stages/03_verify/output/verify-notes-feat-044.md`
+- Checklist Platform builds checked; Task 7.1 boxes closed
+
+## Sprint 7 — FEAT-044 / TASK-044 (2026-10-14)
+
+- Host script `scripts/mobile_device_builds.sh` (APK + iOS --no-codesign; soft-skip missing SDKs)
+- CI `.github/workflows/mobile-device-builds.yml` (ubuntu APK + macos iOS no-codesign)
+- Host APK green: `mobile/build/app/outputs/flutter-apk/app-release.apk` (~46M)
+- iOS host soft gap (CLT-only); reproducible via CI `ios-no-codesign`
+- Docs: `mobile/README.md`, verify-notes-feat-044

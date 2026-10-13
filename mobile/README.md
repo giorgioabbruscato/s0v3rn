@@ -1,17 +1,49 @@
-# sovereignchat
+# SovereignChat mobile (Flutter)
 
-A new Flutter project.
+Privacy-first messenger client. Cryptography stays in Rust FFI; Dart must not implement crypto.
 
-## Getting Started
+## Toolchain pins (FEAT-044)
 
-This project is a starting point for a Flutter application.
+| Tool | Pin / note |
+|------|------------|
+| Flutter | **3.47.7** stable (matches CI `FLUTTER_VERSION`) |
+| Dart | 3.13.5 (from Flutter SDK) |
+| JDK | 17 (Temurin or Homebrew `openjdk@17`) |
+| Android SDK | Platform **36**, Build-Tools **36.0.0** (+ 28.0.3 for Flutter doctor), NDK **28.2.13676358** |
+| iOS | Full **Xcode** (not Command Line Tools alone); build with `--no-codesign` for CI/lab |
 
-A few resources to get you started if this is your first Flutter project:
+## Device builds (FEAT/TASK-044)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### CI (authoritative for both platforms)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Workflow: [`.github/workflows/mobile-device-builds.yml`](../.github/workflows/mobile-device-builds.yml)
+
+- `android-apk`: `flutter build apk --release` on `ubuntu-latest`
+- `ios-no-codesign`: `flutter build ios --release --no-codesign` on `macos-latest`
+- Artifacts uploaded for M5 consumption (unsigned / debug-signed only; no store secrets)
+
+### Host script
+
+```bash
+# From repo root — skips platforms whose toolchain is missing unless --strict
+./scripts/mobile_device_builds.sh          # both
+./scripts/mobile_device_builds.sh android
+./scripts/mobile_device_builds.sh ios
+```
+
+Expected artifacts:
+
+- Android: `mobile/build/app/outputs/flutter-apk/app-release.apk`
+- iOS: `mobile/build/ios/iphoneos/Runner.app`
+
+Evidence: `stages/03_verify/output/verify-notes-feat-044.md`
+
+## Tests
+
+```bash
+cd mobile && flutter test
+```
+
+## Out of scope here
+
+App Store / Play Store codesign and upload (Roadmap Task 10.1).

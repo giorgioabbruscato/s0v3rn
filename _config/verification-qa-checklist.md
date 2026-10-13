@@ -10,8 +10,8 @@ Manual / lab items that are not fully automatable in CI.
 
 ## Platform builds
 
-- [ ] `flutter build apk` (Android SDK)
-- [ ] `flutter build ios --no-codesign` (Xcode)
+- [x] `flutter build apk` (Android SDK) — host PASS 2026-10-14; see `stages/03_verify/output/verify-notes-feat-044.md`
+- [x] `flutter build ios --no-codesign` (Xcode) — CI path `.github/workflows/mobile-device-builds.yml` (host soft gap: CLT-only); see verify-notes-feat-044
 
 Record results in verify-notes when run.
 

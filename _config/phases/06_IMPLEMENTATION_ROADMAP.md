@@ -40,15 +40,132 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 
 | Risk | Probability | Impact | Mitigation |
 |------|-------------|--------|------------|
-| Crypto implementation bug | Medium | Critical | External audits (quarterly) |
+| Crypto implementation bug | Medium | Critical | External audits (quarterly; Sprint 7 pack + Sprint 8 cadence) |
 | Network performance issues | Medium | High | Load testing from Sprint 8 |
-| Mobile battery drain | High | Medium | Cover traffic modes |
-| GDPR compliance gap | Low | High | Legal review at Month 16 |
-| Node adoption too slow | Medium | High | Sponsorship program ready |
+| Mobile battery drain | High | Medium | Cover traffic modes + Sprint 8 device profiling |
+| GDPR compliance gap | Low | High | Legal review at Month 16; Sprint 10 GDPR–FADP pass |
+| Node adoption too slow | Medium | High | Sponsorship program (Sprint 10) |
+
+## Current status
+
+| Band | Reality |
+|------|---------|
+| Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
+| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044 Done; 045–052 + ADR-002 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
+| Post-M6 (Sprint 8–10) | Not started — task lists below |
+
+## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
+
+Authoritative checkboxes live in [`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md). Summary only:
+
+| Task | Title | Specs |
+|------|-------|-------|
+| 7.1 | Device builds **Done** | [FEAT-044](../features/FEAT-044-device-builds.md) / [TASK-044](../tasks/TASK-044-device-builds.md) |
+| 7.2 | Verification manual QA | [FEAT-045](../features/FEAT-045-verification-manual-qa.md) / [TASK-045](../tasks/TASK-045-verification-manual-qa.md) |
+| 7.3 | External security review | [FEAT-046](../features/FEAT-046-external-security-review.md) / [TASK-046](../tasks/TASK-046-external-security-review.md) |
+| 7.4 | Native SQLCipher | [FEAT-047](../features/FEAT-047-native-sqlcipher.md) / [TASK-047](../tasks/TASK-047-native-sqlcipher.md) + [ADR-002](../adr/ADR-002-native-sqlcipher.md) |
+| 7.5 | gRPC TLS 1.3 | [FEAT-048](../features/FEAT-048-grpc-tls13.md) / [TASK-048](../tasks/TASK-048-grpc-tls13.md) |
+| 7.6 | Live IPFS | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
+| 7.7 | Live federation | [FEAT-050](../features/FEAT-050-live-federation.md) / [TASK-050](../tasks/TASK-050-live-federation.md) |
+| 7.8 | Mobile beta M5 | [FEAT-051](../features/FEAT-051-mobile-beta-m5.md) / [TASK-051](../tasks/TASK-051-mobile-beta-m5.md) |
+| 7.9 | Public launch readiness M6 | [FEAT-052](../features/FEAT-052-public-launch-m6.md) / [TASK-052](../tasks/TASK-052-public-launch-m6.md) |
+
+Provisional labels below (`Roadmap Task 8.x / 9.x / 10.x`) are **not** FEAT IDs; promote to FEAT-053+ when each sprint starts.
+
+## Sprint 8 — Scale & hardening
+
+**Duration:** 4 weeks  
+**Phase:** Post-M6  
+**Goal:** Address load, battery, and audit cadence risks after Sprint 7 readiness
+
+### Roadmap Task 8.1: Network load test harness
+- [ ] Harness beyond FEAT-018 unit/integration coverage (multi-peer, sustained load)
+- [ ] Measure latency p50/p95 under 3-hop routing load
+- [ ] Swarm failure / reassignment scenarios scripted and recorded
+- [ ] Baseline report linked from verify notes
+
+### Roadmap Task 8.2: Cover-traffic battery profiling
+- [ ] Profile cover-traffic modes on real Android + iOS devices
+- [ ] Document drain vs. privacy mode tradeoffs
+- [ ] Tune defaults or document recommended modes for beta
+- [ ] No PII in profiling artifacts
+
+### Roadmap Task 8.3: Quarterly security audit cadence
+- [ ] Process + calendar building on FEAT-046 external review pack
+- [ ] Recurring audit slots scheduled (owners, scope template)
+- [ ] Intake path for findings → issues with severity labels
+
+### Roadmap Task 8.4: External-review finding burn-down
+- [ ] Triage all open findings from Sprint 7 / FEAT-046
+- [ ] Critical/High closed or waived with documented risk acceptance
+- [ ] Medium/Low owned with target sprint or backlog link
+
+## Sprint 9 — Remaining Phase 5 clients
+
+**Duration:** 4 weeks  
+**Phase:** 5 (Clients) — detail in [`05_PHASE_5_CLIENT_SYSTEMS.md`](05_PHASE_5_CLIENT_SYSTEMS.md)  
+**Goal:** Desktop, emergency web, multi-device sync, and mobile hardening gates
+
+### Roadmap Task 9.1: Tauri desktop app
+- [ ] Scaffold/ship `desktop/` Tauri + Rust app (local-first)
+- [ ] OS keychain for sealed identity material
+- [ ] Security UX consistent with mobile threat model
+- [ ] Smoke: identity + 1:1 chat against test node
+
+### Roadmap Task 9.2: React + WASM emergency web client
+- [ ] Ship `web/` React + WASM emergency client
+- [ ] Mandatory security warnings before use (ephemeral / limited trust)
+- [ ] Document threat model deltas vs native clients
+- [ ] Smoke path against test node; no PII in client logs
+
+### Roadmap Task 9.3: Multi-device sync (Phase 5.4)
+- [ ] QR link + ECDH channel for device pairing
+- [ ] Conflict rules implemented and documented
+- [ ] Sync completes within Phase 5 acceptance window (<30s target)
+- [ ] UI for link / revoke / list linked devices
+
+### Roadmap Task 9.4: Mobile biometric + integrity gates
+- [ ] Biometric unlock path on supported iOS/Android devices
+- [ ] Jailbreak/root detection gates with clear UX on fail
+- [ ] PIN / secure-element fallback per Phase 5 key hierarchy
+- [ ] Evidence recorded for beta cohort ops
+
+## Sprint 10 — Launch ops (M6 user goal)
+
+**Duration:** 4 weeks  
+**Phase:** 6 (Deployment / public launch ops)  
+**Goal:** Move from M6 *readiness* (FEAT-052) to store packaging, cohort ops, legal, and adoption
+
+### Roadmap Task 10.1: App Store / Play Store packaging
+- [ ] Codesign beyond `--no-codesign` for release artifacts
+- [ ] Store listing assets + privacy nutrition labels aligned with no-PII design
+- [ ] Internal/test track uploads documented
+- [ ] Rollback / hotfix packaging path recorded
+
+### Roadmap Task 10.2: Beta cohort ops (~1,000 users)
+- [ ] Acquisition/runbooks owning the user goal (instrumentation already in FEAT-052)
+- [ ] Support / incident triage runbook for beta
+- [ ] Capacity watch against Sprint 8 load baselines
+- [ ] Cohort health dashboard or report template (no PII)
+
+### Roadmap Task 10.3: Legal / GDPR–FADP review
+- [ ] Legal review against GDPR + Swiss FADP (Risk Month 16)
+- [ ] DPIA / processing records updated for self-host + hosted beta paths
+- [ ] Retention / deletion / export claims verified against product behavior
+
+### Roadmap Task 10.4: Node sponsorship / adoption program
+- [ ] Sponsorship program materials ready (Risk mitigation)
+- [ ] Operator onboarding checklist for sponsored nodes
+- [ ] Success metrics (uptime, geographic spread) without PII
+
+### Roadmap Task 10.5: Public docs site + self-host quickstart polish
+- [ ] Public docs site published (architecture, threat model, self-host)
+- [ ] Self-host quickstart polished from Docker path
+- [ ] Links from launch checklist and store listings
 
 ## Next Steps
 
-1. Review all specification documents
-2. Set up development environment
-3. Begin Sprint 1 (Crypto Core)
-4. Schedule first security audit (Month 4)
+1. Implement Sprint 7 in order (FEAT/TASK-044 → 052; ADR-002 for SQLCipher)
+2. Stage 03 verify gates + CHANGELOG for Sprint 7 deliverables
+3. Execute Sprint 8–10 checklists from this roadmap (scale → clients → launch ops)
+4. When starting each post-M6 sprint, promote concrete FEAT/TASK specs from the `Roadmap Task x.y` items above

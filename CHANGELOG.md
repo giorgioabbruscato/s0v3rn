@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-044 Device platform builds: CI + host script for APK and iOS `--no-codesign` (TASK-044)
 - FEAT-043 Federation protocol endpoints and Dockerfile (TASK-043)
 - FEAT-042 gRPC NodeService with four RPCs (TASK-042)
 - FEAT-041 Recovery vault API with hard 24h TTL (TASK-041)
