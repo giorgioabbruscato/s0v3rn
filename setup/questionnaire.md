@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Goal:** Sprint 3+ continuing after FEAT-014 onion packets.
-- **Next:** FEAT-015 Task 3.2 node selection
-- **Continue?** Yes
+- **Last finished:** FEAT-015 node selection
+- **Next:** FEAT-016 Task 3.3 swarm management
+- **Continue?** Yes — Sprint 3.3–3.6 and Sprints 4–6 remain

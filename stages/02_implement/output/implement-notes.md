@@ -63,3 +63,7 @@
 ## Sprint 3 — FEAT-014 / TASK-014 (2026-10-13)
 
 - New `sovereign-network` crate: `OnionPacket::build` / `peel` / `peel_bytes`, 4096-byte X25519+AES-GCM layers
+
+## Sprint 3 — FEAT-015 / TASK-015 (2026-10-13)
+
+- `NodeDirectory` DHT-stub lookup, diverse 3-hop selection, reputation floor, route cache, failure eviction

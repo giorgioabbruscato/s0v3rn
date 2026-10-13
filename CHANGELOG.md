@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-015 Relay node selection with geo diversity and reputation filtering (TASK-015)
 - FEAT-014 Fixed-size 3-hop onion packets in `sovereign-network` (TASK-014)
 - FEAT-013 E2E verification golden vectors linking Rust SafetyNumber to Flutter UI (TASK-013)
 - FEAT-012 PoW-protected stranger message send path in `sovereign-protocol` (TASK-012)
