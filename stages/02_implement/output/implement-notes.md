@@ -109,3 +109,7 @@
 ## Sprint 4 — FEAT-025 / TASK-025 (2026-10-13)
 
 - `try_resync` / soft skip >100; `SessionFailed` beyond MAX_SKIP
+
+## Sprint 4 — FEAT-026 / TASK-026 (2026-10-13)
+
+- `tests/session_e2e.rs`: <1s setup, 1000 msgs, FS replay fail, PCS continue

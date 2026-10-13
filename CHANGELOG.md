@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-026 X3DH→Ratchet e2e (1000 messages, FS/PCS checks) (TASK-026)
 - FEAT-025 Session soft resync and hard gap failure (TASK-025)
 - FEAT-024 Ratchet AES-GCM seal/open with out-of-order buffering (TASK-024)
 - FEAT-023 Double Ratchet state management and encrypted session store (TASK-023)

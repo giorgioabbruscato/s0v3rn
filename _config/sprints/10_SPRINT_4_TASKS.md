@@ -91,11 +91,11 @@ let message_key = session.ratchet_send();
 ## Week 4: Integration & Testing
 
 ### Task 4.7: End-to-End Session Flow
-- [ ] Connect X3DH → Double Ratchet → Message send
-- [ ] Test session establishment between 2 clients
-- [ ] Verify forward secrecy (compromise current key, past safe)
-- [ ] Verify post-compromise security (self-healing)
-- [ ] Test with network interruptions
+- [x] Connect X3DH → Double Ratchet → Message send
+- [x] Test session establishment between 2 clients
+- [x] Verify forward secrecy (compromise current key, past safe)
+- [x] Verify post-compromise security (self-healing)
+- [x] Test with network interruptions
 
 **Acceptance Criteria:**
 - Session established in <1 second

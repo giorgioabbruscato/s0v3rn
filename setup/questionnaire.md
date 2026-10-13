@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-025 Session (Sprint 4)
-- **Next:** FEAT-026 session e2e (Task 4.7)
+- **Last finished:** FEAT-026 session e2e (Sprint 4 Task 4.7)
+- **Next:** FEAT-027 session security (Task 4.8)
 - **Continue?** Yes
