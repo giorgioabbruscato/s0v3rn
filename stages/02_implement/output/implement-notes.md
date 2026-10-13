@@ -37,3 +37,7 @@
 
 - `pow` module: `calculate_pow_difficulty`, `PowChallenge`/`PowSolution` SHA-256 solve+verify, `benchmark_hashes_per_sec`
 - Difficulty clamp 100..=50000; BASE=1000 per Phase 1
+
+## Sprint 2 — FEAT-010 / TASK-010 (2026-10-13)
+
+- `antispam`: `StrangerRateLimiter` (50/hour soft limit, progressive delay), `SpamReportBook` (5→10×), `behavioral_fingerprint`

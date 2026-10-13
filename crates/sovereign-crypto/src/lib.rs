@@ -41,6 +41,7 @@
 
 #![deny(missing_docs)]
 
+pub mod antispam;
 mod error;
 mod guardian;
 mod identity;
@@ -53,6 +54,9 @@ mod seal;
 mod shamir;
 mod vault;
 
+pub use antispam::{
+    behavioral_fingerprint, RateLimitDecision, SpamReportBook, StrangerRateLimiter,
+};
 pub use error::CryptoError;
 pub use guardian::{open_share, seal_share_for_guardian, SealedGuardianShare};
 pub use identity::Identity;
