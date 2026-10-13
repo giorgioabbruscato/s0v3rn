@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-017 Swarm message store/retrieve with TTL, poll, and ACKs (TASK-017)
 - FEAT-016 Hash-based 7-node swarm with Reed-Solomon (7,4) shares (TASK-016)
 - FEAT-015 Relay node selection with geo diversity and reputation filtering (TASK-015)
 - FEAT-014 Fixed-size 3-hop onion packets in `sovereign-network` (TASK-014)

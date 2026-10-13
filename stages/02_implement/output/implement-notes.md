@@ -71,3 +71,7 @@
 ## Sprint 3 — FEAT-016 / TASK-016 (2026-10-13)
 
 - `Swarm::for_user` 7-node hash assignment with 24h epochs; `rs_encode`/`rs_decode` RS(7,4)
+
+## Sprint 3 — FEAT-017 / TASK-017 (2026-10-13)
+
+- `SwarmStore`: RS store on 7 nodes, retrieve ≥4, TTL purge, poll/ack offline queue

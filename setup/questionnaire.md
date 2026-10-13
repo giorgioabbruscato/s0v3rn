@@ -1,11 +1,23 @@
 # Session questionnaire
 
 ## Work item
-- **Last finished:** FEAT-016 swarm management (Task 3.3)
-- **Next:** FEAT-017 Task 3.4 message storage/retrieval in swarm
-- **Continue?** Yes — Sprint 3.4–3.6 and Sprints 4–6 remain
+
+- **Goal:** Complete Sprint 3.4–3.6 then Sprints 4–6.
+- **FEAT ID:** FEAT-017 (Task 3.4 swarm store/retrieve)
+- **TASK ID:** TASK-017
+- **ADR needed?** No
+- **Phase / sprint:** `_config/sprints/09_SPRINT_3_TASKS.md` Task 3.4
+
+## Constraints
+
+- Soft gaps (no Android/Xcode, manual camera QA) are not stop conditions
+- Architecture edges for `sovereign-network` unchanged
 
 ## Stage plan
-- [x] Sprint 2 FEAT-011–013
-- [x] Sprint 3.1–3.3 FEAT-014–016
-- [ ] Sprint 3.4–3.6, Sprints 4–6
+
+- [ ] `01_spec` / `02_implement` / `03_verify` for FEAT-017
+
+## Active stage / next tick
+
+- **Active:** FEAT-017
+- **Continue?** Yes

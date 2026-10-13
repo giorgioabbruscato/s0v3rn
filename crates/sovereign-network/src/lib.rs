@@ -9,9 +9,11 @@
 mod error;
 pub mod onion;
 pub mod route;
+pub mod storage;
 pub mod swarm;
 
 pub use error::NetworkError;
 pub use onion::{peel_bytes, recover_payload, OnionPacket, ONION_HOPS, ONION_PACKET_SIZE};
 pub use route::{NodeDirectory, RelayNode, Route, MIN_REPUTATION};
+pub use storage::{SwarmStore, StoredMessage, DEFAULT_MESSAGE_TTL};
 pub use swarm::{rs_decode, rs_encode, Swarm, ROTATION_PERIOD, RS_DATA, SWARM_SIZE};
