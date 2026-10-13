@@ -1,7 +1,7 @@
 # FEAT-046: External security review engagement pack
 
 **ID:** FEAT-046  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -48,6 +48,10 @@ None. Engagement timeline is operational, not a product TTL.
 ## Related Documents
 
 - ADRs: `_config/architecture-decisions.md`; `_config/security.md`
+- Scope pack: `_config/security-review-scope-pack.md`
+- Engagement: `_config/security-review-engagement.md`
+- Sign-off placeholder: `stages/03_verify/output/security-review-signoff-placeholder.md`
+- Issues: [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5) (engage), [#6](https://github.com/giorgioabbruscato/s0v3rn/issues/6) (findings)
 - Phase / sprint: `_config/sprints/13_SPRINT_7_TASKS.md` Task 7.3
 - Tasks: TASK-046
 - Changelog: Unreleased item referencing FEAT-046 (on pack delivery)

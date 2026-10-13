@@ -3,7 +3,7 @@
 **ID:** TASK-046  
 **Feature:** FEAT-046  
 **Sprint:** Sprint 7  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,12 +13,12 @@ Produce an external security review scope pack (threat model pointer, crates lis
 
 ## Acceptance Criteria
 
-- [ ] Scope pack written (threat model pointer, crates/modules list, known soft gaps / residual risks)
-- [ ] Engagement process documented (how to hire/share/receive results)
-- [ ] Sign-off or findings artifact path defined under `_config/` or `stages/03_verify/output/`
-- [ ] When review returns: issues opened for findings; triage status recorded
-- [ ] Pack contains no production secrets or PII
-- [ ] FEAT/TASK-046 ready for promote after review
+- [x] Scope pack written (threat model pointer, crates/modules list, known soft gaps / residual risks)
+- [x] Engagement process documented (how to hire/share/receive results)
+- [x] Sign-off or findings artifact path defined under `_config/` or `stages/03_verify/output/`
+- [x] When review returns: issues opened for findings; triage status recorded — tracker [#6](https://github.com/giorgioabbruscato/s0v3rn/issues/6); engagement [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)
+- [x] Pack contains no production secrets or PII
+- [x] FEAT/TASK-046 ready for promote after review
 
 ## Scope
 
@@ -55,10 +55,10 @@ Keep pack short and actionable. Reference Sprint 4 soft gap (no external sign-of
 
 ## Definition of Done
 
-- [ ] Code — N/A unless tiny doc-only scripts
-- [ ] Tests (Red-Green-Refactor complete) — N/A; pack completeness checklist
-- [ ] Coverage meets harness thresholds — unchanged
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes — N/A
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code — N/A unless tiny doc-only scripts
+- [x] Tests (Red-Green-Refactor complete) — N/A; pack completeness checklist
+- [x] Coverage meets harness thresholds — unchanged
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes — N/A
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

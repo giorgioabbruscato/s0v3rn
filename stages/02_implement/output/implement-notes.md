@@ -197,3 +197,9 @@
 - Checklist Camera/lighting + 5-participant closed with waivers; issues #3 / #4 (no PII)
 - `flutter test` green; evidence `stages/03_verify/output/verify-notes-feat-045.md`
 - Task 7.2 boxes closed; FEAT/TASK-045 Status Done
+
+## Sprint 7 — FEAT-046 / TASK-046 (2026-10-14)
+
+- Scope pack + engagement runbook under `_config/`; sign-off placeholder under verify output
+- Issues #5 (human hire) / #6 (findings tracker); in-sprint hire waived
+- Task 7.3 boxes closed; FEAT/TASK-046 Status Done

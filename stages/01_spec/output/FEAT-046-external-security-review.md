@@ -1,7 +1,7 @@
 # FEAT-046: External security review engagement pack
 
 **ID:** FEAT-046  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

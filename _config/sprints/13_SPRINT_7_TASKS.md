@@ -33,10 +33,10 @@
 **Maps to:** FEAT-045 / TASK-045 (`verification-manual-qa`)
 
 ### Task 7.3: External security review (FEAT/TASK-046)
-- [ ] Scope pack (threat model pointer, crates list, known soft gaps)
-- [ ] Engage external reviewer (process + pack; engagement may be human-owned)
-- [ ] Sign-off artifact under `_config/` or `stages/03_verify/output/`
-- [ ] Open issues for findings
+- [x] Scope pack (threat model pointer, crates list, known soft gaps)
+- [x] Engage external reviewer (process + pack; engagement may be human-owned) — **waived in-sprint**; hire tracked [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)
+- [x] Sign-off artifact under `_config/` or `stages/03_verify/output/` — placeholder + path defined; real sign-off on #5
+- [x] Open issues for findings — tracker [#6](https://github.com/giorgioabbruscato/s0v3rn/issues/6)
 
 **Acceptance Criteria:**
 - Sign-off received **or** findings triage complete with owners

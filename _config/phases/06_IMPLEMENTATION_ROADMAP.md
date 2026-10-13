@@ -51,7 +51,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Band | Reality |
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
-| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–045 Done; 046–052 + ADR-002 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
+| Sprint 7 / FEAT-044–052 + ADR-002 | In progress — FEAT/TASK-044–046 Done; 047–052 + ADR-002 Proposed ([`_config/sprints/13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Not started — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
@@ -61,8 +61,8 @@ Authoritative checkboxes live in [`_config/sprints/13_SPRINT_7_TASKS.md`](../spr
 | Task | Title | Specs |
 |------|-------|-------|
 | 7.1 | Device builds **Done** | [FEAT-044](../features/FEAT-044-device-builds.md) / [TASK-044](../tasks/TASK-044-device-builds.md) |
-| 7.2 | Verification manual QA | [FEAT-045](../features/FEAT-045-verification-manual-qa.md) / [TASK-045](../tasks/TASK-045-verification-manual-qa.md) |
-| 7.3 | External security review | [FEAT-046](../features/FEAT-046-external-security-review.md) / [TASK-046](../tasks/TASK-046-external-security-review.md) |
+| 7.2 | Verification manual QA **Done** | [FEAT-045](../features/FEAT-045-verification-manual-qa.md) / [TASK-045](../tasks/TASK-045-verification-manual-qa.md) |
+| 7.3 | External security review **Done** (pack; hire → [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)) | [FEAT-046](../features/FEAT-046-external-security-review.md) / [TASK-046](../tasks/TASK-046-external-security-review.md) |
 | 7.4 | Native SQLCipher | [FEAT-047](../features/FEAT-047-native-sqlcipher.md) / [TASK-047](../tasks/TASK-047-native-sqlcipher.md) + [ADR-002](../adr/ADR-002-native-sqlcipher.md) |
 | 7.5 | gRPC TLS 1.3 | [FEAT-048](../features/FEAT-048-grpc-tls13.md) / [TASK-048](../tasks/TASK-048-grpc-tls13.md) |
 | 7.6 | Live IPFS | [FEAT-049](../features/FEAT-049-live-ipfs.md) / [TASK-049](../tasks/TASK-049-live-ipfs.md) |
