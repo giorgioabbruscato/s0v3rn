@@ -79,3 +79,7 @@
 ## Sprint 3 — FEAT-018 / TASK-018 (2026-10-13)
 
 - `TestNetwork` 10-node harness: onion e2e latency, 3-failure reroute, 1000-message load, RSS helper
+
+## Sprint 3 — FEAT-019 / TASK-019 (2026-10-13)
+
+- `CoverPolicy` / `CoverMode`: Max/Balanced/Power impacts, <20% battery off, wifi_only, 4096-byte cover blobs

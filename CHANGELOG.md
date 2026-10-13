@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-019 Cover traffic modes with battery and Wi-Fi gates (TASK-019)
 - FEAT-018 Ten-node testnet harness with failure and load checks (TASK-018)
 - FEAT-017 Swarm message store/retrieve with TTL, poll, and ACKs (TASK-017)
 - FEAT-016 Hash-based 7-node swarm with Reed-Solomon (7,4) shares (TASK-016)
