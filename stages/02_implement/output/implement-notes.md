@@ -209,3 +209,8 @@
 - SQLCipher encrypted `node.db` (`bundled-sqlcipher-vendored-openssl`); wrong-key + migrate tests
 - ADR-002 Accepted; client local DB policy stub in `sovereign-storage`
 - Task 7.4 boxes closed; FEAT/TASK-047 Status Done
+
+## Sprint 7 — FEAT-048 / TASK-048 (2026-10-14)
+
+- tonic/rustls TLS on gRPC; compose overlay; `grpc::tls_tests` smoke
+- deployment.md TLS 1.3 checklist closed; Task 7.5 Done

@@ -61,6 +61,9 @@ curl https://your-server:8443/health
 | SWARM_ASSIGNMENT | hash-based | Swarm assignment algorithm |
 | `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). Required for production; never log. |
 | `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
+| `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key PEMs (FEAT-048) |
+| `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
+| `SOVEREIGN_GRPC_TLS_KEY` | (empty) | Path to gRPC server private key PEM (never log) |
 
 ### Database encryption (FEAT-047 / ADR-002)
 
@@ -68,6 +71,22 @@ curl https://your-server:8443/health
 - Column AEAD may still wrap selected blobs (defense in depth).
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
+
+### gRPC TLS 1.3 (FEAT-048)
+
+**Primary production path:** tonic-native TLS (rustls) on `:8444` — set `grpc_tls.require = true` (or `SOVEREIGN_GRPC_TLS_REQUIRE=true`) and mount cert/key PEMs.
+
+```bash
+./scripts/gen_grpc_dev_certs.sh          # self-signed for lab only
+docker compose -f docker-compose.grpc-tls.yml up --build
+./scripts/grpc_tls_smoke.sh              # cargo TLS handshake + RPC
+# optional probe: openssl s_client -connect 127.0.0.1:8444 -tls1_3 </dev/null
+```
+
+- Do **not** expose cleartext gRPC on public interfaces.
+- Sidecar reverse-proxy TLS is an acceptable alternate topology; this repo ships tonic-native as the supported default.
+- Rotate certs by replacing PEMs and restarting the node; never commit production private keys.
+- Evidence: `stages/03_verify/output/verify-notes-feat-048.md`
 
 ## Monitoring
 
@@ -117,7 +136,7 @@ docker-compose up -d
 ## Security Checklist
 
 - [ ] Firewall configured (only 8443, 9443, 10443 open)
-- [ ] TLS 1.3 enabled
+- [x] TLS 1.3 enabled — gRPC tonic-native TLS (FEAT-048); smoke `scripts/grpc_tls_smoke.sh` / verify-notes-feat-048
 - [ ] Node keys backed up offline
 - [ ] Regular security updates applied
 - [ ] Monitoring alerts configured

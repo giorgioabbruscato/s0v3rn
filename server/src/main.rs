@@ -14,6 +14,7 @@ use tracing_subscriber::EnvFilter;
 
 use crate::config::Config;
 use crate::db::Db;
+use crate::grpc::GrpcTlsMaterial;
 use crate::state::AppState;
 
 #[tokio::main]
@@ -47,6 +48,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
     let rest_addr: SocketAddr = config.node.bind_address.parse()?;
     let grpc_addr: SocketAddr = config.node.grpc_address.parse()?;
+    let grpc_tls = if config.grpc_tls_enabled() {
+        Some(GrpcTlsMaterial::from_paths(
+            &config.node.grpc_tls.cert_path,
+            &config.node.grpc_tls.key_path,
+        )?)
+    } else {
+        None
+    };
 
     let app = api::router(state.clone());
     let rest = async move {
@@ -55,7 +64,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         axum::serve(listener, app).await?;
         Ok::<_, Box<dyn std::error::Error + Send + Sync>>(())
     };
-    let grpc = async move { grpc::serve(state, grpc_addr).await };
+    let grpc = async move { grpc::serve(state, grpc_addr, grpc_tls).await };
 
     tokio::try_join!(rest, grpc)?;
     Ok(())
@@ -73,6 +82,7 @@ pub fn test_app() -> (axum::Router, AppState) {
             grpc_address: "127.0.0.1:0".into(),
             data_dir: PathBuf::from("/tmp"),
             db_key_hex: hex::encode(key),
+            grpc_tls: config::GrpcTlsConfig::default(),
         },
         swarm: config::SwarmConfig {
             assignment: "hash-based".into(),

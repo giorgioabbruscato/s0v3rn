@@ -3,7 +3,7 @@
 **ID:** TASK-048  
 **Feature:** FEAT-048  
 **Sprint:** Sprint 7  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,12 +13,12 @@ Document and ship TLS 1.3 termination for gRPC `:8444` (sidecar or tonic TLS), c
 
 ## Acceptance Criteria
 
-- [ ] Production path for gRPC uses TLS 1.3 (sidecar or tonic-native)—documented and shippable
-- [ ] Config/compose/certs path documented
-- [ ] Smoke test proves TLS client can reach gRPC
-- [ ] `_config/deployment.md` TLS 1.3 checklist item closable with recorded evidence
-- [ ] No recommendation of cleartext gRPC on public interfaces
-- [ ] FEAT/TASK-048 ready for promote after review
+- [x] Production path for gRPC uses TLS 1.3 (sidecar or tonic-native)—documented and shippable
+- [x] Config/compose/certs path documented
+- [x] Smoke test proves TLS client can reach gRPC
+- [x] `_config/deployment.md` TLS 1.3 checklist item closable with recorded evidence
+- [x] No recommendation of cleartext gRPC on public interfaces
+- [x] FEAT/TASK-048 ready for promote after review
 
 ## Scope
 
@@ -55,10 +55,10 @@ Either approach is acceptable if documented as the supported production path. Pr
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete) — smoke/automated as applicable
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes — as applicable
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete) — smoke/automated as applicable
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes — as applicable
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

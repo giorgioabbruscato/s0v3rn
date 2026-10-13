@@ -58,10 +58,10 @@
 **Maps to:** FEAT-047 / TASK-047 (`native-sqlcipher`)
 
 ### Task 7.5: gRPC TLS 1.3 (FEAT/TASK-048)
-- [ ] Document TLS 1.3 termination for gRPC `:8444` (sidecar or tonic TLS)
-- [ ] Ship termination path in deployable config/compose
-- [ ] `_config/deployment.md` TLS checklist item closed
-- [ ] Smoke test recorded
+- [x] Document TLS 1.3 termination for gRPC `:8444` (sidecar or tonic TLS)
+- [x] Ship termination path in deployable config/compose
+- [x] `_config/deployment.md` TLS checklist item closed
+- [x] Smoke test recorded
 
 **Acceptance Criteria:**
 - TLS 1.3 enforced on production gRPC path

@@ -21,3 +21,8 @@ cobertura.xml
 .dart_tool/
 build/
 node_modules/
+
+# Local/dev TLS material (FEAT-048) — never commit private keys
+server/certs/
+*.pem
+!**/testdata/**/*.pem

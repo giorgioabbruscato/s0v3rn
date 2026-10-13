@@ -40,3 +40,5 @@ tonic-build = { workspace = true }
 tower = { workspace = true, features = ["util"] }
 http-body-util = "0.1"
 hyper = "1"
+rcgen = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs"] }

@@ -1,7 +1,7 @@
 # FEAT-048: gRPC TLS 1.3 termination
 
 **ID:** FEAT-048  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

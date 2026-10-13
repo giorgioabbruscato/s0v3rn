@@ -34,6 +34,33 @@ pub struct NodeConfig {
     pub data_dir: PathBuf,
     /// 32-byte hex SQLCipher key (file encryption at rest) + optional column AEAD.
     pub db_key_hex: String,
+    /// gRPC TLS 1.3 settings (FEAT-048).
+    #[serde(default)]
+    pub grpc_tls: GrpcTlsConfig,
+}
+
+/// gRPC TLS termination (tonic + rustls). Production must set `require = true`.
+#[derive(Clone, Debug, Deserialize)]
+pub struct GrpcTlsConfig {
+    /// When true, refuse to start without readable cert/key PEMs.
+    #[serde(default)]
+    pub require: bool,
+    /// Server certificate PEM path.
+    #[serde(default)]
+    pub cert_path: PathBuf,
+    /// Server private key PEM path (never log contents).
+    #[serde(default)]
+    pub key_path: PathBuf,
+}
+
+impl Default for GrpcTlsConfig {
+    fn default() -> Self {
+        Self {
+            require: false,
+            cert_path: PathBuf::new(),
+            key_path: PathBuf::new(),
+        }
+    }
 }
 
 fn default_grpc() -> String {
@@ -101,6 +128,18 @@ impl Config {
         if let Ok(v) = env::var("SOVEREIGN_NODE_ID") {
             cfg.node.id = v;
         }
+        if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_REQUIRE") {
+            cfg.node.grpc_tls.require = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
+        }
+        if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_CERT") {
+            cfg.node.grpc_tls.cert_path = PathBuf::from(v);
+        }
+        if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_KEY") {
+            cfg.node.grpc_tls.key_path = PathBuf::from(v);
+        }
         if cfg.node.id == "auto-generate" || cfg.node.id.is_empty() {
             let mut bytes = [0u8; 16];
             rand::rngs::OsRng.fill_bytes(&mut bytes);
@@ -114,6 +153,22 @@ impl Config {
                 "db_key_hex must be 32 bytes hex".into(),
             ));
         }
+        if cfg.node.grpc_tls.require {
+            if cfg.node.grpc_tls.cert_path.as_os_str().is_empty()
+                || cfg.node.grpc_tls.key_path.as_os_str().is_empty()
+            {
+                return Err(ConfigError::Invalid(
+                    "grpc_tls.require=true needs cert_path and key_path (or SOVEREIGN_GRPC_TLS_CERT/KEY)"
+                        .into(),
+                ));
+            }
+            if !cfg.node.grpc_tls.cert_path.is_file() || !cfg.node.grpc_tls.key_path.is_file() {
+                return Err(ConfigError::Invalid(
+                    "grpc TLS cert/key PEM files missing (refusing cleartext production start)"
+                        .into(),
+                ));
+            }
+        }
         Ok(cfg)
     }
 
@@ -123,6 +178,13 @@ impl Config {
         let mut out = [0u8; 32];
         out.copy_from_slice(&v);
         out
+    }
+
+    /// Whether gRPC should serve with tonic TLS (certs present or required).
+    pub fn grpc_tls_enabled(&self) -> bool {
+        self.node.grpc_tls.require
+            || (!self.node.grpc_tls.cert_path.as_os_str().is_empty()
+                && !self.node.grpc_tls.key_path.as_os_str().is_empty())
     }
 }
 
@@ -155,6 +217,35 @@ rotation_hours = 24
         assert_ne!(cfg.node.id, "auto-generate");
         assert_eq!(cfg.swarm.rotation_hours, 24);
         assert_eq!(cfg.db_key().len(), 32);
+        assert!(!cfg.grpc_tls_enabled());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn require_tls_without_certs_fails() {
+        let dir = env::temp_dir().join(format!("sov-cfg-tls-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "127.0.0.1:0"
+data_dir = "/tmp/sov-test"
+db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+[node.grpc_tls]
+require = true
+cert_path = "/no/such/cert.pem"
+key_path = "/no/such/key.pem"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        assert!(Config::load(&path).is_err());
         let _ = fs::remove_dir_all(dir);
     }
 }

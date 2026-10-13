@@ -7,6 +7,13 @@ data_dir = "./data"
 # Override with SOVEREIGN_DB_KEY_HEX. Never commit production keys. No plaintext prod fallback.
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
+# FEAT-048: tonic-native TLS for gRPC. Production compose sets require=true + cert/key paths.
+# Env: SOVEREIGN_GRPC_TLS_REQUIRE, SOVEREIGN_GRPC_TLS_CERT, SOVEREIGN_GRPC_TLS_KEY
+[node.grpc_tls]
+require = false
+cert_path = ""
+key_path = ""
+
 [swarm]
 assignment = "hash-based"
 rotation_hours = 24
