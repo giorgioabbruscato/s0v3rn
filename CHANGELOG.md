@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-011 Flutter verification UI (emoji, QR, status, video mockup) (TASK-011)
 - FEAT-010 Stranger rate limiting, spam-report difficulty boost, behavioral fingerprint (TASK-010)
 - FEAT-009 SHA-256 proof-of-work engine with Phase 1 difficulty calibration (TASK-009)
 - FEAT-008 Pairwise safety numbers (HMAC-SHA512 → 6 emoji + 4-digit checksum) (TASK-008)

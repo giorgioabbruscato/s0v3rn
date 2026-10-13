@@ -41,3 +41,9 @@
 ## Sprint 2 — FEAT-010 / TASK-010 (2026-10-13)
 
 - `antispam`: `StrangerRateLimiter` (50/hour soft limit, progressive delay), `SpamReportBook` (5→10×), `behavioral_fingerprint`
+
+## Sprint 2 — FEAT-011 / TASK-011 (2026-10-13)
+
+- Created real `mobile/` Flutter app (`sovereignchat`)
+- `lib/verification/`: SafetyNumberView, StatusChip, QR payload helpers, VerificationScreen, video mockup
+- Fixture bridge only (no Dart crypto); `flutter test` green
