@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DevicesPanel } from "./DevicesPanel.jsx";
 import { SecurityGate } from "./SecurityGate.jsx";
 import { identityGenerateSeal, identityUnseal } from "./wasm.js";
 import { ciphertextRoundtrip, defaultNodeUrl, health } from "./chatSmoke.js";
@@ -104,6 +105,7 @@ export function App() {
           Run 1:1 ciphertext smoke
         </button>
       </div>
+      <DevicesPanel />
       <p className="status" data-testid="status">
         {status}
       </p>

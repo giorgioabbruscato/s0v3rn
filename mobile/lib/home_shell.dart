@@ -3,22 +3,25 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'chat/chat_smoke_screen.dart';
+import 'devices/devices_screen.dart';
 import 'identity/identity_screen.dart';
 import 'verification/models.dart';
 import 'verification/verification_screen.dart';
 
-/// M5 beta home: Identity · Verification · Chat smoke (FEAT-051).
+/// M5/M9 home: Identity · Verification · Chat · Devices (FEAT-051 / FEAT-059).
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     this.identity,
     this.verification,
     this.chat,
+    this.devices,
   });
 
   final Widget? identity;
   final Widget? verification;
   final Widget? chat;
+  final Widget? devices;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -38,6 +41,7 @@ class _HomeShellState extends State<HomeShell> {
             bridge: FixtureVerificationBridge(),
           ),
       widget.chat ?? const ChatSmokeScreen(),
+      widget.devices ?? const DevicesScreen(),
     ];
     return Scaffold(
       body: pages[_index],
@@ -59,6 +63,11 @@ class _HomeShellState extends State<HomeShell> {
             key: Key('nav-chat'),
             icon: Icon(Icons.chat_bubble_outline),
             label: 'Chat',
+          ),
+          NavigationDestination(
+            key: Key('nav-devices'),
+            icon: Icon(Icons.devices_other_outlined),
+            label: 'Devices',
           ),
         ],
       ),

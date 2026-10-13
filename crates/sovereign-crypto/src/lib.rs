@@ -42,6 +42,7 @@
 #![deny(missing_docs)]
 
 pub mod antispam;
+pub mod device_sync;
 mod error;
 pub mod files;
 pub mod group;
@@ -62,6 +63,11 @@ pub mod x3dh;
 
 pub use antispam::{
     behavioral_fingerprint, RateLimitDecision, SpamReportBook, StrangerRateLimiter,
+};
+pub use device_sync::{
+    accept_offer, decode_response, encode_response, merge_sync, DeviceChannelKey, DeviceId,
+    DeviceRegistry, LinkedDevice, PairingOffer, PairingResponse, SyncRecord, DEFAULT_PAIRING_TTL,
+    SYNC_ACCEPTANCE_WINDOW,
 };
 pub use error::CryptoError;
 pub use files::{

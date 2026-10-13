@@ -21,3 +21,28 @@ export async function identityUnseal(sealedHex, pin) {
   const mod = await loadWasm();
   return mod.identityUnseal(sealedHex, pin);
 }
+
+export async function pairingCreateOffer(label) {
+  const mod = await loadWasm();
+  return mod.pairingCreateOffer(label);
+}
+
+export async function pairingAcceptOffer(qr) {
+  const mod = await loadWasm();
+  return mod.pairingAcceptOffer(qr);
+}
+
+export async function pairingComplete(responseWire, label) {
+  const mod = await loadWasm();
+  return mod.pairingComplete(responseWire, label);
+}
+
+export async function devicesList() {
+  const mod = await loadWasm();
+  return mod.devicesList();
+}
+
+export async function devicesRevoke(deviceIdHex) {
+  const mod = await loadWasm();
+  return mod.devicesRevoke(deviceIdHex);
+}

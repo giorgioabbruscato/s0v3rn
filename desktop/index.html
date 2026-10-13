@@ -70,6 +70,12 @@
         <p>Or: <code>cargo run -p sovereign-desktop --bin sovereign-desktop-smoke</code></p>
         <p>Production persist path: <code>OsKeyringStore</code> via <code>os_keychain_store()</code>.</p>
       </div>
+      <div class="panel" style="margin-top: 1rem">
+        <p><strong>Devices (FEAT-059)</strong> — QR + ECDH pairing and sync merge live in
+          <code>sovereign-crypto::device_sync</code>. Smoke:</p>
+        <p><code>./scripts/device_sync_smoke.sh</code></p>
+        <p>UI: mobile Devices tab · emergency web Devices panel · conflict = higher version, then device id.</p>
+      </div>
     </main>
   </body>
 </html>

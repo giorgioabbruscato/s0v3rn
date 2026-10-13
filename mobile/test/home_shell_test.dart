@@ -6,7 +6,7 @@ import 'package:sovereignchat/identity/identity_screen.dart';
 import 'package:sovereignchat/identity/memory_sealed_store.dart';
 
 void main() {
-  testWidgets('home shell navigates Identity / Verify / Chat', (tester) async {
+  testWidgets('home shell navigates Identity / Verify / Chat / Devices', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: HomeShell(
@@ -17,6 +17,7 @@ void main() {
           ),
           verification: const Scaffold(body: Text('verify-stub')),
           chat: const Scaffold(body: Text('chat-stub')),
+          devices: const Scaffold(body: Text('devices-stub')),
         ),
       ),
     );
@@ -27,6 +28,9 @@ void main() {
     await tester.tap(find.byKey(const Key('nav-chat')));
     await tester.pumpAndSettle();
     expect(find.text('chat-stub'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('nav-devices')));
+    await tester.pumpAndSettle();
+    expect(find.text('devices-stub'), findsOneWidget);
   });
 
   testWidgets('identity create + restore with memory store', (tester) async {

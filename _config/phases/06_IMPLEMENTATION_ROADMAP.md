@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8 Done; Sprint 9.1–9.2 (FEAT-057–058) **Done**; next Task 9.3 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8 Done; Sprint 9.1–9.3 (FEAT-057–059) **Done**; next Task 9.4 — task lists below |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -118,13 +118,13 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Document threat model deltas vs native clients
 - [x] Smoke path against test node; no PII in client logs
 
-### Roadmap Task 9.3: Multi-device sync (Phase 5.4) → [FEAT-059](../features/FEAT-059-multi-device-sync.md) / [TASK-059](../tasks/TASK-059-multi-device-sync.md)
-- [ ] QR link + ECDH channel for device pairing
-- [ ] Conflict rules implemented and documented
-- [ ] Sync completes within Phase 5 acceptance window (<30s target)
-- [ ] UI for link / revoke / list linked devices
+### Roadmap Task 9.3: Multi-device sync (Phase 5.4) → [FEAT-059](../features/FEAT-059-multi-device-sync.md) / [TASK-059](../tasks/TASK-059-multi-device-sync.md) **Done**
+- [x] QR link + ECDH channel for device pairing
+- [x] Conflict rules implemented and documented
+- [x] Sync completes within Phase 5 acceptance window (<30s target)
+- [x] UI for link / revoke / list linked devices
 
-### Roadmap Task 9.4: Mobile biometric + integrity gates
+### Roadmap Task 9.4: Mobile biometric + integrity gates → [FEAT-060](../features/FEAT-060-biometric-integrity.md) / [TASK-060](../tasks/TASK-060-biometric-integrity.md)
 - [ ] Biometric unlock path on supported iOS/Android devices
 - [ ] Jailbreak/root detection gates with clear UX on fail
 - [ ] PIN / secure-element fallback per Phase 5 key hierarchy
