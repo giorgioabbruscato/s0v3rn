@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture — SovereignChat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="brand">SovereignChat</p>
+      <h1>Architecture</h1>
+      <p class="lead">
+        Local-first clients, E2EE in Rust (<code>sovereign-crypto</code>), optional self-hosted
+        <code>sovereign-node</code>. Authoritative detail:
+        <code>_config/architecture.md</code> and <code>_config/architecture-decisions.md</code>.
+      </p>
+      <ul>
+        <li>Crypto leaf crate — no UI/server dependencies</li>
+        <li>Mobile Flutter + Rust FFI; desktop Tauri; emergency web WASM</li>
+        <li>Server: Axum REST + Tonic gRPC, SQLCipher DB, optional IPFS/federation</li>
+        <li>No PII account directory; sealed blobs and ciphertext only on nodes</li>
+      </ul>
+      <p><a href="index.html">← Docs home</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threat model — SovereignChat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="brand">SovereignChat</p>
+      <h1>Threat model (summary)</h1>
+      <p class="lead">
+        Full notes: <code>_config/security.md</code>, <code>_config/crypto-security.md</code>,
+        emergency web deltas in <code>web/THREAT_MODEL.md</code>.
+      </p>
+      <ul>
+        <li><strong>In scope:</strong> honest-but-curious node operators, network observers, stolen sealed blobs without PIN</li>
+        <li><strong>Mitigations:</strong> E2EE, PIN/AEAD seal, OS keystore, TLS 1.3 gRPC, integrity gates, device revoke</li>
+        <li><strong>Out of scope for MVP:</strong> global active adversaries breaking end devices; compromised OS</li>
+        <li><strong>Web client:</strong> emergency-only, lower trust than native</li>
+      </ul>
+      <p><a href="index.html">← Docs home</a></p>
+    </main>
+  </body>
+</html>

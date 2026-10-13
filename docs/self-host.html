@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self-host — SovereignChat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="brand">SovereignChat</p>
+      <h1>Self-host quickstart</h1>
+      <p class="lead">
+        Local Docker path only. Do not treat this as a production cloud deploy runbook for agents.
+        Markdown twin: <code>docs/self-host-quickstart.md</code>.
+      </p>
+      <h2>1. Build node image (repo root)</h2>
+      <pre><code>docker build -f server/Dockerfile -t sovereign-node:local .</code></pre>
+      <h2>2. Lab compose overlays</h2>
+      <pre><code># gRPC TLS lab
+docker compose -f docker-compose.grpc-tls.yml up --build
+
+# Optional federation / IPFS
+docker compose -f docker-compose.federation.yml up --build
+docker compose -f docker-compose.ipfs.yml up -d</code></pre>
+      <h2>3. Smokes (local)</h2>
+      <pre><code>./scripts/grpc_tls_smoke.sh
+./scripts/federation_live_smoke.sh   # if using federation compose
+./scripts/ipfs_live_smoke.sh         # if Kubo up
+curl -sS http://127.0.0.1:8443/health</code></pre>
+      <h2>4. Config</h2>
+      <p>
+        See <code>_config/deployment.md</code> for <code>SOVEREIGN_*</code> env vars (DB key, TLS
+        PEMs, IPFS). Never commit production keys.
+      </p>
+      <p><a href="index.html">← Docs home</a></p>
+    </main>
+  </body>
+</html>

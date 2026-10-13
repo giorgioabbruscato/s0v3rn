@@ -12,10 +12,12 @@
 
 ## Quick Start (Docker Compose)
 
+Polished FEAT-065 path: see also [`docs/self-host-quickstart.md`](../docs/self-host-quickstart.md) and the static docs site under `docs/`.
+
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/sovereignchat/server.git
-cd sovereignchat/server
+git clone https://github.com/giorgioabbruscato/s0v3rn.git
+cd s0v3rn
 ```
 
 ### Step 2: Generate Node Keys

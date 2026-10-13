@@ -9,4 +9,5 @@
 - [ ] Support URL (human)
 - [ ] Nutrition labels match `privacy-nutrition-labels.md`
 - [ ] Age rating questionnaire completed by human
+- [ ] Link listings to in-repo docs: `docs/index.html`, `docs/self-host-quickstart.md` (FEAT-065)
 - [ ] **Do not** upload from CI/agent — human [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)

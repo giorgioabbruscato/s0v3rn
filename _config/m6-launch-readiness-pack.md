@@ -71,7 +71,14 @@ See `_config/sprints/13_SPRINT_7_TASKS.md` Task 7.9 — boxes marked with eviden
 | Store distribution | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) — Out of 052 |
 | 1,000 user acquisition | Out of FEAT by design |
 
+## Public docs (FEAT-065)
+
+- Static site (in-repo): [`docs/index.html`](../../docs/index.html)
+- Self-host quickstart: [`docs/self-host-quickstart.md`](../../docs/self-host-quickstart.md)
+- Human public hosting publish: **waived** → [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+
 ## Related
 
 - Deployment: `_config/deployment.md`
 - Verify notes: `stages/03_verify/output/verify-notes-feat-052.md`
+

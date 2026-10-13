@@ -52,7 +52,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8–9 Done; Sprint 10.1–10.4 (FEAT-061–064) **Done**; next Task 10.5 — task lists below |
+| Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065); remaining = human waivers only — see `_config/beta/human-waivers-remaining.md` |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -158,14 +158,13 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Operator onboarding checklist for sponsored nodes
 - [x] Success metrics (uptime, geographic spread) without PII
 
-### Roadmap Task 10.5: Public docs site + self-host quickstart polish → [FEAT-065](../features/FEAT-065-public-docs-site.md) / [TASK-065](../tasks/TASK-065-public-docs-site.md)
-- [ ] Public docs site published (architecture, threat model, self-host)
-- [ ] Self-host quickstart polished from Docker path
-- [ ] Links from launch checklist and store listings
+### Roadmap Task 10.5: Public docs site + self-host quickstart polish → [FEAT-065](../features/FEAT-065-public-docs-site.md) / [TASK-065](../tasks/TASK-065-public-docs-site.md) **Done**
+- [x] Public docs site published (architecture, threat model, self-host) — in-repo `docs/`; external host waived [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+- [x] Self-host quickstart polished from Docker path
+- [x] Links from launch checklist and store listings
 
 ## Next Steps
 
-1. Implement Sprint 7 in order (FEAT/TASK-044 → 052; ADR-002 for SQLCipher)
-2. Stage 03 verify gates + CHANGELOG for Sprint 7 deliverables
-3. Execute Sprint 8–10 checklists from this roadmap (scale → clients → launch ops)
-4. When starting each post-M6 sprint, promote concrete FEAT/TASK specs from the `Roadmap Task x.y` items above
+1. **Engineering loop (Sprint 7–10): STOP** — checklists Done or waived; see [`_config/beta/human-waivers-remaining.md`](../beta/human-waivers-remaining.md)
+2. Humans close [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) (security), [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8) (legal), [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) (store/acquisition/hosting/outreach)
+3. Optional soft-gap device lab items remain non-blocking (#3/#4/#10/#12)

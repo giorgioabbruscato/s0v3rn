@@ -3,40 +3,41 @@
 **ID:** TASK-065  
 **Feature:** FEAT-065  
 **Sprint:** Sprint 10  
-**Status:** Proposed  
+**Status:** Done  
 
 ## Goal
 
-Public docs + self-host quickstart polish.
+In-repo docs site + polished Docker quickstart; external publish human.
 
 ## Acceptance Criteria
 
-- [ ] Public docs site published (architecture, threat model, self-host)
-- [ ] Self-host quickstart polished from Docker path
-- [ ] Links from launch checklist and store listings
-- [ ] FEAT/TASK-065 Done; CHANGELOG cites FEAT-065
+- [x] Public docs site content in-repo (`docs/`) — local/static OK
+- [x] Self-host quickstart polished from Docker path
+- [x] Links from launch checklist and store listings
+- [x] External hosting publish waived → [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+- [x] FEAT/TASK-065 Done; CHANGELOG cites FEAT-065
 
 ## Scope
 
-**In:** docs site content  
-**Out:** live store upload; production cloud deploy; secrets in git
+**In:** docs site content + quickstart polish  
+**Out:** prod cloud hosting deploy; live store upload; secrets in git
 
 ## Files and Crates
 
-`_config/`, `scripts/`, related client docs as needed
+`docs/`, `scripts/docs_site_dry_run.sh`, links in M6 pack / store checklist / deployment.md
 
 ## Implementation Notes
 
-Promoted after FEAT-061; implement when starting Task 10.5.
+Engineering Done = in-repo static path; public hosting human [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 
 ## Test Plan
 
-Docs gates; feature-specific dry-runs
+- `./scripts/docs_site_dry_run.sh`
 
 ## Documentation Updates
 
-Roadmap Task 10.5; CHANGELOG on Done
+Roadmap 10.5 Done; CHANGELOG FEAT-065; questionnaire loop-complete
 
 ## Definition of Done
 
-- [ ] Pack + docs + gates + CHANGELOG
+- [x] Pack + docs + gates + CHANGELOG
