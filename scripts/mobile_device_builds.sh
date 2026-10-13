@@ -77,6 +77,11 @@ run_android() {
     ANDROID_SKIP=1
     return 0
   fi
+  # Flutter Gradle plugin expects NDK 28.2.x; install once when sdkmanager exists.
+  if command -v sdkmanager >/dev/null 2>&1 && [[ -n "${ANDROID_HOME:-}" && ! -d "${ANDROID_HOME}/ndk/28.2.13676358" ]]; then
+    echo "==> Installing Android NDK 28.2.13676358 (one-time)"
+    yes | sdkmanager --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358" >/dev/null || true
+  fi
   echo "==> flutter build apk --release"
   "$FLUTTER" build apk --release
   APK="$MOBILE/build/app/outputs/flutter-apk/app-release.apk"
