@@ -34,10 +34,20 @@ fn failed_unseal_and_debug_omit_planted_secrets() {
     let err = Identity::unseal_with_pin(&sealed, "wrong-pin").unwrap_err();
     let err_text = format!("{err:?} | {err}");
     assert!(!err_text.contains(pin), "PIN leaked in error: {err_text}");
+    assert!(
+        !err_text.contains(&phrase),
+        "full mnemonic leaked in error: {err_text}"
+    );
+    // BIP-39 words can be English substrings of fixed error copy (e.g. "cry" in
+    // "encryption"); only fail when a mnemonic word appears as its own token.
+    let err_tokens: Vec<&str> = err_text
+        .split(|c: char| !c.is_ascii_alphanumeric() && c != '-')
+        .filter(|t| !t.is_empty())
+        .collect();
     for word in phrase.split_whitespace() {
         assert!(
-            !err_text.contains(word),
-            "mnemonic word {word} leaked in error: {err_text}"
+            !err_tokens.iter().any(|t| t.eq_ignore_ascii_case(word)),
+            "mnemonic word {word} leaked as token in error: {err_text}"
         );
     }
 

@@ -26,3 +26,9 @@
 - Pre-commit skipped (no `.pre-commit-config.yaml`)
 - Notes: `stages/03_verify/output/verify-notes.md`
 - Decision: Sprint 1 Week 4 polish ready for human review / PR; no further implement ticks for FEAT-006/007
+
+## Sprint 2 — FEAT-008 / TASK-008 (2026-10-13)
+
+- `SafetyNumber::generate` in `sovereign-crypto` (canonical key order, HMAC-SHA512 key `SovereignChat_v3`)
+- Embedded 2048-emoji dictionary (`emoji_dictionary.txt`); workspace `hmac` dependency
+- Flutter verification UI (Sprint 2 Task 2.2) still deferred — no `mobile/` stubs
