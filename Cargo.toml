@@ -26,6 +26,7 @@ hkdf = "0.12"
 hmac = "0.12"
 keyring = "3"
 rand = "0.8"
+reed-solomon-erasure = "6"
 sha2 = "0.10"
 sharks = "0.5"
 sovereign-crypto = { path = "crates/sovereign-crypto" }

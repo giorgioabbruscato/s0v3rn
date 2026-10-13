@@ -67,3 +67,7 @@
 ## Sprint 3 — FEAT-015 / TASK-015 (2026-10-13)
 
 - `NodeDirectory` DHT-stub lookup, diverse 3-hop selection, reputation floor, route cache, failure eviction
+
+## Sprint 3 — FEAT-016 / TASK-016 (2026-10-13)
+
+- `Swarm::for_user` 7-node hash assignment with 24h epochs; `rs_encode`/`rs_decode` RS(7,4)
