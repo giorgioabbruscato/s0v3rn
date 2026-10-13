@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-063 GDPR/FADP legal pack: DPIA/processing records + retention/export claims; counsel waived [#8] (TASK-063)
 - FEAT-062 Beta cohort ops: acquisition/support/capacity packs + no-PII health template; live recruit waived [#9] (TASK-062)
 - FEAT-061 App Store / Play packaging readiness pack (runbooks, nutrition labels, rollback); human upload [#9] (TASK-061)
 - FEAT-060 Mobile biometric + integrity gates with PIN/secure-element fallback; CI fixture smoke; device-lab soft gap (TASK-060)

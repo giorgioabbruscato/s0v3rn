@@ -1,44 +1,49 @@
 # FEAT-063: Legal / GDPR–FADP review pack
 
 **ID:** FEAT-063  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 ## Problem / User Value
 
-Roadmap Task 10.3: legal review pack; DPIA/processing records; retention/deletion/export claims. Counsel finalization human [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8).
+Roadmap Task 10.3: DPIA/processing records, retention/deletion/export claims vs product; counsel sign-off remains human.
 
 ## Behavior
 
-Engineering evidence pack ready for counsel; no substitute for legal sign-off.
+Engineering legal pack is complete and reviewable; counsel sign-off waived via [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8).
 
 ## Architecture
 
-Docs/runbooks under `_config/`; no production cloud deploy from this feature.
+- `_config/legal/gdpr-fadp-review-pack.md` (index)
+- `_config/legal/dpia-processing-records.md`
+- `_config/legal/retention-deletion-export-claims.md`
+- Existing `_config/gdpr-fadp-ops.md`
+- `scripts/legal_pack_dry_run.sh`
 
 ## Public APIs / UI Surfaces
 
-Operator-facing runbooks and templates only (unless noted at implement time).
+Operator/counsel documents only.
 
 ## Security and Privacy
 
-No PII in templates; no secrets in git; human-owned external actions stay waived via issues.
+No secrets or PII in pack; reinforces E2EE and log redaction.
 
 ## Configuration, Limits, and TTLs
 
-Documented at implement time.
+See retention matrix and product TTLs (vault 24h, message TTL, IPFS unpin).
 
 ## Testing
 
-Docs gates; dry-run checklists where applicable.
+- `./scripts/legal_pack_dry_run.sh`
 
 ## Related Documents
 
 - ADRs: `_config/architecture-decisions.md`
 - Tasks: TASK-063
+- Counsel: [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)
 - Roadmap Task 10.3
 
 ## How to Operate / Debug
 
-1. Promote TASK-063 when starting the roadmap task.
-2. Prefer local/docs-only work; no store/prod cloud automation.
+1. `./scripts/legal_pack_dry_run.sh`
+2. Humans complete counsel review and close #8.

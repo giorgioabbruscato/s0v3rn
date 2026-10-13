@@ -1,42 +1,43 @@
-# TASK-063: Sprint 10 Task 10.3 — Legal / GDPR–FADP review pack
+# TASK-063: Sprint 10 Task 10.3 — Legal / GDPR–FADP
 
 **ID:** TASK-063  
 **Feature:** FEAT-063  
 **Sprint:** Sprint 10  
-**Status:** Proposed  
+**Status:** Done  
 
 ## Goal
 
-Legal/GDPR–FADP engineering pack.
+Legal/GDPR–FADP engineering pack; counsel finalization human [#8].
 
 ## Acceptance Criteria
 
-- [ ] Legal review pack vs GDPR + Swiss FADP
-- [ ] DPIA / processing records updated
-- [ ] Retention / deletion / export claims verified
-- [ ] FEAT/TASK-063 Done; CHANGELOG cites FEAT-063
+- [x] Legal review pack vs GDPR + Swiss FADP
+- [x] DPIA / processing records updated
+- [x] Retention / deletion / export claims verified against product
+- [x] Counsel sign-off waived for engineering → [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)
+- [x] FEAT/TASK-063 Done; CHANGELOG cites FEAT-063
 
 ## Scope
 
 **In:** legal evidence pack  
-**Out:** live store upload; production cloud deploy; secrets in git
+**Out:** counsel signature; live store upload; prod cloud; secrets in git
 
 ## Files and Crates
 
-`_config/`, `scripts/`, related client docs as needed
+`_config/legal/`, `_config/gdpr-fadp-ops.md`, `scripts/legal_pack_dry_run.sh`
 
 ## Implementation Notes
 
-Promoted after FEAT-061; implement when starting Task 10.3.
+Counsel sign-off remains [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8).
 
 ## Test Plan
 
-Docs gates; feature-specific dry-runs
+- `./scripts/legal_pack_dry_run.sh`
 
 ## Documentation Updates
 
-Roadmap Task 10.3; CHANGELOG on Done
+Roadmap 10.3 Done; CHANGELOG FEAT-063
 
 ## Definition of Done
 
-- [ ] Pack + docs + gates + CHANGELOG
+- [x] Pack + docs + gates + CHANGELOG
