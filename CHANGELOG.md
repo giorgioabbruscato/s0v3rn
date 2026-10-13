@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-047 Native SQLCipher DB encryption at rest with soft-gap migration; ADR-002 Accepted (TASK-047)
 - FEAT-046 External security review scope pack, engagement runbook, sign-off placeholder; hire/findings tracked (#5/#6) (TASK-046)
 - FEAT-045 Verification manual QA: `mobile_scanner` live path, simulate→plugin docs, checklist waivers (#3/#4) (TASK-045)
 - FEAT-044 Device platform builds: CI + host script for APK and iOS `--no-codesign` (TASK-044)

@@ -32,7 +32,7 @@ pub struct NodeConfig {
     pub grpc_address: String,
     /// Data directory for SQLite.
     pub data_dir: PathBuf,
-    /// 32-byte hex key for sealing sensitive DB columns.
+    /// 32-byte hex SQLCipher key (file encryption at rest) + optional column AEAD.
     pub db_key_hex: String,
 }
 
@@ -117,7 +117,7 @@ impl Config {
         Ok(cfg)
     }
 
-    /// Decode DB AEAD key.
+    /// Decode SQLCipher / column-seal key (32 bytes). Never log the result.
     pub fn db_key(&self) -> [u8; 32] {
         let v = hex::decode(&self.node.db_key_hex).expect("validated");
         let mut out = [0u8; 32];

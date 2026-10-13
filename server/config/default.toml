@@ -3,7 +3,8 @@ id = "auto-generate"
 bind_address = "0.0.0.0:8443"
 grpc_address = "0.0.0.0:8444"
 data_dir = "./data"
-# Application-level AEAD for sensitive columns (SQLCipher soft-gap on portable CI).
+# 32-byte hex SQLCipher DB key (FEAT-047 / ADR-002). Also used for optional column AEAD.
+# Override with SOVEREIGN_DB_KEY_HEX. Never commit production keys. No plaintext prod fallback.
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 [swarm]

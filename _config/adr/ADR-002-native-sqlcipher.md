@@ -1,7 +1,7 @@
 ## ADR-002: Native SQLCipher replaces AEAD-column soft gap
 
 **Date:** 2026-10-13  
-**Status:** Proposed  
+**Status:** Accepted  
 **Deciders:** SovereignChat maintainers  
 
 Status values: Proposed | Accepted | Rejected | Deprecated

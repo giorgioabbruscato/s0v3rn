@@ -59,6 +59,15 @@ curl https://your-server:8443/health
 | MAX_CONNECTIONS | 1000 | Concurrent connection limit |
 | BANDWIDTH_LIMIT_GB | 1000 | Monthly bandwidth cap |
 | SWARM_ASSIGNMENT | hash-based | Swarm assignment algorithm |
+| `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). Required for production; never log. |
+| `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
+
+### Database encryption (FEAT-047 / ADR-002)
+
+- Production opens **SQLCipher-encrypted** SQLite only (`PRAGMA key`); no silent plaintext fallback.
+- Column AEAD may still wrap selected blobs (defense in depth).
+- Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
+- Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
 ## Monitoring
 
@@ -79,7 +88,8 @@ curl https://your-server:8443/health
 
 ### Backup Database
 ```bash
-docker-compose exec node tar -czf /backups/db-$(date +%Y%m%d).tar.gz /app/data
+# Encrypted node.db — back up the file and store SOVEREIGN_DB_KEY_HEX offline separately.
+docker-compose exec node tar -czf /backups/db-$(date +%Y%m%d).tar.gz /var/lib/sovereignchat
 ```
 
 ### Update Node

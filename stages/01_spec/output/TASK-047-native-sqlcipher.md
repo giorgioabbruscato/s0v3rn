@@ -3,7 +3,7 @@
 **ID:** TASK-047  
 **Feature:** FEAT-047  
 **Sprint:** Sprint 7  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -13,13 +13,13 @@ Replace the Sprint 6 AEAD-column soft-gap default with native SQLCipher (or equi
 
 ## Acceptance Criteria
 
-- [ ] Server opens SQLite via SQLCipher-compatible encryption at rest
-- [ ] Wrong DB key fails open with safe error (no PII/key in logs)
-- [ ] Documented migration from AEAD-column soft-gap DB succeeds under test
-- [ ] ADR-002 drafted (and promoted with this FEAT after review)
-- [ ] Automated tests cover open / wrong-key / migrate
-- [ ] Production config docs updated (key source); no silent plaintext prod fallback
-- [ ] FEAT/TASK-047 ready for promote after review
+- [x] Server opens SQLite via SQLCipher-compatible encryption at rest
+- [x] Wrong DB key fails open with safe error (no PII/key in logs)
+- [x] Documented migration from AEAD-column soft-gap DB succeeds under test
+- [x] ADR-002 drafted (and promoted with this FEAT after review)
+- [x] Automated tests cover open / wrong-key / migrate
+- [x] Production config docs updated (key source); no silent plaintext prod fallback
+- [x] FEAT/TASK-047 ready for promote after review
 
 ## Scope
 
@@ -56,10 +56,10 @@ Follow ADR-002. Prefer established Rust SQLCipher integration used by the stack.
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

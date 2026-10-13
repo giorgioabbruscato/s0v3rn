@@ -46,10 +46,10 @@
 **Maps to:** FEAT-046 / TASK-046 (`external-security-review`)
 
 ### Task 7.4: Native SQLCipher (FEAT/TASK-047)
-- [ ] Server (and client local DB path in Phase 5) use SQLCipher (or equivalent native encrypted SQLite)
-- [ ] Migration from AEAD-column soft-gap pattern
-- [ ] Tests green
-- [ ] ADR for native SQLCipher Accepted/promoted
+- [x] Server (and client local DB path in Phase 5) use SQLCipher (or equivalent native encrypted SQLite)
+- [x] Migration from AEAD-column soft-gap pattern
+- [x] Tests green
+- [x] ADR for native SQLCipher Accepted/promoted
 
 **Acceptance Criteria:**
 - Encrypted SQLite story matches ADR; AEAD-column workaround no longer the launch claim

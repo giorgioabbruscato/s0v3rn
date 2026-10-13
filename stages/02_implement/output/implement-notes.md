@@ -203,3 +203,9 @@
 - Scope pack + engagement runbook under `_config/`; sign-off placeholder under verify output
 - Issues #5 (human hire) / #6 (findings tracker); in-sprint hire waived
 - Task 7.3 boxes closed; FEAT/TASK-046 Status Done
+
+## Sprint 7 — FEAT-047 / TASK-047 (2026-10-14)
+
+- SQLCipher encrypted `node.db` (`bundled-sqlcipher-vendored-openssl`); wrong-key + migrate tests
+- ADR-002 Accepted; client local DB policy stub in `sovereign-storage`
+- Task 7.4 boxes closed; FEAT/TASK-047 Status Done

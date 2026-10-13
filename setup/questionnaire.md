@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-046 / TASK-046 (Sprint 7 Task 7.3 — external security review pack)
-- **Next:** Sprint 7 Task 7.4 — FEAT/TASK-047 + ADR-002 (native SQLCipher)
-- **Continue?** Yes — FEAT-044–046 Done. Soft gaps 047–052 + ADR-002 still Proposed; auditor hire human-owned (#5).
+- **Last finished:** FEAT-047 / TASK-047 + ADR-002 Accepted (Sprint 7 Task 7.4 — native SQLCipher)
+- **Next:** Sprint 7 Task 7.5 — FEAT/TASK-048 (gRPC TLS 1.3)
+- **Continue?** Yes — FEAT-044–047 Done; ADR-002 Accepted. Soft gaps 048–052 still Proposed.

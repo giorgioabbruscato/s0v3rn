@@ -1,6 +1,26 @@
-//! SQLite persistence with schema migrations and TTL cleanup.
+//! SQLCipher-encrypted SQLite persistence (FEAT-047 / ADR-002).
+//!
+//! The DB file is encrypted at rest via SQLCipher `PRAGMA key`. Column-level
+//! AEAD remains as optional defense in depth for selected blobs.
+//!
+//! # Examples
+//!
+//! ```ignore
+//! let key = config.db_key();
+//! let db = Db::open(Path::new("./data"), key)?;
+//! ```
+//!
+//! # Errors
+//!
+//! - [`DbError::WrongKey`] — encrypted file opened with incorrect key (no key material logged)
+//! - [`DbError::Sqlite`] — other SQLite/SQLCipher failures
+//!
+//! # Security
+//!
+//! Never log `key` or sealed plaintext. Production has no plaintext-file fallback
+//! on [`Db::open`]; use [`Db::migrate_from_plaintext`] for one-way soft-gap upgrades.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -21,10 +41,13 @@ pub struct Db {
 /// DB errors.
 #[derive(Debug, Error)]
 pub enum DbError {
-    /// SQLite.
+    /// SQLite / SQLCipher.
     #[error("sqlite: {0}")]
     Sqlite(#[from] rusqlite::Error),
-    /// Crypto.
+    /// Wrong encryption key for an existing encrypted database.
+    #[error("wrong database key")]
+    WrongKey,
+    /// Crypto (column AEAD).
     #[error("db crypto")]
     Crypto,
     /// Lock.
@@ -33,17 +56,25 @@ pub enum DbError {
     /// Not found.
     #[error("not found")]
     NotFound,
-    /// Bad input.
+    /// Bad input / IO.
     #[error("invalid parameter")]
     Invalid,
+    /// Migration failure.
+    #[error("migration failed")]
+    Migrate,
 }
 
 impl Db {
-    /// Open (or create) database under `data_dir/node.db` and migrate.
+    /// Open (or create) an **encrypted** database at `data_dir/node.db` and migrate schema.
+    ///
+    /// Applies SQLCipher key before any schema access. Wrong key → [`DbError::WrongKey`].
+    /// Does not silently open a plaintext soft-gap file; use [`Self::migrate_from_plaintext`].
     pub fn open(data_dir: &Path, key: [u8; 32]) -> Result<Self, DbError> {
         std::fs::create_dir_all(data_dir).map_err(|_| DbError::Invalid)?;
         let path = data_dir.join("node.db");
-        let conn = Connection::open(path)?;
+        let conn = Connection::open(&path)?;
+        apply_sqlcipher_key(&conn, &key)?;
+        verify_key(&conn)?;
         let db = Self {
             conn: Arc::new(Mutex::new(conn)),
             key,
@@ -52,15 +83,52 @@ impl Db {
         Ok(db)
     }
 
-    /// In-memory DB for tests.
+    /// In-memory encrypted DB for tests.
     pub fn open_memory(key: [u8; 32]) -> Result<Self, DbError> {
         let conn = Connection::open_in_memory()?;
+        apply_sqlcipher_key(&conn, &key)?;
+        verify_key(&conn)?;
         let db = Self {
             conn: Arc::new(Mutex::new(conn)),
             key,
         };
         db.migrate()?;
         Ok(db)
+    }
+
+    /// One-way migration from a Sprint 6 plaintext (AEAD-column soft-gap) SQLite file
+    /// into a new SQLCipher-encrypted `data_dir/node.db`.
+    ///
+    /// Copies known tables; leaves `plaintext_path` untouched. Sealed column bytes are
+    /// preserved (defense in depth). Destination must not already exist.
+    pub fn migrate_from_plaintext(
+        plaintext_path: &Path,
+        data_dir: &Path,
+        key: [u8; 32],
+    ) -> Result<Self, DbError> {
+        if !plaintext_path.is_file() {
+            return Err(DbError::Invalid);
+        }
+        std::fs::create_dir_all(data_dir).map_err(|_| DbError::Invalid)?;
+        let dest = data_dir.join("node.db");
+        if dest.exists() {
+            return Err(DbError::Migrate);
+        }
+
+        let plain = Connection::open(plaintext_path)?;
+        // Soft-gap files are unencrypted — do not set PRAGMA key.
+        plain
+            .query_row("SELECT count(*) FROM sqlite_master", [], |r| r.get::<_, i64>(0))
+            .map_err(|_| DbError::Migrate)?;
+
+        let enc = Self::open(data_dir, key)?;
+        copy_softgap_tables(&plain, &enc)?;
+        Ok(enc)
+    }
+
+    /// Path helper for operators / docs.
+    pub fn default_db_path(data_dir: &Path) -> PathBuf {
+        data_dir.join("node.db")
     }
 
     fn migrate(&self) -> Result<(), DbError> {
@@ -120,6 +188,10 @@ impl Db {
             .unwrap_or(0);
         if ver < 1 {
             conn.execute("INSERT INTO schema_migrations(version) VALUES (1)", [])?;
+        }
+        // v2 marks SQLCipher-at-rest as the production default (ADR-002).
+        if ver < 2 {
+            conn.execute("INSERT INTO schema_migrations(version) VALUES (2)", [])?;
         }
         Ok(())
     }
@@ -369,9 +441,130 @@ impl Db {
     }
 }
 
+/// Apply SQLCipher raw key (`x'<64 hex>'`). Never log `key`.
+fn apply_sqlcipher_key(conn: &Connection, key: &[u8; 32]) -> Result<(), DbError> {
+    let hexkey = hex::encode(key);
+    conn.pragma_update(None, "key", &format!("x'{hexkey}'"))?;
+    Ok(())
+}
+
+/// Touch `sqlite_master` to fail fast on wrong key.
+fn verify_key(conn: &Connection) -> Result<(), DbError> {
+    match conn.query_row("SELECT count(*) FROM sqlite_master", [], |r| r.get::<_, i64>(0)) {
+        Ok(_) => Ok(()),
+        Err(e) => {
+            let msg = e.to_string().to_lowercase();
+            if msg.contains("file is not a database")
+                || msg.contains("encrypted")
+                || msg.contains("not a db")
+                || msg.contains("hmac")
+                || msg.contains("code: 26")
+            {
+                Err(DbError::WrongKey)
+            } else {
+                Err(DbError::Sqlite(e))
+            }
+        }
+    }
+}
+
+fn copy_softgap_tables(plain: &Connection, enc: &Db) -> Result<(), DbError> {
+    let dest = enc.conn.lock().map_err(|_| DbError::Lock)?;
+
+    // messages
+    {
+        let mut stmt = plain.prepare(
+            "SELECT message_id, swarm_id, ciphertext, expires_at, delivered FROM messages",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, Vec<u8>>(2)?,
+                r.get::<_, i64>(3)?,
+                r.get::<_, i64>(4)?,
+            ))
+        })?;
+        for row in rows {
+            let (id, swarm, ct, exp, del) = row?;
+            dest.execute(
+                "INSERT OR REPLACE INTO messages(message_id, swarm_id, ciphertext, expires_at, delivered)
+                 VALUES (?1,?2,?3,?4,?5)",
+                params![id, swarm, ct, exp, del],
+            )?;
+        }
+    }
+
+    // prekeys (keep sealed blobs)
+    {
+        let mut stmt =
+            plain.prepare("SELECT sovereign_id, bundle_sealed, updated_at FROM prekeys")?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, Vec<u8>>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
+        })?;
+        for row in rows {
+            let (id, sealed, updated) = row?;
+            dest.execute(
+                "INSERT OR REPLACE INTO prekeys(sovereign_id, bundle_sealed, updated_at) VALUES (?1,?2,?3)",
+                params![id, sealed, updated],
+            )?;
+        }
+    }
+
+    // recovery_vaults
+    {
+        let mut stmt = plain.prepare(
+            "SELECT vault_id, fragment_sealed, expires_at, retrieved FROM recovery_vaults",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, Vec<u8>>(1)?,
+                r.get::<_, i64>(2)?,
+                r.get::<_, i64>(3)?,
+            ))
+        })?;
+        for row in rows {
+            let (id, sealed, exp, ret) = row?;
+            dest.execute(
+                "INSERT OR REPLACE INTO recovery_vaults(vault_id, fragment_sealed, expires_at, retrieved)
+                 VALUES (?1,?2,?3,?4)",
+                params![id, sealed, exp, ret],
+            )?;
+        }
+    }
+
+    // swarm_assign
+    {
+        let mut stmt =
+            plain.prepare("SELECT sovereign_id, nodes_json, epoch FROM swarm_assign")?;
+        let rows = stmt.query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
+        })?;
+        for row in rows {
+            let (id, nodes, epoch) = row?;
+            dest.execute(
+                "INSERT OR REPLACE INTO swarm_assign(sovereign_id, nodes_json, epoch) VALUES (?1,?2,?3)",
+                params![id, nodes, epoch],
+            )?;
+        }
+    }
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     #[test]
     fn message_prekey_vault_flow() {
@@ -394,5 +587,114 @@ mod tests {
         assert!(db.rate_allow("ip:1", 2, 60).unwrap());
         assert!(!db.rate_allow("ip:1", 2, 60).unwrap());
         let _ = db.cleanup_expired().unwrap();
+    }
+
+    #[test]
+    fn open_with_correct_key_roundtrip() {
+        let dir = std::env::temp_dir().join(format!("sov-sqlcipher-ok-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let key = [3u8; 32];
+        {
+            let db = Db::open(&dir, key).unwrap();
+            db.store_message("m1", "s", b"ct", 120).unwrap();
+        }
+        let db2 = Db::open(&dir, key).unwrap();
+        assert_eq!(db2.get_messages("s", 10).unwrap().len(), 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn wrong_key_fails_open() {
+        let dir = std::env::temp_dir().join(format!("sov-sqlcipher-bad-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let good = [1u8; 32];
+        let bad = [2u8; 32];
+        {
+            let db = Db::open(&dir, good).unwrap();
+            db.store_message("m1", "s", b"ct", 120).unwrap();
+        }
+        let err = match Db::open(&dir, bad) {
+            Err(e) => e,
+            Ok(_) => panic!("expected wrong-key failure"),
+        };
+        assert!(
+            matches!(err, DbError::WrongKey | DbError::Sqlite(_)),
+            "expected wrong-key style error, got {err}"
+        );
+        // Error Display must not include the key material.
+        let shown = err.to_string();
+        assert!(!shown.contains(&hex::encode(good)));
+        assert!(!shown.contains(&hex::encode(bad)));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn migrate_from_plaintext_softgap() {
+        let root = std::env::temp_dir().join(format!("sov-sqlcipher-mig-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let plain_dir = root.join("plain");
+        let enc_dir = root.join("enc");
+        fs::create_dir_all(&plain_dir).unwrap();
+        fs::create_dir_all(&enc_dir).unwrap();
+
+        // Build a plaintext soft-gap DB using a raw Connection (no PRAGMA key).
+        let plain_path = plain_dir.join("node.db");
+        {
+            let conn = Connection::open(&plain_path).unwrap();
+            conn.execute_batch(
+                r#"
+                CREATE TABLE messages (
+                  message_id TEXT PRIMARY KEY,
+                  swarm_id TEXT NOT NULL,
+                  ciphertext BLOB NOT NULL,
+                  expires_at INTEGER NOT NULL,
+                  delivered INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE prekeys (
+                  sovereign_id TEXT PRIMARY KEY,
+                  bundle_sealed BLOB NOT NULL,
+                  updated_at INTEGER NOT NULL
+                );
+                CREATE TABLE recovery_vaults (
+                  vault_id TEXT PRIMARY KEY,
+                  fragment_sealed BLOB NOT NULL,
+                  expires_at INTEGER NOT NULL,
+                  retrieved INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE swarm_assign (
+                  sovereign_id TEXT PRIMARY KEY,
+                  nodes_json TEXT NOT NULL,
+                  epoch INTEGER NOT NULL
+                );
+                "#,
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO messages VALUES ('m1','swarm',X'01',9999999999,0)",
+                [],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO swarm_assign VALUES ('Sov_a','[\"n1\"]',1)",
+                [],
+            )
+            .unwrap();
+        }
+
+        let key = [9u8; 32];
+        let db = Db::migrate_from_plaintext(&plain_path, &enc_dir, key).unwrap();
+        let msgs = db.get_messages("swarm", 10).unwrap();
+        assert_eq!(msgs.len(), 1);
+        assert_eq!(msgs[0].0, "m1");
+        let (nodes, epoch) = db.get_swarm("Sov_a").unwrap();
+        assert_eq!(nodes, "[\"n1\"]");
+        assert_eq!(epoch, 1);
+
+        // Encrypted file rejects wrong key.
+        let bad = Db::open(&enc_dir, [0u8; 32]);
+        assert!(bad.is_err());
+        let _ = fs::remove_dir_all(&root);
     }
 }
