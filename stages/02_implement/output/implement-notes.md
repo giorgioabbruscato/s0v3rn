@@ -169,3 +169,7 @@
 ## Sprint 6 — FEAT-040 / TASK-040 (2026-10-13)
 
 - Swarm assignment and rotation API
+
+## Sprint 6 — FEAT-041 / TASK-041 (2026-10-13)
+
+- Recovery vault API with hard 24h TTL
