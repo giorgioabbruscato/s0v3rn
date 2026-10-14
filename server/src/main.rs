@@ -10,6 +10,7 @@ use server::api;
 use server::config::Config;
 use server::db::Db;
 use server::grpc::{self, GrpcTlsMaterial};
+use server::push::PushDirectory;
 use server::state::AppState;
 
 #[tokio::main]
@@ -27,7 +28,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let state = AppState {
         config: std::sync::Arc::new(config.clone()),
         db: db.clone(),
-        push: std::sync::Arc::new(crate::push::PushDirectory::default()),
+        push: std::sync::Arc::new(PushDirectory::default()),
     };
 
     // Hourly TTL cleanup.
@@ -95,7 +96,7 @@ pub fn test_app() -> (axum::Router, AppState) {
     let state = AppState {
         config: std::sync::Arc::new(config),
         db,
-        push: std::sync::Arc::new(crate::push::PushDirectory::default()),
+        push: std::sync::Arc::new(PushDirectory::default()),
     };
     (api::router(state.clone()), state)
 }
