@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- FEAT-087 TASK-089 Done: Android release signing fail-closed (upload keystore / lab opt-in); CI debug-cert reject; human upload key [#13] / store [#9]
 - FEAT-087 TASK-088 Done: progressive PIN unlock lockout (1–300s backoff; 10 fails → 15m cooldown); persisted attempt counters; Auto-Wipe residual deferred to TASK-103
 - FEAT-087 TASK-087 Done: `sovereign-mobile-ffi` cdylib + Android JNI MethodChannels (`sovereign.identity` / `sovereign.message`); jniLibs packaged; release fail-closed; iOS Xcode staticlib soft-gap + `mobile-ffi.yml` CI path
 - FEAT-078 TASK-086 Done: REST OpenAPI inventory (`server/openapi.yaml`), Axum drift gate (`scripts/check_openapi_routes.py`), Phase-4 `by-swarm` path reconciliation; GraphQL/webhooks/`sovereign-api` crate explicitly absent (API9)

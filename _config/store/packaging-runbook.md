@@ -10,11 +10,23 @@
 
 ## Android (Play internal / closed test track)
 
-1. Host: `cd mobile && flutter build appbundle --release` (or `apk`).
-2. Sign with operator keystore via `signingConfigs` / Play App Signing — credentials never committed.
-3. Human: upload AAB to Play Console → internal testing track.
-4. Record versionName/versionCode in release notes (no PII).
-5. Smoke: install from internal track on lab device; run biometric/PIN unlock (FEAT-060).
+**TASK-089:** Release builds fail closed without an upload keystore. Lab CI may pass
+`-PallowDebugReleaseSigning=true` (explicit; **not** a production claim). Production
+upload key material is human-owned: [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
+Store publish remains [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
+
+1. Operator: create upload keystore **outside** git; fill `keystore.properties` from
+   `mobile/android/keystore.properties.example` (gitignored) **or** set
+   `ANDROID_UPLOAD_KEYSTORE` / `ANDROID_UPLOAD_KEYSTORE_PASSWORD` /
+   `ANDROID_UPLOAD_KEY_ALIAS` / `ANDROID_UPLOAD_KEY_PASSWORD`.
+2. Host: `cd mobile && flutter build appbundle --release` (or `apk`) — no
+   `allowDebugReleaseSigning` for store candidates.
+3. Verify: `./scripts/check_android_release_signing.sh --require-apk path/to/app-release.apk`
+   (must not show `CN=Android Debug`).
+4. CI: `.github/workflows/android-release-signing.yml` (secrets optional; self-test always).
+5. Human: upload AAB to Play Console → internal testing track (never from agent/CI).
+6. Record versionName/versionCode in release notes (no PII).
+7. Smoke: install from internal track on lab device; run biometric/PIN unlock (FEAT-060).
 
 ## iOS (TestFlight)
 

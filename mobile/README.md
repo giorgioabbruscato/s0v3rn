@@ -18,9 +18,22 @@ Privacy-first messenger client. Cryptography stays in Rust FFI; Dart must not im
 
 Workflow: [`.github/workflows/mobile-device-builds.yml`](../.github/workflows/mobile-device-builds.yml)
 
-- `android-apk`: `flutter build apk --release` on `ubuntu-latest`
+- `android-apk`: `flutter build apk --release -PallowDebugReleaseSigning=true` on `ubuntu-latest` (lab only)
 - `ios-no-codesign`: `flutter build ios --release --no-codesign` on `macos-latest`
-- Artifacts uploaded for M5 consumption (unsigned / debug-signed only; no store secrets)
+- Artifacts uploaded for M5 consumption (lab debug-signed APK when opt-in; no store secrets)
+
+### Release signing (TASK-089 / FEAT-087)
+
+| Path | Signing | Claim |
+|------|---------|--------|
+| Lab / FEAT-044 CI | `-PallowDebugReleaseSigning=true` | **Not** production |
+| Operator / store candidate | `keystore.properties` or `ANDROID_UPLOAD_*` env | Upload-key signed |
+| CI gate | [`android-release-signing.yml`](../.github/workflows/android-release-signing.yml) + [`scripts/check_android_release_signing.sh`](../scripts/check_android_release_signing.sh) | Fails on `CN=Android Debug` |
+
+- Example (no secrets): `mobile/android/keystore.properties.example`
+- Human upload key enrollment: [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13)
+- Store publish (never from agents): [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
+- Runbook: [`_config/store/packaging-runbook.md`](../_config/store/packaging-runbook.md)
 
 ### Host script
 
@@ -72,7 +85,7 @@ cd mobile && flutter test
 ./scripts/mobile_chat_smoke.sh              # local sovereign-node ciphertext send+receive
 ```
 
-Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); Rust AEAD cdylib not in APK (`FixtureIdentityFfi`); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
+Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
 ## Tests
 

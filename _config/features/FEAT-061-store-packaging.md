@@ -27,6 +27,8 @@ Operator runbooks only.
 ## Security and Privacy
 
 No secrets in repo; human upload waiver [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
+Android release signing scaffolding (TASK-089) fails closed without upload key;
+upload keystore enrollment is human [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
 
 ## Configuration, Limits, and TTLs
 
@@ -39,9 +41,9 @@ CI `--no-codesign` remains the automated iOS path; distribution signing is host/
 ## Related Documents
 
 - ADRs: `_config/architecture-decisions.md`
-- Tasks: TASK-061
+- Tasks: TASK-061; TASK-089 (release signing fail-closed)
 - Roadmap Task 10.1
-- FEAT-044, FEAT-052
+- FEAT-044, FEAT-052, FEAT-087
 
 ## How to Operate / Debug
 

@@ -2,7 +2,7 @@
 
 Sprint 7–10 engineering checklists are **Done**. Sprint 11 agent-doable engineering is **closed** (066/069 Done; 067/068 prep Done + live residuals **waived**).
 
-**Autonomous loop continues** on FEAT-087 mobile MASVS (TASK-089… next). See [`../sprints/16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md).
+**Autonomous loop continues** on FEAT-087 mobile MASVS (TASK-090… next). See [`../sprints/16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md).
 
 Closeout steps for humans: [`human-waiver-closeout-playbook.md`](human-waiver-closeout-playbook.md).  
 Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md).
@@ -14,6 +14,7 @@ Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_
 | External security review engagement / sign-off | [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5), [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) | Pack Done (FEAT-046); findings tracker [#6](https://github.com/giorgioabbruscato/s0v3rn/issues/6) |
 | Legal counsel GDPR/FADP sign-off | [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8) | Pack Done (FEAT-063) |
 | Store upload (App Store / Play) | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) | Pack Done (FEAT-061) |
+| Play App Signing upload keystore | [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13) | TASK-089 agent scaffolding Done; secrets never in git |
 | Live ~1,000 user acquisition | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) | Runbooks Done (FEAT-062) |
 | Sponsor/operator outreach | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) | Materials Done (FEAT-064) |
 | Public docs hosting publish | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) | In-repo `docs/` Done (FEAT-065) |
@@ -33,5 +34,5 @@ Do **not** close soft-gap issues until live evidence exists. Human-only issues c
 
 | Item | Specs |
 |------|--------|
-| Security-audit remediation | FEAT-078/079 **Done**; FEAT-087 **In progress** — TASK-087/088 Done; TASK-089…103 (`16_MOBILE_MASVS_TASKS.md`) |
+| Security-audit remediation | FEAT-078/079 **Done**; FEAT-087 **In progress** — TASK-087…089 Done; TASK-090…103 (`16_MOBILE_MASVS_TASKS.md`) |
 | Mobile MASVS | FEAT-087 promoted; implement High/Medium/Low TASKs |
