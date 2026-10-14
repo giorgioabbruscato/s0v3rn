@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## TLS SPKI pinning (TASK-090)
+
+HTTPS home-node URLs require **primary + backup** SPKI pins (Base64 SHA-256 of
+SubjectPublicKeyInfo). The Dart client uses a trust-roots-disabled
+`SecurityContext` so user-installed CAs cannot bypass pins. Rotation:
+[`_config/tls-pin-rotation.md`](../_config/tls-pin-rotation.md). Cleartext
+`http://127.0.0.1` lab paths remain unpinned.
+
 ## Tests
 
 ```bash

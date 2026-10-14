@@ -18,8 +18,8 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 | 1 | Wire Rust FFI crypto; fail closed | M-01, M-02 | [087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) | Critical | **Done** (Android cdylib packaged; iOS Xcode soft-gap + CI) |
 | 2 | PIN attempt lockout | M-03 | [088](../tasks/TASK-088-pin-attempt-lockout.md) | High | **Done** |
 | 3 | Release signing upload key | M-04 | [089](../tasks/TASK-089-release-signing-upload-key.md) | High | **Done** (agent scaffolding; human key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13) / store [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)) |
-| 4 | Certificate pinning | M-05 | [090](../tasks/TASK-090-certificate-pinning.md) | High | **In progress** |
-| 5 | Android `allowBackup=false` | M-06 | [091](../tasks/TASK-091-android-allow-backup-false.md) | High | Proposed |
+| 4 | Certificate pinning | M-05 | [090](../tasks/TASK-090-certificate-pinning.md) | High | **Done** |
+| 5 | Android `allowBackup=false` | M-06 | [091](../tasks/TASK-091-android-allow-backup-false.md) | High | **In progress** |
 
 ## Medium (L2 hardening)
 
@@ -53,6 +53,6 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 ## Next implement
 
-1. **TASK-090** (certificate pinning) next — High.
-2. Then TASK-091 (High), then Medium/Low.
+1. **TASK-091** (Android `allowBackup=false`) next — High.
+2. Then Medium/Low (TASK-092…).
 3. Human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); TASK-089 upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

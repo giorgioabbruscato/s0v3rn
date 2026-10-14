@@ -278,7 +278,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-087 Done — Android `sovereign-mobile-ffi` jniLibs + MethodChannels; iOS Xcode soft-gap + `mobile-ffi.yml`
 - [x] TASK-088 Done — progressive PIN lockout (1–300s / 10→15m); Auto-Wipe residual → TASK-103
 - [x] TASK-089 Done — release signing fail-closed + CI gate; human upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13) / store [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
-- [ ] Implement High next: TASK-090…091
+- [x] TASK-090 Done — SPKI primary+backup pinning for HTTPS node clients; rotation runbook
+- [ ] Implement High next: TASK-091
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-090](../tasks/TASK-090-certificate-pinning.md) (TLS pinning).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-091](../tasks/TASK-091-android-allow-backup-false.md) (`allowBackup=false`).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

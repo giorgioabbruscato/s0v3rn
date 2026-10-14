@@ -38,6 +38,8 @@ dependencies:
   mobile_scanner: ^7.4.2
   flutter_secure_storage: ^11.2.0
   http: ^1.6.0
+  # Digests only (SPKI pin SHA-256). No AEAD/keys — those stay in Rust (TASK-090).
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:

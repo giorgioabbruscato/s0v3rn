@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../network/spki_pinning.dart';
 import 'node_config.dart';
 
-/// Point the app at a self-hosted node (FEAT-077).
+/// Point the app at a self-hosted node (FEAT-077 / TASK-090).
 ///
-/// Docs: `docs/self-host-quickstart.md` (FEAT-065).
+/// Docs: `docs/self-host-quickstart.md` (FEAT-065); pin rotation:
+/// `_config/tls-pin-rotation.md`.
 class NodeSettingsScreen extends StatefulWidget {
   const NodeSettingsScreen({
     super.key,
@@ -23,6 +25,8 @@ class NodeSettingsScreen extends StatefulWidget {
 
 class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
   late final TextEditingController _url;
+  late final TextEditingController _pinPrimary;
+  late final TextEditingController _pinBackup;
   bool _ackHttp = false;
   String? _error;
   String? _status;
@@ -31,15 +35,28 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
   @override
   void initState() {
     super.initState();
-    _url = TextEditingController(
-      text: widget.store.current?.baseUrl ?? widget.initialUrl,
-    );
+    final cur = widget.store.current;
+    _url = TextEditingController(text: cur?.baseUrl ?? widget.initialUrl);
+    _pinPrimary = TextEditingController(text: cur?.tlsPins?.primary ?? '');
+    _pinBackup = TextEditingController(text: cur?.tlsPins?.backup ?? '');
   }
 
   @override
   void dispose() {
     _url.dispose();
+    _pinPrimary.dispose();
+    _pinBackup.dispose();
     super.dispose();
+  }
+
+  SpkiPinSet? _pinsOrNull() {
+    final p = _pinPrimary.text.trim();
+    final b = _pinBackup.text.trim();
+    if (p.isEmpty && b.isEmpty) return null;
+    if (p.isEmpty || b.isEmpty || p == b) {
+      throw const FormatException('HTTPS needs distinct primary and backup SPKI pins');
+    }
+    return SpkiPinSet(primary: p, backup: b);
   }
 
   Future<void> _save() async {
@@ -48,9 +65,27 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
       _error = null;
       _status = null;
     });
+    SpkiPinSet? pins;
+    try {
+      pins = _pinsOrNull();
+    } on FormatException catch (e) {
+      setState(() {
+        _error = e.message;
+        _busy = false;
+      });
+      return;
+    } on ArgumentError catch (e) {
+      setState(() {
+        _error = e.message?.toString() ?? 'Invalid SPKI pins';
+        _busy = false;
+      });
+      return;
+    }
+
     final cfg = NodeConfig.parse(
       _url.text,
       acknowledgeInsecureHttp: _ackHttp,
+      tlsPins: pins,
     );
     if (cfg == null) {
       setState(() {
@@ -61,8 +96,15 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
       });
       return;
     }
+    if (cfg.baseUrl.startsWith('https://') && cfg.tlsPins == null) {
+      setState(() {
+        _error = 'HTTPS requires primary + backup SPKI pins (TASK-090)';
+        _busy = false;
+      });
+      return;
+    }
     final health = await (widget.healthClient ?? FixtureNodeHealthClient())
-        .check(cfg.baseUrl);
+        .check(cfg.baseUrl, tlsPins: cfg.tlsPins);
     if (!health.ok) {
       setState(() {
         _error = health.message ?? 'Health check failed';
@@ -98,6 +140,26 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               labelText: 'Node base URL',
               border: OutlineInputBorder(),
               helperText: 'Prefer https:// — http only for local/dev',
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('node-pin-primary'),
+            controller: _pinPrimary,
+            decoration: const InputDecoration(
+              labelText: 'TLS SPKI pin (primary)',
+              border: OutlineInputBorder(),
+              helperText: 'Base64 SHA-256 of SubjectPublicKeyInfo',
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            key: const Key('node-pin-backup'),
+            controller: _pinBackup,
+            decoration: const InputDecoration(
+              labelText: 'TLS SPKI pin (backup)',
+              border: OutlineInputBorder(),
+              helperText: 'Rotation standby — must differ from primary',
             ),
           ),
           CheckboxListTile(

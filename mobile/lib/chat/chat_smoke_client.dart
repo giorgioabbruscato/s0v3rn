@@ -1,7 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
+
+import '../network/pinned_http_client.dart';
+import '../network/spki_pinning.dart';
 
 /// Errors from local-node chat smoke (safe messages; no ciphertext in [message]).
 class ChatSmokeException implements Exception {
@@ -18,22 +22,34 @@ class ChatSmokeException implements Exception {
 /// Sends **pre-sealed ciphertext only** (from Rust FFI in production; fixture
 /// bytes in CI). Soft gap: full Double Ratchet session FFI is M5 soft SDK —
 /// smoke proves store→wire path against a local node, not production session UX.
+///
+/// HTTPS uses SPKI pinning when [tlsPins] is set (TASK-090).
 class ChatSmokeClient {
   ChatSmokeClient({
     required this.baseUrl,
     http.Client? httpClient,
-  }) : _http = httpClient ?? http.Client();
+    this.tlsPins,
+  }) : _http = httpClient ??
+            httpClientForNodeUrl(baseUrl, pins: tlsPins),
+        _ownsClient = httpClient == null;
 
-  /// e.g. `http://127.0.0.1:8443`
+  /// e.g. `http://127.0.0.1:8443` or `https://node.example:8443`
   final String baseUrl;
-  final http.Client _http;
 
-  Uri _u(String path) => Uri.parse('${baseUrl.replaceAll(RegExp(r'/$'), '')}$path');
+  /// Required for production HTTPS (primary + backup SPKI pins).
+  final SpkiPinSet? tlsPins;
+
+  final http.Client _http;
+  final bool _ownsClient;
+
+  Uri _u(String path) =>
+      Uri.parse('${baseUrl.replaceAll(RegExp(r'/$'), '')}$path');
 
   /// Health probe (node up).
   Future<bool> health() async {
     try {
-      final res = await _http.get(_u('/health')).timeout(const Duration(seconds: 5));
+      final res =
+          await _http.get(_u('/health')).timeout(const Duration(seconds: 5));
       return res.statusCode == 200;
     } on Object {
       return false;
@@ -56,38 +72,56 @@ class ChatSmokeClient {
       'ciphertext_hex': _hex(ciphertext),
       'ttl_secs': ttlSecs,
     });
-    final res = await _http
-        .post(
-          _u('/api/v1/messages'),
-          headers: {'content-type': 'application/json'},
-          body: body,
-        )
-        .timeout(const Duration(seconds: 10));
-    if (res.statusCode != 201 && res.statusCode != 200) {
-      throw ChatSmokeException('BACKEND', 'Send failed');
+    try {
+      final res = await _http
+          .post(
+            _u('/api/v1/messages'),
+            headers: {'content-type': 'application/json'},
+            body: body,
+          )
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 201 && res.statusCode != 200) {
+        throw ChatSmokeException('BACKEND', 'Send failed');
+      }
+    } on TlsPinException {
+      rethrow;
+    } on HandshakeException {
+      throw ChatSmokeException('PIN_MISMATCH', 'TLS pin check failed');
     }
   }
 
   /// GET messages for swarm; returns ciphertext blobs (hex-decoded).
   Future<List<Uint8List>> fetchCiphertexts(String swarmId) async {
-    final res = await _http
-        .get(_u('/api/v1/messages/by-swarm/$swarmId'))
-        .timeout(const Duration(seconds: 10));
-    if (res.statusCode != 200) {
-      throw ChatSmokeException('BACKEND', 'Fetch failed');
-    }
-    final list = jsonDecode(res.body) as List<dynamic>;
-    final out = <Uint8List>[];
-    for (final item in list) {
-      final m = item as Map<String, dynamic>;
-      final hex = m['ciphertext_hex'] as String? ?? m['ciphertext'] as String?;
-      if (hex != null && hex.isNotEmpty) {
-        out.add(_unhex(hex));
-      } else if (m['ciphertext_b64'] is String) {
-        out.add(Uint8List.fromList(base64Decode(m['ciphertext_b64'] as String)));
+    try {
+      final res = await _http
+          .get(_u('/api/v1/messages/by-swarm/$swarmId'))
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) {
+        throw ChatSmokeException('BACKEND', 'Fetch failed');
       }
+      final list = jsonDecode(res.body) as List<dynamic>;
+      final out = <Uint8List>[];
+      for (final item in list) {
+        final m = item as Map<String, dynamic>;
+        final hex = m['ciphertext_hex'] as String? ?? m['ciphertext'] as String?;
+        if (hex != null && hex.isNotEmpty) {
+          out.add(_unhex(hex));
+        } else if (m['ciphertext_b64'] is String) {
+          out.add(Uint8List.fromList(base64Decode(m['ciphertext_b64'] as String)));
+        }
+      }
+      return out;
+    } on TlsPinException {
+      rethrow;
+    } on HandshakeException {
+      throw ChatSmokeException('PIN_MISMATCH', 'TLS pin check failed');
     }
-    return out;
+  }
+
+  void close() {
+    if (_ownsClient) {
+      _http.close();
+    }
   }
 
   static String _hex(Uint8List b) =>
