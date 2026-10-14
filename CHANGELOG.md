@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-078 TASK-083 Done: gRPC mTLS (`client_ca_path` / `SOVEREIGN_GRPC_TLS_CLIENT_CA`); `require=true` mandates mutual TLS; `ReportNodeStatus` bound to peer cert SAN/CN with reputation clamp; non-lab cleartext/non-mTLS loopback-only; opaque gRPC internals (SC-HIGH-001 / SC-HIGH-004 gRPC)
 - FEAT-078 TASK-082 Done: abuse controls — per-route rate limits, message-store PoW verify, TTL/ciphertext/body caps, push capacity/TTL, structured access audit logs (SC-HIGH-005 / SC-MED-009)
 - FEAT-079 TASK-105 Done: DSAR erase/export-by-proof (`/api/v1/dsar/*`), operator runbook, and GDPR/FADP claim alignment (no premature ✅; counsel #8) (SC-HIGH-007–009)
 - FEAT-078 TASK-081 Done: prekey upload requires identity Ed25519 `signature` over canonical bundle hash + sovereign_id; unsigned/forged and OPK consume without PoP → 401 (SC-CRIT-002)

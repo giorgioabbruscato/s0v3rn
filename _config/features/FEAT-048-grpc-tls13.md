@@ -18,7 +18,7 @@ Edge cases:
 
 - Missing certs in prod → refuse to advertise secure gRPC / fail start per documented mode.
 - Dev localhost may use self-signed or optional TLS with explicit config—never recommend disabling TLS in prod.
-- mTLS for node↔node may be phased: document current support level vs follow-up.
+- mTLS for node↔node: **Done** via TASK-083 (`client_ca_path` / `SOVEREIGN_GRPC_TLS_CLIENT_CA`; `require=true` mandates mTLS).
 
 ## Architecture
 

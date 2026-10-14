@@ -65,9 +65,10 @@ curl https://your-server:8443/health
 | `SOVEREIGN_LAB` | `false` | When `true` / `1`, allows documented sample lab DB keys (local Compose/smoke only). Non-lab refuses sample keys (SC-HIGH-003). |
 | `SOVEREIGN_CAPABILITY_AUTH_REQUIRE` | `false` (lab default) | When `true`, REST `/api/v1/*` and `/federation/v1/*` require Ed25519 capability headers (TASK-078). Non-lab must enable (fail-closed). |
 | `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
-| `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key PEMs (FEAT-048) |
+| `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key **and** client CA (mTLS; FEAT-048 / TASK-083) |
 | `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
 | `SOVEREIGN_GRPC_TLS_KEY` | (empty) | Path to gRPC server private key PEM (never log) |
+| `SOVEREIGN_GRPC_TLS_CLIENT_CA` | (empty) | Pinned client CA PEM for mutual TLS (TASK-083) |
 | `SOVEREIGN_IPFS_LIVE` | `false` | When `true`, Large-tier uses live Kubo HTTP API (FEAT-049) |
 | `SOVEREIGN_IPFS_API` | `http://127.0.0.1:5001` | Kubo API base URL (local/compose only; not a public-cloud sole path) |
 
@@ -128,21 +129,24 @@ curl https://your-server:8443/health
 - If a lab key was ever used on a reachable host: **rotate** (new encrypted DB + offline migrate); treat the old key as compromised.
 - Root `.gitignore` ignores `.env` / `.env.*` while keeping `.env.example` trackable.
 
-### gRPC TLS 1.3 (FEAT-048)
+### gRPC TLS 1.3 + mTLS (FEAT-048 / TASK-083)
 
-**Primary production path:** tonic-native TLS (rustls) on `:8444` — set `grpc_tls.require = true` (or `SOVEREIGN_GRPC_TLS_REQUIRE=true`) and mount cert/key PEMs.
+**Primary production path:** tonic-native TLS (rustls) on `:8444` with **mutual TLS** — set `grpc_tls.require = true` (or `SOVEREIGN_GRPC_TLS_REQUIRE=true`) and mount server cert/key **plus** pinned client CA (`client_ca_path` / `SOVEREIGN_GRPC_TLS_CLIENT_CA`).
 
 ```bash
-./scripts/gen_grpc_dev_certs.sh          # self-signed for lab only
+./scripts/gen_grpc_dev_certs.sh          # lab CA + server + client PEMs (not for prod)
 docker compose -f docker-compose.grpc-tls.yml up --build
-./scripts/grpc_tls_smoke.sh              # cargo TLS handshake + RPC
+./scripts/grpc_tls_smoke.sh              # cargo TLS + mTLS handshake/RPC
 # optional probe: openssl s_client -connect 127.0.0.1:8444 -tls1_3 </dev/null
 ```
 
+- Peer enrollment: issue client certs from the pinned CA; set SAN DNS (or CN) to the peer `node_id` used in `ReportNodeStatus`.
+- Spoofed `node_id` that does not match the client cert → `PERMISSION_DENIED`.
+- Non-lab cleartext / TLS-without-client-CA must bind loopback (`127.0.0.1` / `::1`); lab Compose may use non-loopback for local smoke only.
 - Do **not** expose cleartext gRPC on public interfaces.
-- Sidecar reverse-proxy TLS is an acceptable alternate topology; this repo ships tonic-native as the supported default.
+- Sidecar reverse-proxy TLS is an acceptable alternate topology; this repo ships tonic-native mTLS as the supported default.
 - Rotate certs by replacing PEMs and restarting the node; never commit production private keys.
-- Evidence: `stages/03_verify/output/verify-notes-feat-048.md`
+- Evidence: `stages/03_verify/output/verify-notes-feat-048.md`; TASK-083 tests in `server/src/grpc.rs`
 
 ### Live IPFS / Kubo (FEAT-049)
 

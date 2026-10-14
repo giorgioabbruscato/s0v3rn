@@ -1,7 +1,8 @@
 [node]
 id = "auto-generate"
 bind_address = "0.0.0.0:8443"
-grpc_address = "0.0.0.0:8444"
+# TASK-083: default loopback; non-lab cleartext/non-mTLS refuses non-loopback binds.
+grpc_address = "127.0.0.1:8444"
 data_dir = "./data"
 # LAB ONLY (TASK-104 / FEAT-079 / SC-HIGH-003). Sample db_key_hex is public — never use on a
 # reachable non-lab host. Non-lab: set lab=false and SOVEREIGN_DB_KEY_HEX to a unique 32-byte hex.
@@ -18,12 +19,15 @@ db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 require = false
 max_skew_secs = 300
 
-# FEAT-048: tonic-native TLS for gRPC. Production compose sets require=true + cert/key paths.
-# Env: SOVEREIGN_GRPC_TLS_REQUIRE, SOVEREIGN_GRPC_TLS_CERT, SOVEREIGN_GRPC_TLS_KEY
+# FEAT-048 / TASK-083: tonic-native TLS + mTLS for gRPC.
+# Production: require=true + cert/key + client_ca (pinned peer CA).
+# Env: SOVEREIGN_GRPC_TLS_REQUIRE, SOVEREIGN_GRPC_TLS_CERT, SOVEREIGN_GRPC_TLS_KEY,
+#      SOVEREIGN_GRPC_TLS_CLIENT_CA
 [node.grpc_tls]
 require = false
 cert_path = ""
 key_path = ""
+client_ca_path = ""
 
 [swarm]
 assignment = "hash-based"

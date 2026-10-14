@@ -227,10 +227,10 @@ impl Default for CapabilityAuthConfig {
     }
 }
 
-/// gRPC TLS termination (tonic + rustls). Production must set `require = true`.
+/// gRPC TLS / mTLS termination (tonic + rustls). Production: `require = true` + client CA.
 #[derive(Clone, Debug, Deserialize)]
 pub struct GrpcTlsConfig {
-    /// When true, refuse to start without readable cert/key PEMs.
+    /// When true, refuse to start without readable cert/key **and** client CA (mTLS).
     #[serde(default)]
     pub require: bool,
     /// Server certificate PEM path.
@@ -239,6 +239,9 @@ pub struct GrpcTlsConfig {
     /// Server private key PEM path (never log contents).
     #[serde(default)]
     pub key_path: PathBuf,
+    /// Pinned client CA PEM for mutual TLS (TASK-083). Required when `require = true`.
+    #[serde(default)]
+    pub client_ca_path: PathBuf,
 }
 
 impl Default for GrpcTlsConfig {
@@ -247,12 +250,26 @@ impl Default for GrpcTlsConfig {
             require: false,
             cert_path: PathBuf::new(),
             key_path: PathBuf::new(),
+            client_ca_path: PathBuf::new(),
         }
     }
 }
 
+/// Whether a bind string is loopback (`127.0.0.1`, `::1`, `localhost`).
+pub fn addr_is_loopback(addr: &str) -> bool {
+    if let Ok(sa) = addr.parse::<std::net::SocketAddr>() {
+        return sa.ip().is_loopback();
+    }
+    let host = addr
+        .rsplit_once(':')
+        .map(|(h, _)| h.trim_matches(|c| c == '[' || c == ']'))
+        .unwrap_or(addr);
+    matches!(host, "127.0.0.1" | "::1" | "localhost")
+}
+
 fn default_grpc() -> String {
-    "0.0.0.0:8444".into()
+    // TASK-083: loopback default; non-lab refuses non-loopback without mTLS.
+    "127.0.0.1:8444".into()
 }
 
 /// `[swarm]` table.
@@ -346,6 +363,9 @@ impl Config {
         if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_KEY") {
             cfg.node.grpc_tls.key_path = PathBuf::from(v);
         }
+        if let Ok(v) = env::var("SOVEREIGN_GRPC_TLS_CLIENT_CA") {
+            cfg.node.grpc_tls.client_ca_path = PathBuf::from(v);
+        }
         if let Ok(v) = env::var("SOVEREIGN_IPFS_LIVE") {
             cfg.ipfs.live = matches!(
                 v.to_ascii_lowercase().as_str(),
@@ -401,18 +421,34 @@ impl Config {
         if cfg.node.grpc_tls.require {
             if cfg.node.grpc_tls.cert_path.as_os_str().is_empty()
                 || cfg.node.grpc_tls.key_path.as_os_str().is_empty()
+                || cfg.node.grpc_tls.client_ca_path.as_os_str().is_empty()
             {
                 return Err(ConfigError::Invalid(
-                    "grpc_tls.require=true needs cert_path and key_path (or SOVEREIGN_GRPC_TLS_CERT/KEY)"
+                    "grpc_tls.require=true needs cert_path, key_path, and client_ca_path \
+                     (or SOVEREIGN_GRPC_TLS_CERT/KEY/CLIENT_CA) for mTLS"
                         .into(),
                 ));
             }
-            if !cfg.node.grpc_tls.cert_path.is_file() || !cfg.node.grpc_tls.key_path.is_file() {
+            if !cfg.node.grpc_tls.cert_path.is_file()
+                || !cfg.node.grpc_tls.key_path.is_file()
+                || !cfg.node.grpc_tls.client_ca_path.is_file()
+            {
                 return Err(ConfigError::Invalid(
-                    "grpc TLS cert/key PEM files missing (refusing cleartext production start)"
+                    "grpc TLS cert/key/client CA PEM files missing (refusing insecure start)"
                         .into(),
                 ));
             }
+        }
+        // TASK-083: cleartext / non-mTLS gRPC restricted to loopback outside lab.
+        let mtls_ready = !cfg.node.grpc_tls.client_ca_path.as_os_str().is_empty()
+            && !cfg.node.grpc_tls.cert_path.as_os_str().is_empty()
+            && !cfg.node.grpc_tls.key_path.as_os_str().is_empty();
+        if !mtls_ready && !addr_is_loopback(&cfg.node.grpc_address) && !cfg.node.lab {
+            return Err(ConfigError::Invalid(
+                "non-lab cleartext/non-mTLS gRPC must bind loopback; set grpc_tls.require=true \
+                 with cert/key/client_ca or use 127.0.0.1 / ::1 (TASK-083)"
+                    .into(),
+            ));
         }
         if cfg.ipfs.live {
             let url = cfg.ipfs.api_url.trim();
@@ -452,6 +488,12 @@ impl Config {
         self.node.grpc_tls.require
             || (!self.node.grpc_tls.cert_path.as_os_str().is_empty()
                 && !self.node.grpc_tls.key_path.as_os_str().is_empty())
+    }
+
+    /// Whether mTLS client CA is configured (TASK-083).
+    pub fn grpc_mtls_enabled(&self) -> bool {
+        self.grpc_tls_enabled()
+            && !self.node.grpc_tls.client_ca_path.as_os_str().is_empty()
     }
 }
 
@@ -660,6 +702,7 @@ db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 require = true
 cert_path = "/no/such/cert.pem"
 key_path = "/no/such/key.pem"
+client_ca_path = "/no/such/ca.pem"
 [swarm]
 assignment = "hash-based"
 rotation_hours = 24
@@ -668,5 +711,46 @@ rotation_hours = 24
         .unwrap();
         assert!(Config::load(&path).is_err());
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_lab_cleartext_non_loopback_grpc_fails() {
+        let dir = env::temp_dir().join(format!("sov-cfg-mtls-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        // Unique key so TASK-104 sample-key check does not fire; capability_auth required.
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "127.0.0.1:0"
+grpc_address = "0.0.0.0:8444"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+[node.capability_auth]
+require = true
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let err = Config::load(&path).unwrap_err();
+        let msg = err.to_string();
+        assert!(
+            msg.contains("loopback") || msg.contains("mTLS") || msg.contains("client_ca"),
+            "unexpected: {msg}"
+        );
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn addr_is_loopback_detects_localhost() {
+        assert!(addr_is_loopback("127.0.0.1:8444"));
+        assert!(addr_is_loopback("localhost:8444"));
+        assert!(!addr_is_loopback("0.0.0.0:8444"));
     }
 }

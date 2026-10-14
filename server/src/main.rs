@@ -47,9 +47,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let rest_addr: SocketAddr = config.node.bind_address.parse()?;
     let grpc_addr: SocketAddr = config.node.grpc_address.parse()?;
     let grpc_tls = if config.grpc_tls_enabled() {
+        let ca = if config.grpc_mtls_enabled() {
+            Some(config.node.grpc_tls.client_ca_path.as_path())
+        } else {
+            None
+        };
         Some(GrpcTlsMaterial::from_paths(
             &config.node.grpc_tls.cert_path,
             &config.node.grpc_tls.key_path,
+            ca,
         )?)
     } else {
         None

@@ -236,11 +236,15 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.7: Rate/PoW/access logs → [TASK-082](../tasks/TASK-082-api-rate-limits-resource-caps.md) **Done**
 - [x] Per-route rate limits; message PoW; TTL/size/body caps; push capacity; access audit
 
+### Roadmap Task 12.8: gRPC mTLS peer auth → [TASK-083](../tasks/TASK-083-grpc-mtls-peer-auth.md) **Done**
+- [x] `require=true` mandates client CA (mTLS); `ReportNodeStatus` bound to cert SAN/CN
+- [x] Non-lab cleartext/non-mTLS gRPC loopback-only; opaque gRPC internals
+
 ### Remaining P0 (agent-doable)
-- [ ] TLS / secure defaults / federation peer auth → TASK-083…085
+- [ ] Secure defaults / federation peer auth → TASK-084…085
 
 ## Next Steps
 
-1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-083 gRPC mTLS).
+1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-084 secure node defaults).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 3. Later: promote mobile MASVS drafts (FEAT-087 + TASK-087…103) from `stages/01_spec/output/`.
