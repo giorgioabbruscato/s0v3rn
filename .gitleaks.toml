@@ -1,0 +1,30 @@
+# SovereignChat gitleaks config (TASK-108 / SC-MED-008).
+# Extends built-in rules; allowlists only Accepted-Risk lab fixtures / false positives.
+# Refresh policy: `_config/security-scans.md`
+
+title = "SovereignChat"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Accepted-risk lab SQLCipher sample keys (TASK-104; refuse outside SOVEREIGN_LAB)"
+regexTarget = "secret"
+regexes = [
+  '''(?i)^0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef$''',
+  '''(?i)^fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210$''',
+]
+
+[[allowlists]]
+description = "Public emergency-ack protocol constant (web client; not a credential)"
+regexTarget = "secret"
+regexes = [
+  '''^sov_emergency_ack_v1$''',
+]
+
+[[allowlists]]
+description = "False positive: prose containing TLS/federation"
+regexTarget = "secret"
+regexes = [
+  '''^TLS/federation$''',
+]

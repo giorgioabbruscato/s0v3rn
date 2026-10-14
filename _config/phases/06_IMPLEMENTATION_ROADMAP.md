@@ -257,6 +257,9 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.12: Shamir/`rustls` advisories → [TASK-107](../tasks/TASK-107-sharks-rustls-advisory-mitigation.md) **Done**
 - [x] `blahaj` replaces `sharks`; `rustls` ≥ 0.23.46; `cargo audit` clear of RUSTSEC-2024-0398
 
-1. **Continue autonomous loop** on security-audit P1 (next: TASK-108 CI audit/gitleaks gates).
+### Roadmap Task 12.13: CI secret/dependency scans → [TASK-108](../tasks/TASK-108-ci-secret-dependency-scan-gates.md) **Done**
+- [x] `cargo audit` + `npm audit` + gitleaks gates; Action SHA pins; `scripts/security_scans.sh` (SC-MED-008)
+
+1. **Continue autonomous loop** on security-audit P1 (next: TASK-109 privacy breach/retention/DPA).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 3. Optional: TASK-086 OpenAPI inventory; promote mobile MASVS drafts (FEAT-087 + TASK-087…103).

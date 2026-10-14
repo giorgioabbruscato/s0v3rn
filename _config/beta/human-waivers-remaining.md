@@ -33,5 +33,5 @@ Do **not** close soft-gap issues until live evidence exists. Human-only issues c
 
 | Item | Specs |
 |------|--------|
-| Security-audit remediation | FEAT-078/079 promoted; Sprint 12 P0 **Done**; TASK-106/107 **Done**; remaining P1: 108–110 in `15_SECURITY_AUDIT_TASKS.md` |
+| Security-audit remediation | FEAT-078/079 promoted; Sprint 12 P0 **Done**; TASK-106–108 **Done**; remaining P1: 109–110 in `15_SECURITY_AUDIT_TASKS.md` |
 | Mobile MASVS drafts | FEAT-087 + TASK-087…103 still in `stages/01_spec/output/` (promote next or after P0) |

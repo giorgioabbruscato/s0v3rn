@@ -144,6 +144,18 @@ proxy_pass http://127.0.0.1:8443;
 - `GET /health` remains unauthenticated.
 - Non-lab profiles refuse start unless `node.capability_auth.require=true` (or `SOVEREIGN_CAPABILITY_AUTH_REQUIRE=1`).
 
+### Security scan gates (TASK-108 / FEAT-079 / SC-MED-008)
+
+- Local / verify-stage (required when GitHub Actions are disabled for the private repo):
+
+```bash
+./scripts/security_scans.sh
+```
+
+- Gates: `cargo audit` (fail on vulnerabilities), `npm audit --omit=dev --audit-level=high` in `web/` and `desktop/`, `gitleaks detect` with `.gitleaks.toml` allowlists for documented lab fixtures only.
+- Workflow: `.github/workflows/security-scans.yml` (PR + push to default branch + `workflow_dispatch`); third-party Actions pinned to full commit SHAs.
+- Allowlist / baseline refresh: [`security-scans.md`](security-scans.md). Operator follow-up when public: enable GitHub Secret Scanning + push protection.
+
 ### Lab sample key refusal (TASK-104 / FEAT-079 / SC-HIGH-003)
 
 - Documented sample keys in `server/config/default.toml` and federation Compose (`01234567…abcdef`, `fedcba98…3210`) are **public lab fixtures**.
@@ -269,6 +281,7 @@ docker-compose up -d
 - [x] TLS 1.3 enabled — gRPC tonic-native TLS (FEAT-048); smoke `scripts/grpc_tls_smoke.sh` / verify-notes-feat-048
 - [ ] Node keys backed up offline
 - [ ] Regular security updates applied
+- [x] Dependency + secret scan gates — `./scripts/security_scans.sh` / TASK-108 (SC-MED-008)
 - [ ] Monitoring alerts configured
 - [ ] Backup tested (restore procedure verified)
 

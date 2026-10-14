@@ -29,7 +29,7 @@ Related features:
 |---|----------------------------|-------------|---------|----------|--------|
 | 6 | Device-signed push + rate buckets; prekey PoP rates | SC-HIGH-002; Hunt H4/H8 | [106](../tasks/TASK-106-device-signed-push-registration.md) **Done**; PoP=[081](../tasks/TASK-081-prekey-upload-signature.md) **Done**; rates=[082](../tasks/TASK-082-api-rate-limits-resource-caps.md) **Done** | High | **Done** |
 | 7 | Replace/mitigate `sharks`; bump `rustls` ≥ 0.23.46 | SC-HIGH-006 | [107](../tasks/TASK-107-sharks-rustls-advisory-mitigation.md) **Done** | High | **Done** |
-| 8 | CI: `cargo audit` + `npm audit` + gitleaks; pin Action SHAs | SC-MED-008; Secrets P1 | [108](../tasks/TASK-108-ci-secret-dependency-scan-gates.md) | Medium | Proposed |
+| 8 | CI: `cargo audit` + `npm audit` + gitleaks; pin Action SHAs | SC-MED-008; Secrets P1 | [108](../tasks/TASK-108-ci-secret-dependency-scan-gates.md) **Done** | Medium | **Done** |
 | 9 | Breach appendix 72h; retention jobs; DPA checklist | PRIV-006–008 | [109](../tasks/TASK-109-privacy-breach-retention-dpa.md) | Medium | Proposed |
 | 10 | Align `.env.example` / deployment docs | Secrets P1 docs | [110](../tasks/TASK-110-env-example-deployment-docs.md) | Medium | Proposed |
 
@@ -43,5 +43,5 @@ FEAT-087 + TASK-087…103 remain under `stages/01_spec/output/` until a dedicate
 
 ## Next implement
 
-1. Next P1: TASK-108 (CI secret/dependency scan gates), then 109–110.
+1. Next P1: TASK-109 (privacy breach appendix / retention / DPA), then TASK-110.
 2. Keep human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) out of agent scope.
