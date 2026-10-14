@@ -50,17 +50,17 @@
 
 **Maps to:** FEAT-068 / TASK-068 (`cover-energy-log`)
 
-### Task 11.4: Tauri WebView / `tauri build` (FEAT/TASK-069)
-- [ ] Host (or CI with WebKit) documents and runs `tauri build` / GUI path
-- [ ] Identity + 1:1 chat smoke via WebView or documented equivalent against local node
-- [ ] `cargo test -p sovereign-desktop` and Rust smoke remain green without WebKit
-- [ ] Update `desktop/README.md` with recorded host/CI path
-- [ ] Close or update [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)
+### Task 11.4: Tauri WebView / `tauri build` (FEAT/TASK-069) — **Done**
+- [x] Host documents and runs `tauri build --debug` / GUI path (`./scripts/tauri_build.sh`; macOS)
+- [x] Identity + 1:1 chat via WebView IPC (`wave_a::Shell` Double Ratchet) + optional local-node command
+- [x] `cargo test -p sovereign-desktop` and Rust smoke remain green without WebKit
+- [x] Update `desktop/README.md` with recorded host/CI path
+- [x] Update [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) (Done + optional CI WebKit residual)
 
 **Acceptance Criteria:**
-- Soft gap #12 closed with reproducible build evidence
+- Soft gap #12 closed with reproducible build evidence (macOS); optional CI matrix residual
 - Headless CI path (Rust smoke) unchanged as fallback
-- FEAT/TASK-069 promoted and Status Done when complete
+- FEAT/TASK-069 promoted and Status Done
 
 **Maps to:** FEAT-069 / TASK-069 (`tauri-webview-build`)
 

@@ -46,4 +46,4 @@ fi
 export SOVEREIGN_NODE_URL="$BASE"
 echo "==> sovereign-desktop-smoke"
 cargo run -q -p sovereign-desktop --bin sovereign-desktop-smoke
-echo "OK: FEAT-057 desktop smoke (WebView soft gap #12 — see desktop/README.md)"
+echo "OK: FEAT-057/076/069 headless desktop smoke (Wave A shell). GUI: ./scripts/tauri_build.sh"

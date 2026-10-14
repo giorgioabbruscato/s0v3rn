@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SovereignChat Desktop</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+        --ink: #14231c;
+        --leaf: #1b5e4b;
+        --warn: #6b3a1a;
+        --mist: #e8f0ec;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(160deg, #f3f7f5 0%, #dfece6 45%, #c5d9cf 100%);
+        color: var(--ink);
+      }
+      main {
+        max-width: 36rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 2.5rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--leaf);
+        margin: 0 0 0.35rem;
+      }
+      .warn {
+        border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+        background: #f7efe6;
+        color: var(--warn);
+        padding: 0.75rem 1rem;
+        margin: 0.75rem 0 1rem;
+        font-size: 0.9rem;
+      }
+      nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      nav button,
+      button.primary,
+      .composer button {
+        font: inherit;
+        cursor: pointer;
+        border: 1px solid color-mix(in srgb, var(--leaf) 35%, transparent);
+        background: color-mix(in srgb, white 80%, var(--mist));
+        color: var(--ink);
+        padding: 0.45rem 0.75rem;
+      }
+      nav button[aria-current="page"],
+      button.primary {
+        background: var(--leaf);
+        color: #f4faf7;
+        border-color: var(--leaf);
+      }
+      .panel {
+        display: none;
+        background: color-mix(in srgb, white 70%, var(--mist));
+        border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent);
+        padding: 1rem 1.1rem;
+        min-height: 14rem;
+      }
+      .panel.active {
+        display: block;
+      }
+      #conversation-list li {
+        list-style: none;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid color-mix(in srgb, var(--leaf) 15%, transparent);
+        cursor: pointer;
+      }
+      #conversation-list ul {
+        margin: 0;
+        padding: 0;
+      }
+      .bubble {
+        margin: 0.4rem 0;
+        padding: 0.5rem 0.75rem;
+        max-width: 85%;
+        border-radius: 0.5rem;
+        background: #e2ebe6;
+      }
+      .bubble.out {
+        margin-left: auto;
+        background: color-mix(in srgb, var(--leaf) 18%, white);
+      }
+      .delivery-tick {
+        display: block;
+        font-size: 0.75rem;
+        opacity: 0.75;
+        margin-top: 0.2rem;
+      }
+      .composer {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+      .composer input,
+      #node-url-field,
+      #add-contact-field {
+        flex: 1;
+        font: inherit;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid color-mix(in srgb, var(--leaf) 30%, transparent);
+        width: 100%;
+        box-sizing: border-box;
+      }
+      label {
+        display: block;
+        margin: 0.75rem 0 0.35rem;
+        font-size: 0.9rem;
+      }
+      code {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.85em;
+      }
+      .muted {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SovereignChat</h1>
+      <p class="muted">
+        Desktop Wave A shell (FEAT-076 / FEAT-069). Cryptography runs in Rust
+        only — this UI never seals or opens messages.
+      </p>
+      <div class="warn" role="note">
+        <strong>Security:</strong> OS keychain holds sealed identity blobs.
+        Notifications are wake-only / local “New message” (ADR-003). Point the
+        node URL at your self-hosted <code>sovereign-node</code> only.
+        Headless CI: <code>cargo test -p sovereign-desktop</code> + smoke.
+        GUI: <code>npx tauri build</code> (src-tauri invoke → Rust Shell).
+      </div>
+      <p id="bridge-status" class="muted" data-testid="bridge-status">
+        Bridge: static preview (no Tauri)
+      </p>
+
+      <nav id="nav-wave-a" aria-label="Wave A">
+        <button type="button" id="nav-list" aria-current="page" data-panel="list">
+          Conversations
+        </button>
+        <button type="button" id="nav-invite" data-panel="invite">Invite</button>
+        <button type="button" id="nav-settings" data-panel="settings">Node</button>
+      </nav>
+
+      <section
+        id="panel-list"
+        class="panel active"
+        data-testid="conversation-list"
+        aria-label="Conversations"
+      >
+        <div id="conversation-empty">
+          <p>No conversations yet.</p>
+          <button type="button" class="primary" id="conversation-invite-cta">
+            Invite contact
+          </button>
+        </div>
+        <ul id="conversation-list" hidden></ul>
+      </section>
+
+      <section
+        id="panel-thread"
+        class="panel"
+        data-testid="thread-screen"
+        aria-label="Thread"
+      >
+        <h2 id="thread-title">Chat</h2>
+        <div id="thread-messages"></div>
+        <form class="composer" id="composer">
+          <input
+            id="composer-field"
+            type="text"
+            autocomplete="off"
+            placeholder="Message"
+            aria-label="Message"
+          />
+          <button type="submit" id="composer-send">Send</button>
+        </form>
+        <p class="muted">
+          Sends are handled by the Rust <code>wave_a::Shell</code> (fixture /
+          FFI seal). This form only collects text — no JS crypto.
+        </p>
+      </section>
+
+      <section
+        id="panel-settings"
+        class="panel"
+        data-testid="node-settings"
+        aria-label="Node settings"
+      >
+        <p>
+          Point this client at your self-hosted node. Operators process opaque
+          ciphertext only — there is no admin message viewer.
+        </p>
+        <label for="node-url-field">Node base URL</label>
+        <input
+          id="node-url-field"
+          type="url"
+          value="http://127.0.0.1:8443"
+          placeholder="https://node.example:8443"
+        />
+        <label>
+          <input type="checkbox" id="node-ack-http" />
+          I understand cleartext HTTP is for local/dev only
+        </label>
+        <p style="margin-top: 0.75rem">
+          <button type="button" class="primary" id="node-save">
+            Validate &amp; save
+          </button>
+        </p>
+        <p id="node-settings-status" class="muted" hidden></p>
+        <p class="muted">
+          Validation uses Rust <code>wave_a::parse_node_url</code> +
+          <code>/health</code> when the Tauri bridge is present.
+        </p>
+      </section>
+
+      <section
+        id="panel-invite"
+        class="panel"
+        data-testid="invite-share"
+        aria-label="Invite"
+      >
+        <p>
+          Share your <code>Sov_</code> ID (persistent identifier). Deep link:
+          <code>sovereign://u/&lt;Sov_ID&gt;</code>
+        </p>
+        <p id="invite-local-id"><code>Sov_desk_local</code></p>
+        <label for="add-contact-field">Peer ID or link</label>
+        <input id="add-contact-field" type="text" placeholder="Sov_peer" />
+        <p style="margin-top: 0.75rem">
+          <button type="button" class="primary" id="add-contact-confirm">
+            Start chat
+          </button>
+        </p>
+        <p id="add-contact-error" class="warn" hidden></p>
+      </section>
+    </main>
+
+    <!--
+      Thin view only (FEAT-069). When running under Tauri, invoke Rust Shell /
+      Double Ratchet commands. Static preview never implements AEAD in JS.
+    -->
+    <script>
+      (function () {
+      const panels = {
+        list: document.getElementById("panel-list"),
+        thread: document.getElementById("panel-thread"),
+        settings: document.getElementById("panel-settings"),
+        invite: document.getElementById("panel-invite"),
+      };
+      const navButtons = document.querySelectorAll("#nav-wave-a [data-panel]");
+      const bridgeEl = document.getElementById("bridge-status");
+      let invoke = null;
+      let bridged = false;
+
+      function show(name) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle("active", k === name);
+        });
+        navButtons.forEach(function (btn) {
+          btn.setAttribute(
+            "aria-current",
+            btn.getAttribute("data-panel") === name ? "page" : "false"
+          );
+        });
+      }
+
+      function renderSnapshot(snap) {
+        document.getElementById("invite-local-id").textContent = snap.public_id;
+        document.getElementById("node-url-field").value = snap.node_url;
+        const list = document.getElementById("conversation-list");
+        const empty = document.getElementById("conversation-empty");
+        list.innerHTML = "";
+        if (!snap.conversations.length) {
+          empty.hidden = false;
+          list.hidden = true;
+        } else {
+          empty.hidden = true;
+          list.hidden = false;
+          snap.conversations.forEach(function (c) {
+            const li = document.createElement("li");
+            li.id = "conversation-row-" + c.id;
+            li.textContent = c.title + (c.unread ? " (" + c.unread + ")" : "");
+            li.addEventListener("click", async function () {
+              const next = await invoke("open_thread", {
+                conversationId: c.id,
+              });
+              renderSnapshot(next);
+              show("thread");
+            });
+            list.appendChild(li);
+          });
+        }
+        const box = document.getElementById("thread-messages");
+        box.innerHTML = "";
+        if (snap.active_thread) {
+          document.getElementById("thread-title").textContent = snap.active_thread;
+        }
+        (snap.messages || []).forEach(function (m) {
+          const div = document.createElement("div");
+          div.className = "bubble" + (m.outbound ? " out" : "");
+          const span = document.createElement("span");
+          span.textContent = m.text;
+          div.appendChild(span);
+          if (m.outbound) {
+            const tick = document.createElement("span");
+            tick.className = "delivery-tick";
+            tick.setAttribute("data-testid", "delivery-tick");
+            tick.textContent = m.status;
+            div.appendChild(tick);
+          }
+          box.appendChild(div);
+        });
+        show(snap.screen || "list");
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          const name = btn.getAttribute("data-panel");
+          if (bridged) {
+            const snap = await invoke("navigate", { screen: name });
+            renderSnapshot(snap);
+          } else {
+            show(name);
+          }
+        });
+      });
+
+      document
+        .getElementById("conversation-invite-cta")
+        .addEventListener("click", function () {
+          show("invite");
+        });
+
+      document
+        .getElementById("add-contact-confirm")
+        .addEventListener("click", async function () {
+          const raw = document.getElementById("add-contact-field").value.trim();
+          const err = document.getElementById("add-contact-error");
+          if (bridged) {
+            try {
+              const snap = await invoke("add_contact", { peerId: raw });
+              err.hidden = true;
+              renderSnapshot(snap);
+            } catch (e) {
+              err.hidden = false;
+              err.textContent = (e && e.message) || "Invalid SovereignChat ID";
+            }
+            return;
+          }
+          if (!raw.startsWith("Sov_")) {
+            err.hidden = false;
+            err.textContent = "Invalid SovereignChat ID";
+            return;
+          }
+          err.hidden = true;
+          const list = document.getElementById("conversation-list");
+          const empty = document.getElementById("conversation-empty");
+          empty.hidden = true;
+          list.hidden = false;
+          const li = document.createElement("li");
+          li.id = "conversation-row-c-" + raw;
+          li.textContent = raw;
+          li.addEventListener("click", function () {
+            document.getElementById("thread-title").textContent = raw;
+            show("thread");
+          });
+          list.appendChild(li);
+          show("list");
+        });
+
+      document.getElementById("composer").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const field = document.getElementById("composer-field");
+        const text = field.value.trim();
+        if (!text) return;
+        if (bridged) {
+          const snap = await invoke("send_text", { plaintext: text });
+          field.value = "";
+          renderSnapshot(snap);
+          return;
+        }
+        const box = document.getElementById("thread-messages");
+        const div = document.createElement("div");
+        div.className = "bubble out";
+        div.innerHTML =
+          "<span></span><span class='delivery-tick' data-testid='delivery-tick'>Pending (static preview)</span>";
+        div.querySelector("span").textContent = text;
+        box.appendChild(div);
+        field.value = "";
+      });
+
+      document.getElementById("node-save").addEventListener("click", async function () {
+        const url = document.getElementById("node-url-field").value.trim();
+        const ack = document.getElementById("node-ack-http").checked;
+        const status = document.getElementById("node-settings-status");
+        if (bridged) {
+          try {
+            const snap = await invoke("set_node_url", {
+              url: url,
+              ackInsecureHttp: ack,
+            });
+            status.hidden = false;
+            status.textContent = "Saved (Rust validate)";
+            renderSnapshot(snap);
+          } catch (e) {
+            status.hidden = false;
+            status.textContent = (e && e.message) || "Invalid node URL";
+          }
+          return;
+        }
+        const insecureRemote =
+          url.indexOf("http://") === 0 &&
+          url.indexOf("127.0.0.1") === -1 &&
+          url.indexOf("localhost") === -1;
+        if (insecureRemote && !ack) {
+          status.hidden = false;
+          status.textContent =
+            "Insecure HTTP — confirm for local/dev only (Rust parse_node_url)";
+          return;
+        }
+        status.hidden = false;
+        status.textContent =
+          "Saved locally in UI preview — Rust Shell validates on Tauri host";
+      });
+
+      async function boot() {
+        const api = window.__TAURI__;
+        if (api && api.core && typeof api.core.invoke === "function") {
+          invoke = api.core.invoke.bind(api.core);
+          bridged = true;
+          bridgeEl.textContent = "Bridge: Tauri invoke (Rust Shell)";
+          let snap;
+          try {
+            snap = await invoke("shell_snapshot");
+          } catch (_) {
+            snap = await invoke("identity_create", { pin: "1234" });
+          }
+          renderSnapshot(snap);
+          return;
+        }
+        bridgeEl.textContent = "Bridge: static preview (no Tauri)";
+      }
+      boot();
+      })();
+    </script>
+  </body>
+</html>

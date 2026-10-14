@@ -85,7 +85,7 @@ pub use pow::{
     benchmark_hashes_per_sec, calculate_pow_difficulty, PowChallenge, PowSolution, BASE_DIFFICULTY,
     MAX_DIFFICULTY, MIN_DIFFICULTY,
 };
-pub use ratchet::{RatchetMessage, Session};
+pub use ratchet::{RatchetMessage, Session, RATCHET_WIRE_MAGIC};
 pub use session_store::{open_session, seal_session};
 pub use prekey::{
     OneTimePreKey, PreKeyBundle, PreKeySecrets, SignedPreKey, DEFAULT_OPK_COUNT, DEFAULT_SPK_COUNT,

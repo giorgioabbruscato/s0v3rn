@@ -219,6 +219,41 @@ pub struct RatchetMessage {
     pub ciphertext: Vec<u8>,
 }
 
+/// Wire magic for Double Ratchet envelopes (`DR01`).
+pub const RATCHET_WIRE_MAGIC: &[u8; 4] = b"DR01";
+
+impl RatchetMessage {
+    /// Encode to opaque bytes for transport / FFI (no plaintext).
+    ///
+    /// Layout: `DR01` ‖ index BE u32 ‖ nonce 12 ‖ ciphertext.
+    pub fn encode(&self) -> Vec<u8> {
+        let mut out = Vec::with_capacity(4 + 4 + 12 + self.ciphertext.len());
+        out.extend_from_slice(RATCHET_WIRE_MAGIC);
+        out.extend_from_slice(&self.index.to_be_bytes());
+        out.extend_from_slice(&self.nonce);
+        out.extend_from_slice(&self.ciphertext);
+        out
+    }
+
+    /// Decode wire bytes produced by [`Self::encode`].
+    ///
+    /// # Errors
+    /// [`CryptoError::InvalidParameter`] on truncated or bad magic.
+    pub fn decode(bytes: &[u8]) -> Result<Self, CryptoError> {
+        if bytes.len() < 4 + 4 + 12 + 1 || &bytes[..4] != RATCHET_WIRE_MAGIC {
+            return Err(CryptoError::InvalidParameter);
+        }
+        let index = u32::from_be_bytes(bytes[4..8].try_into().unwrap());
+        let mut nonce = [0u8; 12];
+        nonce.copy_from_slice(&bytes[8..20]);
+        Ok(Self {
+            index,
+            nonce,
+            ciphertext: bytes[20..].to_vec(),
+        })
+    }
+}
+
 fn kdf_root_init(shared: &[u8; 32]) -> Result<([u8; 32], [u8; 32], [u8; 32]), CryptoError> {
     let hk = Hkdf::<Sha512>::new(Some(b"SovereignChat_DR_v1"), shared);
     let mut okm = [0u8; 96];
@@ -341,6 +376,17 @@ mod tests {
             ciphertext: vec![0u8; 16],
         };
         assert!(b.open(&huge).is_err());
+    }
+
+    #[test]
+    fn wire_encode_decode_round_trip() {
+        let (mut a, mut b) = paired_sessions();
+        let msg = a.seal(b"wire").unwrap();
+        let bytes = msg.encode();
+        assert!(bytes.starts_with(RATCHET_WIRE_MAGIC));
+        let decoded = RatchetMessage::decode(&bytes).unwrap();
+        assert_eq!(b.open(&decoded).unwrap(), b"wire");
+        assert!(RatchetMessage::decode(b"nope").is_err());
     }
 
     #[test]

@@ -10,6 +10,14 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-069 Tauri WebView / `tauri build`: `src-tauri` invoke → `wave_a::Shell`, isolated `desktop/ui`, `tauri_build.sh`; headless smoke retained (TASK-069)
+- FEAT-070 Conversation UI: list, thread, and composer replace Flutter chat smoke; fixture seal/open bridge; typed offline/session/AEAD errors (TASK-070)
+- FEAT-071 Contact invite UX: `Sov_` / `sovereign://u/` / `sovid1:` QR share + add-contact; deep-link capture helper (TASK-071)
+- FEAT-072 Privacy-preserving push: ADR-003 wake-only payload allowlist, opaque token register, settings + mute honor (TASK-072)
+- FEAT-073 Delivery/offline UX: outbox queue, flush on reconnect, delivery ticks (no read receipts) (TASK-073)
+- FEAT-074 In-chat media: tier limits, fixture encrypt bridge, media bubble / expired state (TASK-074)
+- FEAT-075 Mute / block / report: local ID store + safety sheet; reports without plaintext (TASK-075)
+- FEAT-077 Self-host node config: URL parse, insecure-HTTP ack, health gate, settings screen (TASK-077)
 - FEAT-066 Camera lighting QA: CI proxy matrix (&lt;3s budget), ColorFilter smoke, device-lab runbook; live optical soft gap [#3] (TASK-066)
 - FEAT-065 Public docs site (`docs/`) + polished Docker self-host quickstart; external hosting waived [#9] (TASK-065)
 - FEAT-064 Node sponsorship/adoption pack: program overview, onboarding checklist, no-PII metrics (TASK-064)
@@ -78,6 +86,12 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 - FEAT-001 Cursor-centric ICM workspace layout (`AGENTS.md`, `CONTEXT.md`, `stages/`, `_config/`) for agent navigation (TASK-001)
 
 ### Changed
+
+- CI: GitHub Actions limited to `workflow_dispatch` (no push/PR) until the repo is public; restore triggers in `.github/workflows/` at public launch (FEAT-044)
+- FEAT-076 Desktop Wave A parity Done: `wave_a::Shell` (list/thread/settings/invite/outbox/mute) + thin UI panels + smoke; WebView closed via FEAT-069; Double Ratchet on desktop send (TASK-076)
+- FEAT-057 soft gap #12 closed for recorded macOS `tauri build --debug` (FEAT-069); optional CI WebKit matrix residual
+- ADR-003 Accepted: sealed / metadata-minimized push constrains FEAT-072
+
 
 - TASK-001 Relocated historical specs and living doc roots from `docs/` to `_config/`
 

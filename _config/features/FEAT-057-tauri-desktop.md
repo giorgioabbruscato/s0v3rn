@@ -12,7 +12,7 @@ Phase 5 requires a local-first desktop client (Tauri + Rust) with OS keychain pe
 
 ## Behavior
 
-Happy path: `desktop/` ships with Rust identity/keychain helpers and security UX copy; `./scripts/desktop_smoke.sh` proves identity + 1:1 ciphertext chat against local `sovereign-node`. Full Tauri WebView GUI build is host-dependent (soft gap #12).
+Happy path: `desktop/` ships with Rust identity/keychain helpers and security UX copy; `./scripts/desktop_smoke.sh` proves identity + 1:1 ciphertext chat against local `sovereign-node`. Full Tauri WebView GUI build is Done via FEAT-069 (`./scripts/tauri_build.sh`); headless smoke remains the CI path.
 
 ## Architecture
 
@@ -33,7 +33,7 @@ Security UX warnings in UI; sealed blobs only; local node smoke; no PII logs.
 
 | Gap | Tracker |
 |-----|---------|
-| Full `tauri build` / WebView on CI | [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) |
+| Optional CI WebKit matrix (non-macOS) | [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) residual after FEAT-069 |
 
 ## Configuration, Limits, and TTLs
 

@@ -13,6 +13,7 @@ path = "src/bin/smoke.rs"
 
 [dependencies]
 hex = { workspace = true }
+rand = { workspace = true }
 reqwest = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -20,6 +21,7 @@ sovereign-crypto = { workspace = true }
 sovereign-storage = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
+zeroize = { workspace = true }
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

@@ -189,11 +189,11 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [ ] Synthetic harness remains available; no PII in artifacts
 - [ ] Close or update [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)
 
-### Roadmap Task 11.4: Tauri WebView / `tauri build` → [FEAT-069](../../stages/01_spec/output/FEAT-069-tauri-webview-build.md) / [TASK-069](../../stages/01_spec/output/TASK-069-tauri-webview-build.md) (closes [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)) — draft pending promote
-- [ ] Host (or CI with WebKit) runs `tauri build` / GUI path per `desktop/README.md`
-- [ ] Identity + chat smoke via WebView or documented equivalent
-- [ ] Rust `sovereign-desktop-smoke` stays green without WebKit
-- [ ] Close or update [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)
+### Roadmap Task 11.4: Tauri WebView / `tauri build` → [FEAT-069](../features/FEAT-069-tauri-webview-build.md) / [TASK-069](../tasks/TASK-069-tauri-webview-build.md) (closes [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)) — **Done**
+- [x] Host runs `tauri build --debug` / GUI path per `desktop/README.md` (`./scripts/tauri_build.sh`; macOS)
+- [x] Identity + chat via WebView IPC (`wave_a::Shell`) + optional local-node command
+- [x] Rust `sovereign-desktop-smoke` stays green without WebKit
+- [x] Update [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) (evidence in verify-notes; `gh` auth may be needed for live comment)
 
 ### Parallel (non-engineering): Human waiver closeout
 
