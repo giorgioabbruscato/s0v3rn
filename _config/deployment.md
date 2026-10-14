@@ -113,6 +113,12 @@ proxy_pass http://127.0.0.1:8443;
 
 - `POST /api/v1/dsar/erase` — capability must match `sovereign_id`; removes messages (by owner), prekeys, used OPKs, swarm, push regs.
 - `GET /api/v1/dsar/export` — node-held opaque rows for the caller only.
+
+### Privacy ops — breach / retention / DPA (TASK-109 / PRIV-006–008)
+
+- Breach Art. 33/34 (72h): [`privacy/breach-notification-appendix.md`](privacy/breach-notification-appendix.md); linked from support triage.
+- Retention GC (hourly with message/vault TTL): SPK/prekeys **7d**, used OPKs **7d**, swarm **7d**, rate_limits **24h** — see [`gdpr-fadp-ops.md`](gdpr-fadp-ops.md).
+- Before live FCM/APNs or project-hosted beta: [`privacy/sub-processor-dpa-checklist.md`](privacy/sub-processor-dpa-checklist.md). Counsel [#8] for binding terms.
 - Full Art. 15/20 portability = client mnemonic/sealed backup. Runbook: `_config/privacy/dsar-operator-runbook.md`. Counsel [#8] for marketing.
 
 ### Prekey upload identity signature (TASK-081 / SC-CRIT-002)

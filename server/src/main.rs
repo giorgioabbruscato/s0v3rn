@@ -32,7 +32,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         nonce_cache: std::sync::Arc::new(server::nonce_cache::NonceCache::default()),
     };
 
-    // Hourly TTL cleanup.
+    // Hourly TTL + retention GC (messages/vaults + prekeys/OPKs/swarm/rate_limits; TASK-109).
     let db_cleanup = db.clone();
     tokio::spawn(async move {
         let mut tick = tokio::time::interval(Duration::from_secs(3600));

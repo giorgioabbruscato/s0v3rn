@@ -21,9 +21,19 @@ Operators must publish their own privacy notice if they offer a public node. Thi
 
 ## Retention / TTLs
 
-- Message TTL: configurable; default paths use hours-scale expiry + cleanup job.
-- Recovery vault: hard 24h TTL (FEAT-041).
-- IPFS Large-tier: app-level unpin/delete; document pin TTL gaps (FEAT-049).
+Hourly `Db::cleanup_expired` (TASK-109 / PRIV-008) purges:
+
+| Data | Default retention | Notes |
+|------|-------------------|-------|
+| Messages | Per-message `expires_at` | Configurable store TTL |
+| Recovery vaults | 24h or after retrieve | FEAT-041 |
+| Prekey bundles (SPK) | **7 days** from `updated_at` | Phase-4 Signed Pre-Keys; clients must re-upload |
+| Used OPK markers | **7 days** from `used_at` | Same window as SPK; preserves short-term replay defense |
+| Swarm assignments | **7 days** from `updated_at` | Stale routing metadata GC |
+| Rate-limit buckets | **24 hours** from `window_start` | Vacuum only; does not weaken in-window limits |
+| IPFS Large-tier | App unpin/delete | Pin TTL gaps: FEAT-049 |
+
+Online X3DH needs a fresh SPK/OPK upload within the 7-day window — document for operators before blaming “missing prekeys” after GC.
 
 ## Logging (no PII)
 
@@ -47,7 +57,16 @@ Because the design avoids PII directories:
 
 Swiss FADP principles mirrored: proportionality, purpose limitation, security of processing. Prefer EU/CH hosting for public beta nodes when offering service to those users.
 
+## Breach notification
+
+See **`_config/privacy/breach-notification-appendix.md`** (Art. 33 72h clock / Art. 34 criteria). Counsel [#8] owns notice wording.
+
+## Sub-processors / DPA
+
+See **`_config/privacy/sub-processor-dpa-checklist.md`** before live FCM/APNs or project-hosted nodes (PRIV-006).
+
 ## Related
 
 - `_config/security.md`, `_config/deployment.md`
+- Privacy: `_config/privacy/` (DSAR, breach, DPA checklist)
 - M6 pack: `_config/m6-launch-readiness-pack.md`

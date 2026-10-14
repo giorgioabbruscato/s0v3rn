@@ -33,6 +33,15 @@ use rusqlite::{params, Connection};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
+/// Signed Pre-Key / prekey bundle retention (Phase-4: 7 days; PRIV-008 / TASK-109).
+pub const PREKEY_RETENTION_SECS: i64 = 7 * 24 * 60 * 60;
+/// Used OPK replay markers kept for the same window as SPK rotation.
+pub const USED_OPK_RETENTION_SECS: i64 = PREKEY_RETENTION_SECS;
+/// Stale swarm assignments without refresh/rotate (TASK-109).
+pub const SWARM_RETENTION_SECS: i64 = 7 * 24 * 60 * 60;
+/// Vacuum rate-limit buckets whose window started older than this.
+pub const RATE_LIMIT_RETENTION_SECS: i64 = 24 * 60 * 60;
+
 /// Shared DB handle.
 #[derive(Clone)]
 pub struct Db {
@@ -237,12 +246,14 @@ impl Db {
             CREATE TABLE IF NOT EXISTS used_opks (
               sovereign_id TEXT NOT NULL,
               opk_id INTEGER NOT NULL,
+              used_at INTEGER NOT NULL DEFAULT 0,
               PRIMARY KEY (sovereign_id, opk_id)
             );
             CREATE TABLE IF NOT EXISTS swarm_assign (
               sovereign_id TEXT PRIMARY KEY,
               nodes_json TEXT NOT NULL,
-              epoch INTEGER NOT NULL
+              epoch INTEGER NOT NULL,
+              updated_at INTEGER NOT NULL DEFAULT 0
             );
             CREATE TABLE IF NOT EXISTS node_status (
               node_id TEXT PRIMARY KEY,
@@ -318,7 +329,44 @@ impl Db {
             }
             conn.execute("INSERT INTO schema_migrations(version) VALUES (4)", [])?;
         }
+        // v5: retention timestamps for prekey/OPK/swarm/rate_limit GC (TASK-109 / PRIV-008).
+        if ver < 5 {
+            let now = Self::now();
+            if !Self::table_has_column(&conn, "used_opks", "used_at")? {
+                conn.execute(
+                    "ALTER TABLE used_opks ADD COLUMN used_at INTEGER NOT NULL DEFAULT 0",
+                    [],
+                )?;
+            }
+            if !Self::table_has_column(&conn, "swarm_assign", "updated_at")? {
+                conn.execute(
+                    "ALTER TABLE swarm_assign ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0",
+                    [],
+                )?;
+            }
+            // Treat legacy rows as freshly written so GC does not wipe active replay/swarm state.
+            conn.execute(
+                "UPDATE used_opks SET used_at=?1 WHERE used_at=0",
+                params![now],
+            )?;
+            conn.execute(
+                "UPDATE swarm_assign SET updated_at=?1 WHERE updated_at=0",
+                params![now],
+            )?;
+            conn.execute("INSERT INTO schema_migrations(version) VALUES (5)", [])?;
+        }
         Ok(())
+    }
+
+    fn table_has_column(conn: &Connection, table: &str, column: &str) -> Result<bool, DbError> {
+        let mut stmt = conn.prepare(&format!("PRAGMA table_info({table})"))?;
+        let rows = stmt.query_map([], |r| r.get::<_, String>(1))?;
+        for row in rows {
+            if row? == column {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     fn now() -> i64 {
@@ -448,16 +496,45 @@ impl Db {
         Ok(())
     }
 
-    /// Purge expired rows (messages + vaults).
+    /// Purge expired TTL rows and retention-aged metadata (TASK-109 / PRIV-008).
+    ///
+    /// Removes: expired messages/vaults; prekey bundles older than
+    /// [`PREKEY_RETENTION_SECS`]; used OPK markers older than
+    /// [`USED_OPK_RETENTION_SECS`]; stale swarm assignments; aged rate_limit buckets.
+    ///
+    /// Fresh SPK/OPK/swarm rows are retained so online X3DH continues within the window.
     pub fn cleanup_expired(&self) -> Result<u64, DbError> {
-        let now = Self::now();
+        self.cleanup_expired_at(Self::now())
+    }
+
+    fn cleanup_expired_at(&self, now: i64) -> Result<u64, DbError> {
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
         let a = conn.execute("DELETE FROM messages WHERE expires_at<=?1", params![now])? as u64;
         let b = conn.execute(
             "DELETE FROM recovery_vaults WHERE expires_at<=?1 OR retrieved=1",
             params![now],
         )? as u64;
-        Ok(a + b)
+        let prekey_cut = now.saturating_sub(PREKEY_RETENTION_SECS);
+        let c = conn.execute(
+            "DELETE FROM prekeys WHERE updated_at<=?1",
+            params![prekey_cut],
+        )? as u64;
+        let opk_cut = now.saturating_sub(USED_OPK_RETENTION_SECS);
+        let d = conn.execute(
+            "DELETE FROM used_opks WHERE used_at<=?1",
+            params![opk_cut],
+        )? as u64;
+        let swarm_cut = now.saturating_sub(SWARM_RETENTION_SECS);
+        let e = conn.execute(
+            "DELETE FROM swarm_assign WHERE updated_at<=?1",
+            params![swarm_cut],
+        )? as u64;
+        let rate_cut = now.saturating_sub(RATE_LIMIT_RETENTION_SECS);
+        let f = conn.execute(
+            "DELETE FROM rate_limits WHERE window_start<=?1",
+            params![rate_cut],
+        )? as u64;
+        Ok(a + b + c + d + e + f)
     }
 
     /// Erase node-held rows for a subject (`Sov_…`) — DSAR Art. 17 engineering path (TASK-105).
@@ -571,8 +648,8 @@ impl Db {
     pub fn consume_opk(&self, sovereign_id: &str, opk_id: u32) -> Result<(), DbError> {
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
         let n = conn.execute(
-            "INSERT OR IGNORE INTO used_opks(sovereign_id, opk_id) VALUES (?1,?2)",
-            params![sovereign_id, opk_id],
+            "INSERT OR IGNORE INTO used_opks(sovereign_id, opk_id, used_at) VALUES (?1,?2,?3)",
+            params![sovereign_id, opk_id, Self::now()],
         )?;
         if n == 0 {
             return Err(DbError::Invalid); // already used
@@ -584,8 +661,8 @@ impl Db {
     pub fn put_swarm(&self, sovereign_id: &str, nodes_json: &str, epoch: u64) -> Result<(), DbError> {
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
         conn.execute(
-            "INSERT OR REPLACE INTO swarm_assign(sovereign_id, nodes_json, epoch) VALUES (?1,?2,?3)",
-            params![sovereign_id, nodes_json, epoch as i64],
+            "INSERT OR REPLACE INTO swarm_assign(sovereign_id, nodes_json, epoch, updated_at) VALUES (?1,?2,?3,?4)",
+            params![sovereign_id, nodes_json, epoch as i64, Self::now()],
         )?;
         Ok(())
     }
@@ -872,6 +949,10 @@ fn copy_softgap_tables(plain: &Connection, enc: &Db) -> Result<(), DbError> {
 
     // swarm_assign
     {
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_secs() as i64;
         let mut stmt =
             plain.prepare("SELECT sovereign_id, nodes_json, epoch FROM swarm_assign")?;
         let rows = stmt.query_map([], |r| {
@@ -884,8 +965,9 @@ fn copy_softgap_tables(plain: &Connection, enc: &Db) -> Result<(), DbError> {
         for row in rows {
             let (id, nodes, epoch) = row?;
             dest.execute(
-                "INSERT OR REPLACE INTO swarm_assign(sovereign_id, nodes_json, epoch) VALUES (?1,?2,?3)",
-                params![id, nodes, epoch],
+                "INSERT OR REPLACE INTO swarm_assign(sovereign_id, nodes_json, epoch, updated_at)
+                 VALUES (?1,?2,?3,?4)",
+                params![id, nodes, epoch, now],
             )?;
         }
     }
@@ -936,6 +1018,64 @@ mod tests {
         assert!(db.rate_allow("ip:1", 2, 60).unwrap());
         assert!(!db.rate_allow("ip:1", 2, 60).unwrap());
         let _ = db.cleanup_expired().unwrap();
+    }
+
+    #[test]
+    fn retention_gc_removes_aged_prekey_swarm_opk_rate_rows() {
+        let key = [9u8; 32];
+        let db = Db::open_memory(key).unwrap();
+        db.put_prekeys("Sov_old", b"{\"spk\":1}").unwrap();
+        db.put_prekeys("Sov_fresh", b"{\"spk\":2}").unwrap();
+        db.consume_opk("Sov_old", 7).unwrap();
+        db.consume_opk("Sov_fresh", 8).unwrap();
+        db.put_swarm("Sov_old", r#"["n1"]"#, 1).unwrap();
+        db.put_swarm("Sov_fresh", r#"["n2"]"#, 2).unwrap();
+        assert!(db.rate_allow("ip:old", 10, 60).unwrap());
+        assert!(db.rate_allow("ip:fresh", 10, 60).unwrap());
+
+        let now = Db::now();
+        let aged = now - PREKEY_RETENTION_SECS - 10;
+        let rate_aged = now - RATE_LIMIT_RETENTION_SECS - 10;
+        {
+            let conn = db.conn.lock().unwrap();
+            conn.execute(
+                "UPDATE prekeys SET updated_at=?1 WHERE sovereign_id='Sov_old'",
+                params![aged],
+            )
+            .unwrap();
+            conn.execute(
+                "UPDATE used_opks SET used_at=?1 WHERE sovereign_id='Sov_old'",
+                params![aged],
+            )
+            .unwrap();
+            conn.execute(
+                "UPDATE swarm_assign SET updated_at=?1 WHERE sovereign_id='Sov_old'",
+                params![aged],
+            )
+            .unwrap();
+            conn.execute(
+                "UPDATE rate_limits SET window_start=?1 WHERE bucket='ip:old'",
+                params![rate_aged],
+            )
+            .unwrap();
+        }
+
+        let purged = db.cleanup_expired_at(now).unwrap();
+        assert!(purged >= 4, "expected aged rows purged, got {purged}");
+
+        assert!(matches!(db.get_prekeys("Sov_old"), Err(DbError::NotFound)));
+        assert_eq!(db.get_prekeys("Sov_fresh").unwrap(), b"{\"spk\":2}");
+        assert!(matches!(db.get_swarm("Sov_old"), Err(DbError::NotFound)));
+        assert_eq!(db.get_swarm("Sov_fresh").unwrap().1, 2);
+        // Fresh OPK still blocks replay; aged marker gone so re-consume succeeds.
+        assert!(matches!(
+            db.consume_opk("Sov_fresh", 8),
+            Err(DbError::Invalid)
+        ));
+        db.consume_opk("Sov_old", 7).unwrap();
+        // Fresh rate bucket still present (count continues); aged vacuumed (new window).
+        assert!(db.rate_allow("ip:fresh", 10, 60).unwrap());
+        assert!(db.rate_allow("ip:old", 10, 60).unwrap());
     }
 
     #[test]

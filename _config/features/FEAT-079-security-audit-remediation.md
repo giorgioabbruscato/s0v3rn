@@ -51,10 +51,11 @@ Integration: sample key → refuse start; unsigned push → `401`; store without
 - Phase: `_config/phases/04_PHASE_4_SERVER_DATABASE.md`
 - Tasks: TASK-104 … TASK-110 (new); P0 authz/TLS via TASK-078 … TASK-085
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
-- Partial Done: TASK-104 (lab key refuse); TASK-105 (DSAR); TASK-106 (signed push); TASK-107 (`blahaj` + `rustls` ≥ 0.23.46); TASK-108 (CI/local audit + gitleaks)
-- Remaining P1: TASK-109…110
-- Changelog: Unreleased item referencing FEAT-079 / TASK-104…108
+- Partial Done: TASK-104…108; TASK-109 (breach appendix, retention GC, DPA checklist)
+- Remaining P1: TASK-110
+- Changelog: Unreleased item referencing FEAT-079 / TASK-104…109
 - Runbook: `_config/privacy/dsar-operator-runbook.md`
+- Privacy ops: `_config/privacy/breach-notification-appendix.md`, `sub-processor-dpa-checklist.md`
 - Scans: `_config/security-scans.md`
 
 

@@ -8,7 +8,7 @@ Maps public-facing claims to implemented behavior. Counsel finalization → [#8]
 |-------|------------------|----------|
 | No phone/email accounts | Protocol has no PII directory | `project-overview.md`, identity FEATs |
 | Messages are E2EE | Server stores sealed ciphertext | crypto crates, message APIs |
-| Auto-deletion / TTL | Configurable message TTL + cleanup | FEAT-038/041; deployment TTLs |
+| Auto-deletion / TTL | Configurable message TTL + cleanup; prekey/OPK/swarm/rate_limit GC (7d/7d/7d/24h) | FEAT-038/041; TASK-109; `gdpr-fadp-ops.md` |
 | Recovery vault expires | Hard 24h vault TTL | FEAT-041 |
 | Right to erasure (operator) | Delete ciphertext rows when user supplies controlling ids; no central registry | `gdpr-fadp-ops.md` |
 | Data portability | Client-side mnemonic / sealed identity export | ADR-001, identity screens |

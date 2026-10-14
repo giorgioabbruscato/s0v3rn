@@ -18,6 +18,7 @@ Engineering legal pack is complete and reviewable; counsel sign-off waived via [
 - `_config/legal/dpia-processing-records.md`
 - `_config/legal/retention-deletion-export-claims.md`
 - Existing `_config/gdpr-fadp-ops.md`
+- Privacy ops (TASK-109): `_config/privacy/breach-notification-appendix.md`, `sub-processor-dpa-checklist.md`
 - `scripts/legal_pack_dry_run.sh`
 
 ## Public APIs / UI Surfaces

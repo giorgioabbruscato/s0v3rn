@@ -28,6 +28,10 @@
 | Federation errors | TLS peer URL; FEAT-050 smoke; no cleartext fallback |
 | IPFS Large-tier | Kubo up; `SOVEREIGN_IPFS_*`; FEAT-049 smoke |
 
+## Privacy breach (GDPR Art. 33/34)
+
+If personal data on a node may be involved, follow **[`../privacy/breach-notification-appendix.md`](../privacy/breach-notification-appendix.md)** (TASK-109 / PRIV-007): stamp `awareness_utc`, start the **72-hour** Art. 33 clock, scope tables/counts only, escalate counsel [#8]. Do not put secrets or ciphertext in tickets.
+
 ## Escalation
 
 - Security findings → [#6](https://github.com/giorgioabbruscato/s0v3rn/issues/6)
