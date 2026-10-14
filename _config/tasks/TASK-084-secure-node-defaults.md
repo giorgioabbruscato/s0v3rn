@@ -4,7 +4,7 @@
 **Feature:** FEAT-078  
 **Sprint:** security-audit-2026-10-14 P0  
 **Priority:** High  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -14,15 +14,15 @@ Harden insecure defaults (public bind, federation on, optional gRPC TLS, demo DB
 
 ## Acceptance Criteria
 
-- [ ] Default bind `127.0.0.1` for REST and gRPC (or equivalent loopback-first profile)
-- [ ] Refuse start if public bind without TLS+auth flags; HTTPS for REST (or documented proxy+HSTS); `grpc_tls.require=true` off-loopback
-- [ ] Federation disabled by default until peer auth (TASK-085) is real
-- [ ] Require env-provided DB key in prod profile (no demo `db_key_hex` in prod) — coordinate exact sample-key refuse with TASK-104
-- [ ] Document reverse-proxy TLS for REST
-- [ ] Explicit `DefaultBodyLimit`; if browser clients supported, CORS allow-list (never reflect arbitrary `Origin` with credentials); baseline security headers via tower-http or proxy
-- [ ] `GET /health` remains minimal status-only (audit **[Info] API8** Accepted Risk — do not expand)
-- [ ] Audit refs: **[High] API8: Insecure-by-default node networking and secrets**; **[Medium] API8: No explicit body limits, CORS policy, or security headers**; security-audit **SC-HIGH-004**; Hunt H3/H6
-- [ ] Extends Done TASK-036; CHANGELOG
+- [x] Default bind `127.0.0.1` for REST and gRPC (or equivalent loopback-first profile)
+- [x] Refuse start if public bind without TLS+auth flags; HTTPS for REST (or documented proxy+HSTS); `grpc_tls.require=true` off-loopback
+- [x] Federation disabled by default until peer auth (TASK-085) is real
+- [x] Require env-provided DB key in prod profile (no demo `db_key_hex` in prod) — coordinate exact sample-key refuse with TASK-104
+- [x] Document reverse-proxy TLS for REST
+- [x] Explicit `DefaultBodyLimit`; if browser clients supported, CORS allow-list (never reflect arbitrary `Origin` with credentials); baseline security headers via tower-http or proxy
+- [x] `GET /health` remains minimal status-only (audit **[Info] API8** Accepted Risk — do not expand)
+- [x] Audit refs: **[High] API8: Insecure-by-default node networking and secrets**; **[Medium] API8: No explicit body limits, CORS policy, or security headers**; security-audit **SC-HIGH-004**; Hunt H3/H6
+- [x] Extends Done TASK-036; CHANGELOG
 
 ## Scope
 
@@ -42,9 +42,10 @@ Harden insecure defaults (public bind, federation on, optional gRPC TLS, demo DB
 
 ## Implementation Notes
 
-1. `tower-http` is already a dependency but unused — wire layers intentionally.
-2. Web smoke client CORS: define allow-list before enabling credentials.
-3. Coordinate body limit with TASK-082 message size caps.
+1. `tower-http` CORS + `set-header` layers wired for allow-list and baseline headers.
+2. `http.tls_terminated` asserts reverse-proxy TLS+HSTS for non-lab public REST (no in-process HTTPS).
+3. Body limit coordinated with TASK-082 `abuse.body_limit_bytes`.
+4. Lab Compose overlays set `0.0.0.0` binds explicitly with `SOVEREIGN_LAB=true`.
 
 ## Test Plan
 
@@ -58,10 +59,10 @@ Harden insecure defaults (public bind, federation on, optional gRPC TLS, demo DB
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

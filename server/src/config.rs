@@ -24,6 +24,9 @@ pub struct Config {
     /// Abuse controls (TASK-082 / SC-HIGH-005).
     #[serde(default)]
     pub abuse: AbuseConfig,
+    /// REST HTTP hardening (TASK-084 / SC-HIGH-004).
+    #[serde(default)]
+    pub http: HttpConfig,
 }
 
 /// `[abuse]` — rate limits, PoW, size/TTL caps (TASK-082).
@@ -164,6 +167,31 @@ impl Default for IpfsConfig {
     }
 }
 
+/// `[http]` — REST secure defaults (TASK-084).
+///
+/// In-process HTTPS is not shipped; non-lab public REST binds require
+/// `tls_terminated=true` asserting a reverse-proxy TLS + HSTS edge.
+#[derive(Clone, Debug, Deserialize)]
+pub struct HttpConfig {
+    /// Operator asserts TLS terminates at a reverse proxy (document HSTS there).
+    /// Required for non-lab non-loopback REST binds.
+    #[serde(default)]
+    pub tls_terminated: bool,
+    /// Explicit CORS allow-list. Empty = no `Access-Control-Allow-Origin` for browsers.
+    /// Never mirrors arbitrary `Origin` with credentials.
+    #[serde(default)]
+    pub cors_origins: Vec<String>,
+}
+
+impl Default for HttpConfig {
+    fn default() -> Self {
+        Self {
+            tls_terminated: false,
+            cors_origins: Vec::new(),
+        }
+    }
+}
+
 /// Documented lab SQLCipher fixtures (SC-HIGH-003). Never use outside an explicit lab profile.
 pub const LAB_SAMPLE_DB_KEY_HEX: &str =
     "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
@@ -284,22 +312,18 @@ pub struct SwarmConfig {
 /// `[federation]` table.
 #[derive(Clone, Debug, Deserialize)]
 pub struct FederationConfig {
-    /// Whether federation endpoints are enabled.
-    #[serde(default = "default_true")]
+    /// Whether federation endpoints are enabled (default **false** until TASK-085 peer auth).
+    #[serde(default)]
     pub enabled: bool,
     /// Seed peer base URLs (`http://` or `https://`) for outbound handshake/relay/lookup (FEAT-050).
     #[serde(default)]
     pub peers: Vec<String>,
 }
 
-fn default_true() -> bool {
-    true
-}
-
 impl Default for FederationConfig {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             peers: Vec::new(),
         }
     }
@@ -388,6 +412,19 @@ impl Config {
                 "1" | "true" | "yes" | "on"
             );
         }
+        if let Ok(v) = env::var("SOVEREIGN_HTTP_TLS_TERMINATED") {
+            cfg.http.tls_terminated = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
+        }
+        if let Ok(v) = env::var("SOVEREIGN_HTTP_CORS_ORIGINS") {
+            cfg.http.cors_origins = v
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+        }
         if cfg.node.id == "auto-generate" || cfg.node.id.is_empty() {
             let mut bytes = [0u8; 16];
             rand::rngs::OsRng.fill_bytes(&mut bytes);
@@ -439,16 +476,26 @@ impl Config {
                 ));
             }
         }
-        // TASK-083: cleartext / non-mTLS gRPC restricted to loopback outside lab.
-        let mtls_ready = !cfg.node.grpc_tls.client_ca_path.as_os_str().is_empty()
-            && !cfg.node.grpc_tls.cert_path.as_os_str().is_empty()
-            && !cfg.node.grpc_tls.key_path.as_os_str().is_empty();
-        if !mtls_ready && !addr_is_loopback(&cfg.node.grpc_address) && !cfg.node.lab {
-            return Err(ConfigError::Invalid(
-                "non-lab cleartext/non-mTLS gRPC must bind loopback; set grpc_tls.require=true \
-                 with cert/key/client_ca or use 127.0.0.1 / ::1 (TASK-083)"
-                    .into(),
-            ));
+        // TASK-083 / TASK-084: non-lab off-loopback gRPC requires mTLS (`require=true`).
+        if !cfg.node.lab && !addr_is_loopback(&cfg.node.grpc_address) {
+            if !cfg.node.grpc_tls.require {
+                return Err(ConfigError::Invalid(
+                    "non-lab non-loopback gRPC requires grpc_tls.require=true (mTLS) or \
+                     bind 127.0.0.1 / ::1 (TASK-083/084)"
+                        .into(),
+                ));
+            }
+        }
+        // TASK-084: non-lab public REST requires documented reverse-proxy TLS termination.
+        if !cfg.node.lab && !addr_is_loopback(&cfg.node.bind_address) {
+            if !cfg.http.tls_terminated {
+                return Err(ConfigError::Invalid(
+                    "non-lab non-loopback REST requires http.tls_terminated=true \
+                     (or SOVEREIGN_HTTP_TLS_TERMINATED=1) asserting reverse-proxy TLS+HSTS, \
+                     or bind 127.0.0.1 / ::1 (TASK-084)"
+                        .into(),
+                ));
+            }
         }
         if cfg.ipfs.live {
             let url = cfg.ipfs.api_url.trim();
@@ -581,6 +628,8 @@ lab = false
 db_key_hex = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 [node.capability_auth]
 require = true
+[http]
+tls_terminated = true
 [swarm]
 assignment = "hash-based"
 rotation_hours = 24
@@ -590,7 +639,67 @@ rotation_hours = 24
         let cfg = Config::load(&path).unwrap();
         assert!(!cfg.node.lab);
         assert!(cfg.node.capability_auth.require);
+        assert!(cfg.http.tls_terminated);
+        assert!(!cfg.federation.enabled);
         assert_eq!(cfg.db_key().len(), 32);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_lab_public_rest_without_tls_terminated_fails() {
+        let dir = env::temp_dir().join(format!("sov-cfg-rest-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "0.0.0.0:8443"
+grpc_address = "127.0.0.1:8444"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+[node.capability_auth]
+require = true
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let err = Config::load(&path).unwrap_err().to_string();
+        assert!(err.contains("tls_terminated") || err.contains("TLS"));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_lab_public_grpc_without_require_fails() {
+        let dir = env::temp_dir().join(format!("sov-cfg-grpcpub-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "127.0.0.1:8443"
+grpc_address = "0.0.0.0:8444"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+[node.capability_auth]
+require = true
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let err = Config::load(&path).unwrap_err().to_string();
+        assert!(err.contains("grpc_tls.require") || err.contains("mTLS"));
         let _ = fs::remove_dir_all(dir);
     }
 

@@ -104,6 +104,7 @@ pub fn test_app() -> (axum::Router, AppState) {
         },
         ipfs: IpfsConfig::default(),
         abuse: server::config::AbuseConfig::default(),
+        http: server::config::HttpConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),
@@ -147,6 +148,7 @@ pub fn test_app_auth_required() -> (axum::Router, AppState) {
         },
         ipfs: IpfsConfig::default(),
         abuse: server::config::AbuseConfig::default(),
+        http: server::config::HttpConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),

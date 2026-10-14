@@ -327,6 +327,7 @@ mod tests {
             },
             ipfs: IpfsConfig::default(),
             abuse: crate::config::AbuseConfig::default(),
+            http: crate::config::HttpConfig::default(),
         };
         let state = AppState {
             config: Arc::new(config),

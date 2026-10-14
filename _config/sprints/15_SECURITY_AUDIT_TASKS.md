@@ -21,7 +21,7 @@ Related features:
 | 2 | Refuse sample `db_key_hex`; `.env` gitignore | SC-HIGH-003; Secrets P0 | [104](../tasks/TASK-104-refuse-lab-db-key-env-gitignore.md) (+ [084](../tasks/TASK-084-secure-node-defaults.md) prod profile) | High | **Done** |
 | 3 | DSAR erase/export + stop premature GDPR ✅ | SC-HIGH-007–009 | [105](../tasks/TASK-105-dsar-erase-export-gdpr-claims.md) | High | **Done** |
 | 4 | Server PoW + rate/TTL/size + access audit logs | SC-HIGH-005, SC-MED-009; Hunt G-01/G-02 | [082](../tasks/TASK-082-api-rate-limits-resource-caps.md) | High | **Done** |
-| 5 | TLS defaults; federation/gRPC peer auth; federation off by default | SC-HIGH-001, SC-HIGH-004; Hunt H3/H6 | [083](../tasks/TASK-083-grpc-mtls-peer-auth.md) **Done**, [084](../tasks/TASK-084-secure-node-defaults.md), [085](../tasks/TASK-085-federation-peer-auth.md) | High | In progress |
+| 5 | TLS defaults; federation/gRPC peer auth; federation off by default | SC-HIGH-001, SC-HIGH-004; Hunt H3/H6 | [083](../tasks/TASK-083-grpc-mtls-peer-auth.md) **Done**, [084](../tasks/TASK-084-secure-node-defaults.md) **Done**, [085](../tasks/TASK-085-federation-peer-auth.md) | High | In progress |
 
 ## P1 — Next hardening sprint
 
@@ -43,5 +43,5 @@ FEAT-087 + TASK-087…103 remain under `stages/01_spec/output/` until a dedicate
 
 ## Next implement
 
-1. TASK-084 secure defaults, then TASK-085 federation peer auth.
+1. TASK-085 federation peer auth (last Sprint 12 P0).
 2. Keep human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) out of agent scope.

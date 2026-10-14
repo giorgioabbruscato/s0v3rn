@@ -30,8 +30,9 @@ docker compose -f docker-compose.grpc-tls.yml up --build
 
 ## Configuration
 
-- Defaults: `server/config/default.toml`
-- Secrets via env: `SOVEREIGN_DB_KEY_HEX`, `SOVEREIGN_GRPC_TLS_*`, `SOVEREIGN_IPFS_*`
+- Defaults: `server/config/default.toml` (loopback REST/gRPC; federation **off**; lab sample key only with `SOVEREIGN_LAB`)
+- Secrets via env: `SOVEREIGN_DB_KEY_HEX`, `SOVEREIGN_GRPC_TLS_*`, `SOVEREIGN_HTTP_TLS_TERMINATED`, `SOVEREIGN_HTTP_CORS_ORIGINS`, `SOVEREIGN_IPFS_*`
+- Public REST: terminate TLS at a reverse proxy + HSTS, then set `SOVEREIGN_HTTP_TLS_TERMINATED=true` (TASK-084). See `_config/deployment.md`.
 - Operator guide: `_config/deployment.md`
 - GDPR ops: `_config/gdpr-fadp-ops.md`
 

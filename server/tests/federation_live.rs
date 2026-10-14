@@ -39,6 +39,7 @@ fn test_config(id: &str, peers: Vec<String>) -> Config {
         },
         ipfs: IpfsConfig::default(),
         abuse: server::config::AbuseConfig::default(),
+        http: server::config::HttpConfig::default(),
     }
 }
 

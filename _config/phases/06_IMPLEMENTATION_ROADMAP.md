@@ -240,11 +240,14 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] `require=true` mandates client CA (mTLS); `ReportNodeStatus` bound to cert SAN/CN
 - [x] Non-lab cleartext/non-mTLS gRPC loopback-only; opaque gRPC internals
 
+### Roadmap Task 12.9: Secure node defaults → [TASK-084](../tasks/TASK-084-secure-node-defaults.md) **Done**
+- [x] Loopback REST/gRPC defaults; federation off; public-bind fail-closed; CORS + security headers
+
 ### Remaining P0 (agent-doable)
-- [ ] Secure defaults / federation peer auth → TASK-084…085
+- [ ] Federation peer auth → TASK-085
 
 ## Next Steps
 
-1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-084 secure node defaults).
+1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-085 federation peer auth).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 3. Later: promote mobile MASVS drafts (FEAT-087 + TASK-087…103) from `stages/01_spec/output/`.

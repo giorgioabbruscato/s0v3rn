@@ -14,6 +14,9 @@ services:
       - "8443:8443"
       - "8444:8444"
     environment:
+      # Lab overlay: public bind inside container for published ports (TASK-084 defaults are loopback).
+      SOVEREIGN_BIND_ADDRESS: 0.0.0.0:8443
+      SOVEREIGN_GRPC_ADDRESS: 0.0.0.0:8444
       SOVEREIGN_DATA_DIR: /var/lib/sovereignchat
       SOVEREIGN_DB_KEY_HEX: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
       SOVEREIGN_LAB: "true"

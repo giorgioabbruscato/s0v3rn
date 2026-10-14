@@ -1,6 +1,7 @@
 [node]
 id = "auto-generate"
-bind_address = "0.0.0.0:8443"
+# TASK-084: loopback-first defaults (SC-HIGH-004). Lab Compose sets 0.0.0.0 explicitly.
+bind_address = "127.0.0.1:8443"
 # TASK-083: default loopback; non-lab cleartext/non-mTLS refuses non-loopback binds.
 grpc_address = "127.0.0.1:8444"
 data_dir = "./data"
@@ -33,11 +34,18 @@ client_ca_path = ""
 assignment = "hash-based"
 rotation_hours = 24
 
+# TASK-084: federation off until peer auth (TASK-085). Lab Compose sets enabled=true.
 [federation]
-enabled = true
+enabled = false
 # Seed peers for outbound federation (FEAT-050). Comma-separated via SOVEREIGN_FEDERATION_PEERS.
 # Use https:// for TLS-aware peers (FEAT-048). Example compose: http://node-b:8443
 peers = []
+
+# TASK-084: REST hardening. Non-lab non-loopback requires tls_terminated=true (reverse-proxy TLS+HSTS).
+# Env: SOVEREIGN_HTTP_TLS_TERMINATED, SOVEREIGN_HTTP_CORS_ORIGINS (comma-separated)
+[http]
+tls_terminated = false
+cors_origins = []
 
 # FEAT-049: Large-tier IPFS. Default stub; set live=true + api_url for Kubo.
 # Env: SOVEREIGN_IPFS_LIVE, SOVEREIGN_IPFS_API

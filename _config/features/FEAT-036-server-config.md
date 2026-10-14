@@ -41,4 +41,4 @@ TOML + `SOVEREIGN_*` env; message TTL configurable; recovery vault 24h hard; pre
 
 ## How to Operate / Debug
 
-`sovereign-node server/config/default.toml` — REST :8443, gRPC :8444. Soft gap: terminate TLS 1.3 in front of gRPC for production.
+`sovereign-node server/config/default.toml` — REST/gRPC default to `127.0.0.1` (TASK-084). Non-lab public binds require `http.tls_terminated` (reverse-proxy TLS+HSTS) and `grpc_tls.require` mTLS. Federation defaults off until TASK-085.

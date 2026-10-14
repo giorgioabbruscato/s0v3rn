@@ -368,6 +368,7 @@ mod tls_tests {
             },
             ipfs: crate::config::IpfsConfig::default(),
             abuse: crate::config::AbuseConfig::default(),
+            http: crate::config::HttpConfig::default(),
         };
         AppState {
             config: Arc::new(config),

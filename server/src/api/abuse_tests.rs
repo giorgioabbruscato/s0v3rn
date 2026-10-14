@@ -6,8 +6,8 @@ use tower::ServiceExt;
 
 use crate::abuse::solve_store_pow;
 use crate::config::{
-    AbuseConfig, CapabilityAuthConfig, Config, FederationConfig, GrpcTlsConfig, IpfsConfig,
-    NodeConfig, SwarmConfig,
+    AbuseConfig, CapabilityAuthConfig, Config, FederationConfig, GrpcTlsConfig, HttpConfig,
+    IpfsConfig, NodeConfig, SwarmConfig,
 };
 use crate::db::Db;
 use crate::nonce_cache::NonceCache;
@@ -40,6 +40,7 @@ fn router_with_abuse(abuse: AbuseConfig) -> axum::Router {
         },
         ipfs: IpfsConfig::default(),
         abuse,
+        http: HttpConfig::default(),
     };
     let state = AppState {
         config: Arc::new(config),

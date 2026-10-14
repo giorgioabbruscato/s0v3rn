@@ -56,9 +56,9 @@ Integration tests: unauthenticated → reject; valid capability → success; cro
 - Companion: FEAT-079 (DSAR, DB-key refuse, push sign, deps, CI)
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
 - Prior Done surfaces: TASK-036/038/039/040/041/042/043/048
-- Partial Done: TASK-078…083 (capability middleware; recovery guardian; message BOLA; prekey PoP; abuse/PoW/rates; gRPC mTLS)
-- Remaining P0: TASK-084 secure defaults; TASK-085 federation peer auth
-- Changelog: Unreleased item referencing FEAT-078 / TASK-078…083
+- Partial Done: TASK-078…084 (capability middleware; recovery guardian; message BOLA; prekey PoP; abuse/PoW/rates; gRPC mTLS; secure defaults)
+- Remaining P0: TASK-085 federation peer auth
+- Changelog: Unreleased item referencing FEAT-078 / TASK-078…084
 
 ## How to Operate / Debug
 

@@ -69,6 +69,9 @@ curl https://your-server:8443/health
 | `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
 | `SOVEREIGN_GRPC_TLS_KEY` | (empty) | Path to gRPC server private key PEM (never log) |
 | `SOVEREIGN_GRPC_TLS_CLIENT_CA` | (empty) | Pinned client CA PEM for mutual TLS (TASK-083) |
+| `SOVEREIGN_HTTP_TLS_TERMINATED` | `false` | When `true`, operator asserts reverse-proxy TLS+HSTS for REST (TASK-084). Required for non-lab non-loopback REST binds. |
+| `SOVEREIGN_HTTP_CORS_ORIGINS` | (empty) | Comma-separated CORS allow-list; empty = no browser ACAO (never mirrors Origin) |
+| `SOVEREIGN_FEDERATION_ENABLED` | `false` | Federation endpoints/outbound (default off until TASK-085 peer auth) |
 | `SOVEREIGN_IPFS_LIVE` | `false` | When `true`, Large-tier uses live Kubo HTTP API (FEAT-049) |
 | `SOVEREIGN_IPFS_API` | `http://127.0.0.1:5001` | Kubo API base URL (local/compose only; not a public-cloud sole path) |
 
@@ -78,6 +81,24 @@ curl https://your-server:8443/health
 - Column AEAD may still wrap selected blobs (defense in depth).
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
+
+### Secure defaults / REST reverse-proxy TLS (TASK-084 / SC-HIGH-004)
+
+- Defaults: `bind_address` / `grpc_address` = `127.0.0.1`; `federation.enabled = false`; lab sample DB key refused outside `SOVEREIGN_LAB`.
+- **REST has no in-process HTTPS.** For a reachable non-lab bind, terminate TLS at a reverse proxy and set `http.tls_terminated = true` (or `SOVEREIGN_HTTP_TLS_TERMINATED=1`). Configure **HSTS** on the proxy (`Strict-Transport-Security`).
+- Example edge (lab sketch — not applied by agents):
+
+```nginx
+# TLS + HSTS at the edge; proxy_pass to 127.0.0.1:8443
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+proxy_pass http://127.0.0.1:8443;
+```
+
+- Non-lab `0.0.0.0` REST without `tls_terminated` → **refuse start**.
+- Non-lab off-loopback gRPC without `grpc_tls.require=true` → **refuse start**.
+- CORS: set `http.cors_origins` / `SOVEREIGN_HTTP_CORS_ORIGINS` explicitly; evil `Origin` is never reflected.
+- Baseline response headers from the node: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
+- `GET /health` remains minimal status-only (unauthenticated).
 
 ### Abuse controls (TASK-082 / SC-HIGH-005)
 
