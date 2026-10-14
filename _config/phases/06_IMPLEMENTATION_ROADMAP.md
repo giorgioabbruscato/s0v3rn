@@ -284,7 +284,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-093 Done — NSC cleartext deny; release HTTPS-only NodeConfig; debug localhost only
 - [x] TASK-094 Done — explicit Keystore AES-GCM secure storage options + migration note
 - [x] TASK-095 Done — `local_auth` OS biometric gate; PIN remains AEAD root; Keystore wrap deferred
-- [ ] Implement Medium next: TASK-096…
+- [x] TASK-096 Done — sensitive clipboard (`EXTRA_IS_SENSITIVE` / iOS TTL); recovery never on path
+- [ ] Implement Medium next: TASK-097…
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-096](../tasks/TASK-096-sensitive-clipboard-hardening.md) (clipboard hardening).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-097](../tasks/TASK-097-sealed-conversation-persistence.md) (sealed conversation persistence).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

@@ -1,7 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import '../security/sensitive_clipboard.dart';
 
 /// Linked-device row for FEAT-059 UI (list / revoke). Pairing QR is out-of-band.
 class LinkedDeviceRow {
@@ -96,8 +97,18 @@ class _DevicesScreenState extends State<DevicesScreen> {
               style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
             ),
             TextButton(
-              onPressed: () {
-                Clipboard.setData(ClipboardData(text: _offerQr!));
+              onPressed: () async {
+                await SensitiveClipboard.instance.copy(
+                  kind: SensitiveClipboardKind.deviceOffer,
+                  text: _offerQr!,
+                );
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(SensitiveClipboard.warningMessage),
+                    ),
+                  );
+                }
               },
               child: const Text('Copy offer'),
             ),

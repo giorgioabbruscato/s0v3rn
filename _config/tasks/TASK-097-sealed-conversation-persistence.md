@@ -3,7 +3,7 @@
 **ID:** TASK-097  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** Proposed  
+**Status:** In progress  
 **Priority:** Medium  
 **Audit findings:** M-12  
 **MASVS:** MASVS-STORAGE-1  

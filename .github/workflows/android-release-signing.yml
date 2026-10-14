@@ -47,6 +47,9 @@ jobs:
       - name: Assert local_auth biometric wiring (TASK-095)
         run: ./scripts/check_local_auth_biometric.sh
 
+      - name: Assert sensitive clipboard hardening (TASK-096)
+        run: ./scripts/check_sensitive_clipboard.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

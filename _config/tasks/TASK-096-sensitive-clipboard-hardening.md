@@ -3,7 +3,7 @@
 **ID:** TASK-096  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Medium  
 **Audit findings:** M-11  
 **MASVS:** MASVS-STORAGE-2  
@@ -21,11 +21,18 @@ Invite and device screens use `Clipboard.setData` without Android `EXTRA_IS_SENS
 
 ## Acceptance Criteria
 
-- [ ] Android 13+ sensitive clipboard marking for Sov_ IDs / invite links
-- [ ] iOS pasteboard expiration (or equivalent clear) for those copies
-- [ ] User warning where UX requires; recovery material never copied by these paths
-- [ ] Verification notes for overlay/expiry behavior
-- [ ] CHANGELOG / FEAT-087 when Done
+- [x] Android 13+ sensitive clipboard marking for Sov_ IDs / invite links
+- [x] iOS pasteboard expiration (or equivalent clear) for those copies
+- [x] User warning where UX requires; recovery material never copied by these paths
+- [x] Verification notes for overlay/expiry behavior
+- [x] CHANGELOG / FEAT-087 when Done
+
+## Soft gaps
+
+| Gap | Path |
+|-----|------|
+| Android 13+ clipboard overlay visual | Device lab human |
+| iOS pasteboard TTL visual | Device lab / Xcode host |
 
 ## Scope
 
@@ -38,16 +45,20 @@ Invite and device screens use `Clipboard.setData` without Android `EXTRA_IS_SENS
 
 ## Files and Crates
 
+- `mobile/lib/security/sensitive_clipboard.dart`
+- `SensitiveClipboardPlugin` (Android / iOS)
 - `mobile/lib/invite/invite_share_screen.dart`
 - `mobile/lib/devices/devices_screen.dart`
 
 ## Implementation Notes
 
-Prefer a small shared helper for sensitive set/clear to avoid drift.
+Shared `SensitiveClipboard` + MethodChannel `sovereign.clipboard`. Kinds allowlist: `publicId` / `inviteLink` / `deviceOffer` only (no recovery). Default TTL 60s + Dart auto-clear.
 
 ## Test Plan
 
-- Platform-specific manual checks; unit tests with fakes if channels allow
+- [x] Unit tests with fake host
+- [x] Static check script
+- [ ] Device lab overlay / expiry (human)
 
 ## Documentation Updates
 
@@ -55,8 +66,8 @@ Prefer a small shared helper for sensitive set/clear to avoid drift.
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Verification evidence
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code
+- [x] Verification evidence
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

@@ -19,6 +19,9 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SovereignCryptoPlugin") {
       SovereignCryptoPlugin.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SensitiveClipboardPlugin") {
+      SensitiveClipboardPlugin.register(with: registrar)
+    }
   }
 
   override func applicationWillResignActive(_ application: UIApplication) {

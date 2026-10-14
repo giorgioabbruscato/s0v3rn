@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- FEAT-087 TASK-096 Done: sensitive clipboard helper (`EXTRA_IS_SENSITIVE` / iOS pasteboard TTL + auto-clear); invite/devices only; recovery never on path
 - FEAT-087 TASK-095 Done: wire `local_auth` OS biometric session gate (`FlutterFragmentActivity`); PIN remains AEAD root; biometric Keystore wrap deferred
 - FEAT-087 TASK-094 Done: explicit Android Keystore RSA-OAEP + AES-GCM secure storage (`SovereignSecureStorage`); migration note for namespace cutover
 - FEAT-087 TASK-093 Done: Android NSC cleartext deny (debug localhost allowlist); release NodeConfig HTTPS-only; remote http:// rejected even with ack

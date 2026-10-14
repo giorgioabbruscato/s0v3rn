@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Sensitive clipboard (TASK-096)
+
+Invite / device copy paths use `SensitiveClipboard` (`sovereign.clipboard`):
+Android 13+ `EXTRA_IS_SENSITIVE`, iOS pasteboard expiration (~60s) + Dart
+auto-clear, snackbar warning. Recovery / PIN / sealed blobs have no kind and
+must never use this helper. CI: `./scripts/check_sensitive_clipboard.sh`.
+Device-lab overlay/TTL: human soft gap.
+
 ## Biometric session gate (TASK-095)
 
 Optional OS biometric via `local_auth` (`HostBiometricGate`). **PIN remains the

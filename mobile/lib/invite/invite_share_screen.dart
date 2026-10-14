@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../security/sensitive_clipboard.dart';
 import 'invite_id.dart';
 
 /// Share local `Sov_` ID via copy, deep link, or invite QR (FEAT-071).
@@ -40,10 +40,13 @@ class InviteShareScreen extends StatelessWidget {
           FilledButton.tonalIcon(
             key: const Key('invite-copy-id'),
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: localPublicId));
+              await SensitiveClipboard.instance.copy(
+                kind: SensitiveClipboardKind.publicId,
+                text: localPublicId,
+              );
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('ID copied')),
+                  const SnackBar(content: Text(SensitiveClipboard.warningMessage)),
                 );
               }
             },
@@ -54,10 +57,13 @@ class InviteShareScreen extends StatelessWidget {
           OutlinedButton.icon(
             key: const Key('invite-copy-link'),
             onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: link));
+              await SensitiveClipboard.instance.copy(
+                kind: SensitiveClipboardKind.inviteLink,
+                text: link,
+              );
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Link copied')),
+                  const SnackBar(content: Text(SensitiveClipboard.warningMessage)),
                 );
               }
             },
