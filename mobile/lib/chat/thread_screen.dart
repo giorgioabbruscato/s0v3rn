@@ -74,6 +74,8 @@ class _ThreadScreenState extends State<ThreadScreen> {
         return 'Session missing — resync required';
       case ConversationErrorCode.aeadFailed:
         return 'Could not decrypt message';
+      case ConversationErrorCode.nativeMissing:
+        return 'Native crypto unavailable';
       case ConversationErrorCode.sendRejected:
         return 'Send rejected — try again later';
     }
