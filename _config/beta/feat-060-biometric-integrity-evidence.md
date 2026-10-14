@@ -1,21 +1,34 @@
 # FEAT-060 — Biometric + integrity evidence (beta cohort ops)
 
-**Feature:** FEAT-060 / TASK-060 (+ TASK-095 biometric wiring)  
+**Feature:** FEAT-060 / TASK-060 (+ TASK-095 biometric, TASK-099 integrity policy)  
 **Audience:** beta operators (no PII)
 
 ## Capability matrix
 
 | Platform | Biometric path | Integrity path | Secure-element sealed store | CI |
 |----------|----------------|----------------|-------------------------------|-----|
-| Android | `HostBiometricGate` → `local_auth` OS prompt (`FlutterFragmentActivity`) | Host `sovereign.integrity` → root signals on device lab | `SovereignSecureStorage` / Keystore (TASK-094) | Fixture gates |
-| iOS | Same → Face ID / Touch ID (`NSFaceIDUsageDescription`) | Jailbreak signals on device lab | Keychain (FEAT-051) | Fixture gates |
+| Android | `HostBiometricGate` → `local_auth` OS prompt (`FlutterFragmentActivity`) | `IntegrityPlugin` heuristics via `sovereign.integrity` + [policy](../security/integrity-policy.md) | `SovereignSecureStorage` / Keystore (TASK-094) | Fixture gates |
+| iOS | Same → Face ID / Touch ID (`NSFaceIDUsageDescription`) | Jailbreak heuristics + same policy | Keychain (FEAT-051) | Fixture gates |
 | Simulator / CI | [FixtureBiometricGate] | [FixtureIntegrityChecker] | Memory store in tests | `./scripts/biometric_integrity_smoke.sh` |
+
+## Integrity policy (TASK-099)
+
+| Policy | `unknown` | `compromised` |
+|--------|-----------|---------------|
+| **standard** (default) | Soft-warn + ack (`IntegrityUnknownScreen`) | Hard block |
+| **highRisk** | Hard block | Hard block |
+| **lab** | Allow (CI) | Hard block when fixture says so |
+
+Dart-define: `SOVEREIGN_INTEGRITY_POLICY=standard|highRisk|lab`  
+Details: [`../security/integrity-policy.md`](../security/integrity-policy.md)
 
 ## Soft SDK gaps (host / CI)
 
-- **CI:** no OS biometric hardware — fixtures + fake `LocalAuthDriver` prove UX + PIN unseal + no silent success.
-- **Device lab (human):** enroll biometric; confirm OS prompt; cancel → PIN; success still requires PIN for AEAD unseal.
+- **CI:** no OS biometric / rooted hardware — fixtures prove UX + PIN unseal + policy branches.
+- **Device lab (human):** enroll biometric; rooted emulator → `IntegrityFailScreen`.
+- Heuristics are **bypassable** (residual) — PIN/AEAD remain primary.
 - Soft gap does **not** waive PIN / Keychain sealed-blob path (FEAT-051 / TASK-087).
+- Play Integrity / DeviceCheck not wired (future / soft gap).
 
 ## Key hierarchy (Phase 5 / ADR-001) — invariant
 
@@ -24,6 +37,7 @@
 3. PIN derives/unlocks Rust AEAD (`IdentityFfiBridge.unseal`) — never logged; **never skipped**.
 4. Biometric-bound Keystore wrap **not** enabled (product choice / TASK-095) — PIN remains sole AEAD root.
 5. Compromised integrity → hard block (`IntegrityFailScreen`); no unlock.
+6. Unknown integrity → policy (standard ack / highRisk block) — never silent open on standard.
 
 ## Beta cohort ops checklist (no PII)
 
@@ -31,13 +45,15 @@
 - [x] Integrity fail copy reviewed (no PII, clear remediation)
 - [x] PIN fallback path exercised in widget tests
 - [x] `local_auth` wired (`./scripts/check_local_auth_biometric.sh`)
+- [x] Integrity policy + host plugin (`./scripts/check_integrity_policy.sh`)
 - [ ] Device-lab: enroll biometric on one Android + one iOS device (human)
-- [ ] Device-lab: confirm compromised signal shows fail screen (human / optional)
+- [ ] Device-lab: rooted emulator shows fail screen (human)
 
 ## Commands
 
 ```bash
 ./scripts/biometric_integrity_smoke.sh
 ./scripts/check_local_auth_biometric.sh
-cd mobile && flutter test test/unlock_security_test.dart test/biometric_gate_test.dart
+./scripts/check_integrity_policy.sh
+cd mobile && flutter test test/unlock_security_test.dart test/biometric_gate_test.dart test/integrity_policy_test.dart
 ```

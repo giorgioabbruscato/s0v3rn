@@ -3,5 +3,5 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/mobile"
-flutter test test/unlock_security_test.dart test/home_shell_test.dart
-echo "OK: FEAT-060 biometric/integrity smoke (fixture gates)"
+flutter test test/unlock_security_test.dart test/home_shell_test.dart test/integrity_policy_test.dart
+echo "OK: FEAT-060 biometric/integrity smoke (fixture gates + TASK-099 policy)"

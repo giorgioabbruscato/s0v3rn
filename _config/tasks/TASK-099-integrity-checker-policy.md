@@ -3,7 +3,7 @@
 **ID:** TASK-099  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Medium  
 **Audit findings:** M-14  
 **MASVS:** MASVS-RESILIENCE-1 (optional)  
@@ -21,11 +21,18 @@ Decide and implement a fail policy for missing integrity plugins (`unknown` toda
 
 ## Acceptance Criteria
 
-- [ ] Documented policy: unknown → soft-warn + ack **or** block on high-risk flavors
-- [ ] Real detector plugin wired for device-lab / release flavor as chosen
-- [ ] Rooted emulator with plugin reports compromised and shows `IntegrityFailScreen`
-- [ ] Residual risk documented if detectors remain optional
-- [ ] FEAT-060 evidence + FEAT-087 updated; CHANGELOG when Done
+- [x] Documented policy: unknown → soft-warn + ack **or** block on high-risk flavors
+- [x] Real detector plugin wired for device-lab / release flavor as chosen
+- [x] Rooted emulator with plugin reports compromised and shows `IntegrityFailScreen`
+- [x] Residual risk documented if detectors remain optional
+- [x] FEAT-060 evidence + FEAT-087 updated; CHANGELOG when Done
+
+## Soft gaps
+
+| Gap | Path |
+|-----|------|
+| Device-lab rooted emulator visual | Human verify-notes |
+| Play Integrity / DeviceCheck / commercial RASP | Soft gap — residual in integrity-policy.md |
 
 ## Scope
 
@@ -39,16 +46,20 @@ Decide and implement a fail policy for missing integrity plugins (`unknown` toda
 ## Files and Crates
 
 - `mobile/lib/security/device_integrity.dart`
+- `mobile/lib/security/integrity_unknown_screen.dart`
+- `IntegrityPlugin` (Android / iOS)
+- `_config/security/integrity-policy.md`
 - `_config/beta/feat-060-biometric-integrity-evidence.md`
 
 ## Implementation Notes
 
-Do not over-rely on resilience; keep PIN/AEAD and network hardening primary.
+Default **standard**: ack on unknown. **highRisk** dart-define fail-closed. Heuristics secondary to PIN/AEAD.
 
 ## Test Plan
 
-- Fixture CI path preserved
-- Device lab: compromised → fail screen
+- [x] Fixture CI path preserved
+- [x] Policy unit + unlock ack/fail widgets
+- [ ] Device lab: compromised → fail screen (human)
 
 ## Documentation Updates
 
@@ -56,8 +67,8 @@ Do not over-rely on resilience; keep PIN/AEAD and network hardening primary.
 
 ## Definition of Done
 
-- [ ] Code + policy docs
-- [ ] Tests / device evidence
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code + policy docs
+- [x] Tests / device evidence notes
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

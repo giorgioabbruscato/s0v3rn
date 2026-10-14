@@ -56,6 +56,9 @@ jobs:
       - name: Assert App Links / Universal Links (TASK-098)
         run: ./scripts/check_app_links.sh
 
+      - name: Assert integrity checker policy (TASK-099)
+        run: ./scripts/check_integrity_policy.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

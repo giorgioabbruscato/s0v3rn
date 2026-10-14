@@ -7,6 +7,7 @@ import '../identity/secure_sealed_store.dart';
 import 'biometric_gate.dart';
 import 'device_integrity.dart';
 import 'integrity_fail_screen.dart';
+import 'integrity_unknown_screen.dart';
 import 'pin_lockout.dart';
 import 'secure_pin_attempt_store.dart';
 import 'unlock_controller.dart';
@@ -45,6 +46,8 @@ class _UnlockScreenState extends State<UnlockScreen> {
   bool _offerBiometric = false;
   String _status = 'Checking device integrity…';
   bool _blocked = false;
+  bool _needsIntegrityAck = false;
+  bool _integrityAcked = false;
   bool _pinSubmitting = false;
   Duration _lockoutRemaining = Duration.zero;
 
@@ -87,6 +90,15 @@ class _UnlockScreenState extends State<UnlockScreen> {
       setState(() {
         _integrity = verdict;
         _blocked = true;
+        _needsIntegrityAck = false;
+      });
+      return;
+    }
+    if (verdict.requiresAcknowledgment && !_integrityAcked) {
+      setState(() {
+        _integrity = verdict;
+        _needsIntegrityAck = true;
+        _blocked = false;
       });
       return;
     }
@@ -94,12 +106,22 @@ class _UnlockScreenState extends State<UnlockScreen> {
     if (!mounted) return;
     setState(() {
       _integrity = verdict;
+      _needsIntegrityAck = false;
       _offerBiometric = avail == BiometricAvailability.available;
       _status = _offerBiometric
           ? 'Authenticate with biometrics or enter PIN'
           : 'Enter PIN (secure-element sealed blob)';
     });
     await _refreshLockout();
+  }
+
+  void _ackIntegrityUnknown() {
+    setState(() {
+      _integrityAcked = true;
+      _needsIntegrityAck = false;
+      _status = 'Checking device integrity…';
+    });
+    _bootstrap();
   }
 
   Future<void> _onBiometric() async {
@@ -174,6 +196,12 @@ class _UnlockScreenState extends State<UnlockScreen> {
           });
           _bootstrap();
         },
+      );
+    }
+    if (_needsIntegrityAck && _integrity != null) {
+      return IntegrityUnknownScreen(
+        verdict: _integrity!,
+        onAcknowledge: _ackIntegrityUnknown,
       );
     }
 

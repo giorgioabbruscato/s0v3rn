@@ -32,13 +32,13 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 | 10 | Sensitive clipboard hardening | M-11 | [096](../tasks/TASK-096-sensitive-clipboard-hardening.md) | Medium | **Done** |
 | 11 | Sealed conversation persistence | M-12 | [097](../tasks/TASK-097-sealed-conversation-persistence.md) | Medium | **Done** |
 | 12 | App Links / Universal Links | M-13 | [098](../tasks/TASK-098-app-links-universal-links.md) | Medium | **Done** |
-| 13 | Integrity checker policy | M-14 | [099](../tasks/TASK-099-integrity-checker-policy.md) | Medium | **In progress** |
+| 13 | Integrity checker policy | M-14 | [099](../tasks/TASK-099-integrity-checker-policy.md) | Medium | **Done** |
 
 ## Low
 
 | # | Remediation | Findings | TASK | Priority | Status |
 |---|-------------|----------|------|----------|--------|
-| 14 | Argon2id params review | M-15 | [100](../tasks/TASK-100-argon2id-params-review.md) | Low | Proposed |
+| 14 | Argon2id params review | M-15 | [100](../tasks/TASK-100-argon2id-params-review.md) | Low | **In progress** |
 | 15 | R8 + Dart obfuscation | M-16 | [101](../tasks/TASK-101-r8-dart-obfuscation.md) | Low | Proposed |
 | 16 | Release INTERNET + ATS alignment | M-17 | [102](../tasks/TASK-102-release-internet-ats-alignment.md) | Low | Proposed |
 | 17 | Phase 5 checklist alignment | M-21 | [103](../tasks/TASK-103-phase5-checklist-alignment.md) | Low | Proposed |
@@ -53,6 +53,6 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 ## Next implement
 
-1. **TASK-099** (integrity checker policy) next — Medium.
-2. Then Medium/Low (TASK-100…).
+1. **TASK-100** (Argon2id params review) next — Low.
+2. Then Low (TASK-101…).
 3. Human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); TASK-089 upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

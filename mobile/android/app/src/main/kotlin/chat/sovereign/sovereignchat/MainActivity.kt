@@ -22,5 +22,6 @@ class MainActivity : FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.plugins.add(SovereignCryptoPlugin())
         flutterEngine.plugins.add(SensitiveClipboardPlugin())
+        flutterEngine.plugins.add(IntegrityPlugin())
     }
 }

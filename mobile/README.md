@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Integrity policy (TASK-099)
+
+Local jailbreak/root heuristics via `IntegrityPlugin` (`sovereign.integrity`).
+Default **standard**: `unknown` → acknowledge before unlock; `compromised` →
+`IntegrityFailScreen`. **highRisk** dart-define fail-closes on unknown. Policy:
+`_config/security/integrity-policy.md`. Residual: heuristics bypassable —
+PIN/AEAD primary. CI: `./scripts/check_integrity_policy.sh`.
+
 ## Invite App Links (TASK-098)
 
 Primary share URL: `https://invite.sovereign.chat/u/<Sov_ID>` (Android App
