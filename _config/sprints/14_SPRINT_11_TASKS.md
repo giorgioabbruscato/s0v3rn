@@ -100,20 +100,20 @@ Sprint 7–10 Done (FEAT-045/054/057 packs + waivers)
 
 ## Definition of Done
 
-- [ ] Tasks 11.1–11.4 soft gaps closed (or re-waived with fresh issue comments and rationale)
-- [ ] FEAT/TASK-066–069 promoted; Status values accurate
-- [ ] Architecture + documentation gates pass where code/docs changed
-- [ ] Human playbook items tracked separately (do not block engineering Done)
+- [x] Tasks 11.1 + 11.4 closed (066/069); 11.2–11.3 re-waived soft gaps with protocols + issue links (#4/#10)
+- [x] FEAT/TASK-066–069 promoted; Status accurate (067/068 Proposed; 066/069 Done)
+- [x] Architecture + documentation gates pass where code/docs changed
+- [x] Human playbook items tracked separately (do not block engineering Done)
 
 ## Blockers
 
-- Physical Android/iOS devices or farm for 11.1–11.3
-- WebKit / platform deps for full `tauri build` on CI or maintainer host
+- Physical Android/iOS devices or farm for 11.2–11.3 (and live optical residual on 11.1 / #3)
+- Optional CI WebKit matrix (11.4 Done on macOS host; Linux CI residual #12)
 - Human-owned #5/#7/#8/#9 do not block Sprint 11 engineering Done
 
 ## Dependencies
 
 - FEAT-045 verification QA (plugin wired; lighting/study waived → #3/#4)
 - FEAT-054 cover battery synthetic report + methodology
-- FEAT-057 desktop Rust smoke + documented WebView soft gap #12
+- FEAT-057 desktop Rust smoke; FEAT-069 closes WebView soft gap #12 (macOS)
 - Phase/roadmap: `_config/phases/06_IMPLEMENTATION_ROADMAP.md`

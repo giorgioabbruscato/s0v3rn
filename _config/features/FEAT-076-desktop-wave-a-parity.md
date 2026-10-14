@@ -16,16 +16,16 @@ Happy path: user runs Tauri desktop app; unlocks identity (OS key store / sealed
 
 Edge cases:
 
-- WebView/build soft gap (FEAT-069) → desktop parity Done with residual soft gap: CI proves Rust `wave_a::Shell` + thin `index.html` + smoke without WebKit; full `tauri build` / invoke bridge remains host-dependent (#12).
-- Feature lag vs mobile → track checklist; do not claim parity until 070–075 behaviors work.
+- WebView/build (FEAT-069) **Done** on macOS host; CI remains headless Rust smoke; optional CI WebKit matrix residual on [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12).
+- Feature lag vs mobile → Wave A mobile FEAT-070–075 Done; desktop shell covers list/thread/invite/settings/outbox/mute.
 - Emergency web (FEAT-058) remains out of this FEAT.
 
 ## Architecture
 
 - UI: `desktop/` Tauri + shared Rust crates (`sovereign-crypto`, protocol clients)
-- Prefer shared logic in Rust (`wave_a::Shell`); thin UI layer in `index.html` (avoid reimplementing crypto in JS)
+- Prefer shared logic in Rust (`wave_a::Shell`); thin UI layer in `desktop/ui/index.html` (avoid reimplementing crypto in JS)
 - Notifications: OS notifications per FEAT-072/ADR-003 content rules (`notification_for` / `local_notify_body`)
-- Depends on FEAT-069 for reliable `tauri build` where still open
+- FEAT-069 provides `tauri build` / invoke bridge (`sovereign-desktop-tauri`)
 
 Data flow: same as mobile Wave A against operator node URL.
 

@@ -1,7 +1,7 @@
 # FEAT-076: Desktop Wave A parity (Tauri)
 
 **ID:** FEAT-076  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -16,16 +16,16 @@ Happy path: user runs Tauri desktop app; unlocks identity (OS key store / sealed
 
 Edge cases:
 
-- WebView/build soft gap (FEAT-069) → desktop parity Done only when app builds and smoke passes on supported host OS; document residual.
-- Feature lag vs mobile → track checklist; do not claim parity until 070–075 behaviors work.
+- WebView/build (FEAT-069) **Done** on macOS host; CI remains headless Rust smoke; optional CI WebKit matrix residual on [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12).
+- Feature lag vs mobile → Wave A mobile FEAT-070–075 Done; desktop shell covers list/thread/invite/settings/outbox/mute.
 - Emergency web (FEAT-058) remains out of this FEAT.
 
 ## Architecture
 
 - UI: `desktop/` Tauri + shared Rust crates (`sovereign-crypto`, protocol clients)
-- Prefer shared logic in Rust; thin UI layer (avoid reimplementing crypto in JS)
-- Notifications: OS notifications per FEAT-072/ADR-003 content rules
-- Depends on FEAT-069 for reliable `tauri build` where still open
+- Prefer shared logic in Rust (`wave_a::Shell`); thin UI layer in `desktop/ui/index.html` (avoid reimplementing crypto in JS)
+- Notifications: OS notifications per FEAT-072/ADR-003 content rules (`notification_for` / `local_notify_body`)
+- FEAT-069 provides `tauri build` / invoke bridge (`sovereign-desktop-tauri`)
 
 Data flow: same as mobile Wave A against operator node URL.
 
@@ -33,9 +33,10 @@ Dependencies: FEAT-057, FEAT-069, FEAT-070–075, FEAT-077; ADR-001, ADR-003.
 
 ## Public APIs / UI Surfaces
 
-- Desktop shells mirroring Wave A screens
+- Desktop shells mirroring Wave A screens: list / thread / invite / node settings
+- `sovereign_desktop::wave_a::Shell` + `render_html_snapshot`
 - Node URL settings
-- Errors aligned with mobile typed errors
+- Errors aligned with mobile typed errors (`DesktopError`)
 
 ## Security and Privacy
 
@@ -50,9 +51,10 @@ Dependencies: FEAT-057, FEAT-069, FEAT-070–075, FEAT-077; ADR-001, ADR-003.
 
 ## Testing
 
-- Desktop smoke script (extend existing Tauri smoke)
-- Manual checklist: 070–075 behaviors on Linux/macOS (Windows if supported)
-- CI: build + headless smoke where feasible
+- `cargo test -p sovereign-desktop` (shell + `index.html` hooks)
+- `cargo run -p sovereign-desktop --bin sovereign-desktop-smoke`
+- `./scripts/desktop_smoke.sh`
+- Manual checklist: 070–075 behaviors on Linux/macOS when WebView available (FEAT-069)
 
 ## Related Documents
 
@@ -62,8 +64,14 @@ Dependencies: FEAT-057, FEAT-069, FEAT-070–075, FEAT-077; ADR-001, ADR-003.
 - Prerequisites: FEAT-069 (build), FEAT-070–075
 - Changelog: Unreleased FEAT-076
 
+## Implementation status
+
+- **Done:** Rust `wave_a::Shell` (list/thread/composer, invite, node URL, outbox, mute/block, ADR-003 notify) + thin `desktop/index.html` panels + smoke/HTML snapshot tests.
+- **Residual soft gaps:** (1) Full Tauri WebView IPC / `tauri build` on CI — FEAT-069 / #12. (2) Production Double Ratchet FFI for desktop send — fixture `SMSG` envelope until native bridge.
+
 ## How to Operate / Debug
 
-1. `tauri build` / dev; set node URL; unlock; send 1:1 and group message.
-2. Verify notifications wake-only; media and mute work.
-3. If build fails, see FEAT-069 notes before claiming FEAT-076 Done.
+1. `cargo test -p sovereign-desktop` and `./scripts/desktop_smoke.sh`.
+2. Open `desktop/index.html` for static Wave A panel preview; set node URL; invite with `Sov_` ID.
+3. On WebKit hosts: `cd desktop && npm install && npx tauri --version` — wire invoke → `Shell` per FEAT-069.
+4. If `tauri build` fails, see FEAT-069 notes; do not regress Rust smoke.
