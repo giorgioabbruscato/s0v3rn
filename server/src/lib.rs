@@ -4,6 +4,8 @@
 
 #![allow(missing_docs)]
 
+pub mod abuse;
+pub mod access_log;
 pub mod api;
 pub mod config;
 pub mod db;

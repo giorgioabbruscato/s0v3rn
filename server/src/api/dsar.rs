@@ -240,6 +240,7 @@ mod tests {
                 peers: vec![],
             },
             ipfs: IpfsConfig::default(),
+            abuse: crate::config::AbuseConfig::default(),
         };
         let state = AppState {
             config: Arc::new(config),
@@ -310,21 +311,31 @@ mod tests {
         state.db.consume_opk(alice.public_id(), 1).unwrap();
         state
             .push
-            .register(PushRegistration {
-                device_id: "dev-a".into(),
-                push_token: "tok-a".into(),
-                provider: "mock".into(),
-                owner_id: alice.public_id().to_string(),
-            })
+            .register(
+                PushRegistration {
+                    device_id: "dev-a".into(),
+                    push_token: "tok-a".into(),
+                    provider: "mock".into(),
+                    owner_id: alice.public_id().to_string(),
+                    registered_at: 0,
+                },
+                100,
+                3600,
+            )
             .unwrap();
         state
             .push
-            .register(PushRegistration {
-                device_id: "dev-b".into(),
-                push_token: "tok-b".into(),
-                provider: "mock".into(),
-                owner_id: bob.public_id().to_string(),
-            })
+            .register(
+                PushRegistration {
+                    device_id: "dev-b".into(),
+                    push_token: "tok-b".into(),
+                    provider: "mock".into(),
+                    owner_id: bob.public_id().to_string(),
+                    registered_at: 0,
+                },
+                100,
+                3600,
+            )
             .unwrap();
 
         let erase = serde_json::json!({ "sovereign_id": alice.public_id() }).to_string();

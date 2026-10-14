@@ -10,6 +10,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use tracing::debug;
 
+use crate::abuse::{check_ciphertext_len, check_rate, peer_fingerprint};
+use crate::access_log;
 use crate::federation_client::FederationClient;
 use crate::state::AppState;
 
@@ -68,10 +70,18 @@ async fn relay(
     if !state.config.federation.enabled {
         return Err(StatusCode::NOT_FOUND);
     }
+    let peer = peer_fingerprint(None, &body.home_server);
+    check_rate(
+        &state,
+        "fed",
+        &peer,
+        state.config.abuse.federation_rate_per_min,
+    )?;
     let ct = hex::decode(&body.ciphertext_hex).map_err(|_| StatusCode::BAD_REQUEST)?;
     if ct.is_empty() || body.home_server.is_empty() {
         return Err(StatusCode::BAD_REQUEST);
     }
+    check_ciphertext_len(ct.len(), &state.config.abuse)?;
     // Store under a federation swarm id derived from home_server.
     let mid = format!("fed-{}", hex::encode(&ct[..ct.len().min(8)]));
     debug!(
@@ -89,6 +99,7 @@ async fn relay(
             "federation-relay",
         )
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    access_log::audit("/federation/v1/message/relay", "ok", &peer);
     Ok(Json(json!({ "relayed": true, "message_id": mid })))
 }
 

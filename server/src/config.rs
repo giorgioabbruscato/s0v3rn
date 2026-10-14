@@ -21,6 +21,127 @@ pub struct Config {
     /// Large-tier IPFS backend (FEAT-049).
     #[serde(default)]
     pub ipfs: IpfsConfig,
+    /// Abuse controls (TASK-082 / SC-HIGH-005).
+    #[serde(default)]
+    pub abuse: AbuseConfig,
+}
+
+/// `[abuse]` — rate limits, PoW, size/TTL caps (TASK-082).
+#[derive(Clone, Debug, Deserialize)]
+pub struct AbuseConfig {
+    /// Max `POST /api/v1/messages` per peer fingerprint / minute.
+    #[serde(default = "default_msg_rate")]
+    pub message_rate_per_min: i64,
+    /// Tighter limit for recovery vault create.
+    #[serde(default = "default_recovery_rate")]
+    pub recovery_rate_per_min: i64,
+    /// Tighter limit for federation relay.
+    #[serde(default = "default_federation_rate")]
+    pub federation_rate_per_min: i64,
+    /// Push register rate / minute.
+    #[serde(default = "default_push_rate")]
+    pub push_rate_per_min: i64,
+    /// Prekey upload/download rate / minute (per fingerprint bucket).
+    #[serde(default = "default_prekey_rate")]
+    pub prekey_rate_per_min: i64,
+    /// Optional swarm GET enumeration throttle.
+    #[serde(default = "default_swarm_get_rate")]
+    pub swarm_get_rate_per_min: i64,
+    /// gRPC RouteMessage rate / minute.
+    #[serde(default = "default_grpc_rate")]
+    pub grpc_route_rate_per_min: i64,
+    /// Max in-memory push registrations.
+    #[serde(default = "default_push_max")]
+    pub push_max_entries: usize,
+    /// Push registration TTL seconds (0 = no expiry).
+    #[serde(default = "default_push_ttl")]
+    pub push_ttl_secs: u64,
+    /// Minimum message TTL seconds.
+    #[serde(default = "default_ttl_min")]
+    pub ttl_min_secs: i64,
+    /// Maximum message TTL seconds (Phase-4 style upper bound).
+    #[serde(default = "default_ttl_max")]
+    pub ttl_max_secs: i64,
+    /// Max ciphertext bytes on REST store (align onion 4 KiB).
+    #[serde(default = "default_ct_max")]
+    pub ciphertext_max_bytes: usize,
+    /// Axum default body limit bytes.
+    #[serde(default = "default_body_limit")]
+    pub body_limit_bytes: usize,
+    /// Require PoW on message store.
+    #[serde(default = "default_true_abuse")]
+    pub pow_required: bool,
+    /// Minimum accepted PoW difficulty (clamped ≥ crypto MIN_DIFFICULTY).
+    #[serde(default = "default_pow_min")]
+    pub pow_min_difficulty: u32,
+}
+
+fn default_msg_rate() -> i64 {
+    60
+}
+fn default_recovery_rate() -> i64 {
+    10
+}
+fn default_federation_rate() -> i64 {
+    20
+}
+fn default_push_rate() -> i64 {
+    30
+}
+fn default_prekey_rate() -> i64 {
+    100
+}
+fn default_swarm_get_rate() -> i64 {
+    120
+}
+fn default_grpc_rate() -> i64 {
+    60
+}
+fn default_push_max() -> usize {
+    10_000
+}
+fn default_push_ttl() -> u64 {
+    30 * 24 * 3600
+}
+fn default_ttl_min() -> i64 {
+    60
+}
+fn default_ttl_max() -> i64 {
+    30 * 24 * 3600
+}
+fn default_ct_max() -> usize {
+    4096
+}
+fn default_body_limit() -> usize {
+    64 * 1024
+}
+fn default_true_abuse() -> bool {
+    true
+}
+fn default_pow_min() -> u32 {
+    100
+}
+
+impl Default for AbuseConfig {
+    fn default() -> Self {
+        Self {
+            message_rate_per_min: default_msg_rate(),
+            recovery_rate_per_min: default_recovery_rate(),
+            federation_rate_per_min: default_federation_rate(),
+            push_rate_per_min: default_push_rate(),
+            prekey_rate_per_min: default_prekey_rate(),
+            swarm_get_rate_per_min: default_swarm_get_rate(),
+            grpc_route_rate_per_min: default_grpc_rate(),
+            push_max_entries: default_push_max(),
+            push_ttl_secs: default_push_ttl(),
+            ttl_min_secs: default_ttl_min(),
+            ttl_max_secs: default_ttl_max(),
+            ciphertext_max_bytes: default_ct_max(),
+            body_limit_bytes: default_body_limit(),
+            pow_required: default_true_abuse(),
+            pow_min_difficulty: default_pow_min(),
+        }
+    }
 }
 
 /// `[ipfs]` — stub (default) or live Kubo HTTP API.

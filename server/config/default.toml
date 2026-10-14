@@ -41,3 +41,22 @@ peers = []
 [ipfs]
 live = false
 api_url = "http://127.0.0.1:5001"
+
+# TASK-082 / SC-HIGH-005: rate limits, PoW on message store, size/TTL caps.
+# Lab may lower pow_min_difficulty to 100; never disable pow_required on public binds.
+[abuse]
+message_rate_per_min = 60
+recovery_rate_per_min = 10
+federation_rate_per_min = 20
+push_rate_per_min = 30
+prekey_rate_per_min = 100
+swarm_get_rate_per_min = 120
+grpc_route_rate_per_min = 60
+push_max_entries = 10000
+push_ttl_secs = 2592000
+ttl_min_secs = 60
+ttl_max_secs = 2592000
+ciphertext_max_bytes = 4096
+body_limit_bytes = 65536
+pow_required = true
+pow_min_difficulty = 100

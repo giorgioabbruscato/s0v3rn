@@ -20,7 +20,7 @@ Related features:
 | 1 | Authz message / prekey / recovery (+ guardian verify) | SC-CRIT-001–003; PRIV-009 | [078](../tasks/TASK-078-capability-auth-middleware.md) **Done**, [079](../tasks/TASK-079-recovery-vault-guardian-auth.md) **Done**, [080](../tasks/TASK-080-message-bola-authorization.md) **Done**, [081](../tasks/TASK-081-prekey-upload-signature.md) **Done** | Critical | **Done** |
 | 2 | Refuse sample `db_key_hex`; `.env` gitignore | SC-HIGH-003; Secrets P0 | [104](../tasks/TASK-104-refuse-lab-db-key-env-gitignore.md) (+ [084](../tasks/TASK-084-secure-node-defaults.md) prod profile) | High | **Done** |
 | 3 | DSAR erase/export + stop premature GDPR ✅ | SC-HIGH-007–009 | [105](../tasks/TASK-105-dsar-erase-export-gdpr-claims.md) | High | **Done** |
-| 4 | Server PoW + rate/TTL/size + access audit logs | SC-HIGH-005, SC-MED-009; Hunt G-01/G-02 | [082](../tasks/TASK-082-api-rate-limits-resource-caps.md) | High | Proposed |
+| 4 | Server PoW + rate/TTL/size + access audit logs | SC-HIGH-005, SC-MED-009; Hunt G-01/G-02 | [082](../tasks/TASK-082-api-rate-limits-resource-caps.md) | High | **Done** |
 | 5 | TLS defaults; federation/gRPC peer auth; federation off by default | SC-HIGH-001, SC-HIGH-004; Hunt H3/H6 | [083](../tasks/TASK-083-grpc-mtls-peer-auth.md), [084](../tasks/TASK-084-secure-node-defaults.md), [085](../tasks/TASK-085-federation-peer-auth.md) | High | Proposed |
 
 ## P1 — Next hardening sprint
@@ -43,5 +43,5 @@ FEAT-087 + TASK-087…103 remain under `stages/01_spec/output/` until a dedicate
 
 ## Next implement
 
-1. TASK-082 rate/PoW/access logs (P0 High), or TASK-083…085 TLS/federation defaults.
+1. TASK-083 gRPC mTLS peer auth, then TASK-084 secure defaults / TASK-085 federation peer auth.
 2. Keep human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) out of agent scope.

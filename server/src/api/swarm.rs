@@ -7,6 +7,7 @@ use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+use crate::abuse::{check_rate, peer_fingerprint};
 use crate::api::capability_auth::VerifiedCapability;
 use crate::state::AppState;
 
@@ -34,6 +35,13 @@ async fn get_swarm(
     State(state): State<AppState>,
     Path(sovereign_id): Path<String>,
 ) -> Result<Json<SwarmOut>, StatusCode> {
+    let peer = peer_fingerprint(Some(&sovereign_id), "swarm-get");
+    check_rate(
+        &state,
+        "swarm_get",
+        &peer,
+        state.config.abuse.swarm_get_rate_per_min,
+    )?;
     match state.db.get_swarm(&sovereign_id) {
         Ok((nodes_json, epoch)) => {
             let nodes: Vec<String> =

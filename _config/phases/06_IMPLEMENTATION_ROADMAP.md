@@ -54,7 +54,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
 | Sprint 11 (soft-gap closeout) | **Engineering closed** — FEAT-066/069 Done; FEAT-067/068 Proposed + **waived** soft gaps [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
-| Sprint 12 (security-audit remediation) | **In progress** — FEAT-078/079 promoted; TASK-078…081 + TASK-104/105 **Done**; remaining P0/P1 → [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
+| Sprint 12 (security-audit remediation) | **In progress** — FEAT-078/079 promoted; TASK-078…082 + TASK-104/105 **Done**; remaining P0/P1 → [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -233,12 +233,14 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] Capability-bound erase fan-out + node-held export
 - [x] Operator runbook; overview no premature GDPR ✅ (counsel #8)
 
+### Roadmap Task 12.7: Rate/PoW/access logs → [TASK-082](../tasks/TASK-082-api-rate-limits-resource-caps.md) **Done**
+- [x] Per-route rate limits; message PoW; TTL/size/body caps; push capacity; access audit
+
 ### Remaining P0 (agent-doable)
-- [ ] Rate/PoW/access logs → TASK-082
 - [ ] TLS / secure defaults / federation peer auth → TASK-083…085
 
 ## Next Steps
 
-1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-082 rate/PoW/access logs).
+1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-083 gRPC mTLS).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
 3. Later: promote mobile MASVS drafts (FEAT-087 + TASK-087…103) from `stages/01_spec/output/`.

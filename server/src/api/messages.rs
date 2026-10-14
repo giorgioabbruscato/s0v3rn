@@ -20,6 +20,10 @@ use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use sovereign_crypto::{verifying_key_from_public_id, Identity};
 
+use crate::abuse::{
+    check_ciphertext_len, check_rate, clamp_ttl, peer_fingerprint, verify_store_pow,
+};
+use crate::access_log;
 use crate::api::capability_auth::{
     header_str, unix_now, verify_capability, VerifiedCapability, HDR_CAPABILITY_ID, HDR_NONCE,
     HDR_SIGNATURE, HDR_TIMESTAMP,
@@ -43,6 +47,12 @@ pub struct StoreBody {
     owner_public_id: String,
     #[serde(default = "default_ttl")]
     ttl_secs: i64,
+    /// PoW nonce (TASK-082); challenge binds message_id|swarm_id|ciphertext_hex.
+    #[serde(default)]
+    pow_nonce: u64,
+    /// PoW difficulty (≥ server `abuse.pow_min_difficulty`).
+    #[serde(default)]
+    pow_difficulty: u32,
 }
 
 fn default_ttl() -> i64 {
@@ -134,12 +144,22 @@ async fn store(
     headers: HeaderMap,
     Json(body): Json<StoreBody>,
 ) -> Result<StatusCode, StatusCode> {
+    let cap_id = capability.as_ref().map(|Extension(c)| c.public_id.as_str());
+    let peer = peer_fingerprint(cap_id, "rest");
+    check_rate(
+        &state,
+        "msg",
+        &peer,
+        state.config.abuse.message_rate_per_min,
+    )?;
     let raw = serde_json::to_vec(&serde_json::json!({
         "message_id": body.message_id,
         "swarm_id": body.swarm_id,
         "ciphertext_hex": body.ciphertext_hex,
         "owner_public_id": body.owner_public_id,
         "ttl_secs": body.ttl_secs,
+        "pow_nonce": body.pow_nonce,
+        "pow_difficulty": body.pow_difficulty,
     }))
     .map_err(|_| StatusCode::BAD_REQUEST)?;
     let caller = caller_from_extension_or_headers(
@@ -153,6 +173,7 @@ async fn store(
     let owner = match caller {
         Some(id) => {
             if !body.owner_public_id.is_empty() && body.owner_public_id != id {
+                access_log::audit("/api/v1/messages", "authz_fail", &peer);
                 return Err(StatusCode::UNAUTHORIZED);
             }
             verifying_key_from_public_id(&id).map_err(|_| StatusCode::BAD_REQUEST)?;
@@ -160,17 +181,22 @@ async fn store(
         }
         None => String::new(),
     };
+    let ttl = clamp_ttl(body.ttl_secs, &state.config.abuse)?;
     let ct = hex::decode(&body.ciphertext_hex).map_err(|_| StatusCode::BAD_REQUEST)?;
+    check_ciphertext_len(ct.len(), &state.config.abuse)?;
+    verify_store_pow(
+        &body.message_id,
+        &body.swarm_id,
+        &body.ciphertext_hex,
+        body.pow_nonce,
+        body.pow_difficulty,
+        &state.config.abuse,
+    )?;
     state
         .db
-        .store_message(
-            &body.message_id,
-            &body.swarm_id,
-            &ct,
-            body.ttl_secs,
-            &owner,
-        )
+        .store_message(&body.message_id, &body.swarm_id, &ct, ttl, &owner)
         .map_err(|_| StatusCode::BAD_REQUEST)?;
+    access_log::audit("/api/v1/messages", "ok", &peer);
     Ok(StatusCode::CREATED)
 }
 
@@ -300,6 +326,7 @@ mod tests {
                 peers: vec![],
             },
             ipfs: IpfsConfig::default(),
+            abuse: crate::config::AbuseConfig::default(),
         };
         let state = AppState {
             config: Arc::new(config),
@@ -338,15 +365,22 @@ mod tests {
 
     #[tokio::test]
     async fn bola_matrix_a_vs_b() {
+        use crate::abuse::solve_store_pow;
+
         let app = test_router();
         let alice = Identity::generate().unwrap();
         let bob = Identity::generate().unwrap();
+        let ct_hex = hex::encode(b"secret-ct");
+        let diff = 100u32;
+        let pow_nonce = solve_store_pow("m-alice", "swarm-shared", &ct_hex, diff).unwrap();
         let store = serde_json::json!({
             "message_id": "m-alice",
             "swarm_id": "swarm-shared",
-            "ciphertext_hex": hex::encode(b"secret-ct"),
+            "ciphertext_hex": ct_hex,
             "owner_public_id": alice.public_id(),
             "ttl_secs": 120,
+            "pow_nonce": pow_nonce,
+            "pow_difficulty": diff,
         })
         .to_string();
         let res = app

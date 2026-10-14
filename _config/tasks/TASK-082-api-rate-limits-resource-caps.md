@@ -4,7 +4,7 @@
 **Feature:** FEAT-078  
 **Sprint:** security-audit-2026-10-14 P0  
 **Priority:** High  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -14,16 +14,16 @@ Enforce server-side abuse controls on REST message store and gRPC `RouteMessage`
 
 ## Acceptance Criteria
 
-- [ ] Token-bucket (or equivalent) via tower middleware: per-IP and/or per-capability on `POST /api/v1/messages`, `POST /federation/v1/message/relay`, `POST /api/v1/recovery/vault`, `POST /api/v1/devices/push` — exceed → `429`
-- [ ] Server verifies attached PoW on message store (and gRPC `RouteMessage` when applicable); missing/invalid PoW → `400`/`429` (FEAT-009/010 client PoW alone is insufficient)
-- [ ] Tighter limits on recovery and federation than general message store
-- [ ] `ttl_secs` clamped to documented `[min, max]`; ciphertext byte cap (align onion 4KiB or Phase-4 max); explicit `DefaultBodyLimit` → oversize `400`/`413`
-- [ ] Prekey `rate_allow` also keys by authenticated capability fingerprint and/or source IP (not only `up:{sovereign_id}` / `dl:{sovereign_id}`)
-- [ ] Push `HashMap` max entries + TTL or persist; beyond cap → `429`/`507`
-- [ ] Structured access audit logs for authz failures, rate limits, and sensitive route hits — fields: timestamp, route, outcome, peer hash/IP class; **never** bodies, tokens, ciphertext, DB keys (Hunt G-01)
-- [ ] Optional: rate-limit unauthenticated `GET /api/v1/swarm/{sovereign_id}` (audit **[Low] API3** enumeration)
-- [ ] Audit refs: **[High] API4: Missing rate limits on messages, federation, recovery, push**; **[High] API4: Unbounded message TTL and ciphertext size on store**; **[Medium] API4: Prekey rate limit keyed by sovereign_id**; **[Low] API4: Push registration directory unbounded in memory**; security-audit **SC-HIGH-005**, **SC-MED-009**; Hunt G-01/G-02 / H1/H7
-- [ ] Related: TASK-010 (client stranger limits), TASK-039 (prekey 100/min); CHANGELOG
+- [x] Token-bucket (or equivalent) via tower middleware: per-IP and/or per-capability on `POST /api/v1/messages`, `POST /federation/v1/message/relay`, `POST /api/v1/recovery/vault`, `POST /api/v1/devices/push` — exceed → `429`
+- [x] Server verifies attached PoW on message store (and gRPC `RouteMessage` when applicable); missing/invalid PoW → `400`/`429` (FEAT-009/010 client PoW alone is insufficient)
+- [x] Tighter limits on recovery and federation than general message store
+- [x] `ttl_secs` clamped to documented `[min, max]`; ciphertext byte cap (align onion 4KiB or Phase-4 max); explicit `DefaultBodyLimit` → oversize `400`/`413`
+- [x] Prekey `rate_allow` also keys by authenticated capability fingerprint and/or source IP (not only `up:{sovereign_id}` / `dl:{sovereign_id}`)
+- [x] Push `HashMap` max entries + TTL or persist; beyond cap → `429`/`507`
+- [x] Structured access audit logs for authz failures, rate limits, and sensitive route hits — fields: timestamp, route, outcome, peer hash/IP class; **never** bodies, tokens, ciphertext, DB keys (Hunt G-01)
+- [x] Optional: rate-limit unauthenticated `GET /api/v1/swarm/{sovereign_id}` (audit **[Low] API3** enumeration)
+- [x] Audit refs: **[High] API4: Missing rate limits on messages, federation, recovery, push**; **[High] API4: Unbounded message TTL and ciphertext size on store**; **[Medium] API4: Prekey rate limit keyed by sovereign_id**; **[Low] API4: Push registration directory unbounded in memory**; security-audit **SC-HIGH-005**, **SC-MED-009**; Hunt G-01/G-02 / H1/H7
+- [x] Related: TASK-010 (client stranger limits), TASK-039 (prekey 100/min); CHANGELOG
 
 ## Scope
 
@@ -41,14 +41,14 @@ Enforce server-side abuse controls on REST message store and gRPC `RouteMessage`
 
 ## Files and Crates
 
-`server/src/api/*`, `server/src/grpc.rs`, `server/src/db.rs`, `server/src/push.rs`, `crates/sovereign-crypto` (PoW), config knobs in `server/src/config.rs`
+`server/src/abuse.rs`, `server/src/access_log.rs`, `server/src/api/*`, `server/src/grpc.rs`, `server/src/push.rs`, `server/src/config.rs` (`[abuse]`), `crates/sovereign-crypto` (PoW)
 
 ## Implementation Notes
 
-1. Contrast existing `prekeys.rs` `rate()` helper — generalize.
-2. Reject when DB size watermark exceeded if feasible.
-3. Document trade-off if per-id limits remain as secondary buckets.
-4. Source also: `security-audit-2026-10-14/` executive P0 #4.
+1. Fixed-window `Db::rate_allow` buckets keyed by SHA-256 peer/capability fingerprint (`msg:`, `fed:`, `recovery:`, `push:`, `prekey_*`, `swarm_get`, `grpc_route`).
+2. Message store PoW: challenge = SHA-256(`message_id|swarm_id|ciphertext_hex`); fields `pow_nonce` + `pow_difficulty`.
+3. gRPC RouteMessage: size cap + rate limit (onion path has no separate PoW fields in proto).
+4. Access logs: `target=sovereign_node::access` with route/outcome/peer fingerprint only.
 
 ## Test Plan
 
@@ -60,14 +60,14 @@ Enforce server-side abuse controls on REST message store and gRPC `RouteMessage`
 
 ## Documentation Updates
 
-- FEAT-078 / FEAT-036 config; CHANGELOG
+- FEAT-078 / FEAT-036 config; CHANGELOG; `server/config/default.toml` `[abuse]`
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

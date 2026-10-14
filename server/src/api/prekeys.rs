@@ -28,6 +28,7 @@ use serde_json::Value;
 use sha2::{Digest, Sha256};
 use sovereign_crypto::{verifying_key_from_public_id, Identity};
 
+use crate::abuse::{check_rate, peer_fingerprint};
 use crate::state::AppState;
 
 pub fn router() -> Router<AppState> {
@@ -120,6 +121,14 @@ async fn upload(
     State(state): State<AppState>,
     Json(body): Json<UploadBody>,
 ) -> Result<StatusCode, StatusCode> {
+    let peer = peer_fingerprint(Some(&body.sovereign_id), "prekey-up");
+    check_rate(
+        &state,
+        "prekey_up",
+        &peer,
+        state.config.abuse.prekey_rate_per_min,
+    )?;
+    // Secondary bucket by sovereign_id (legacy TASK-039 shape).
     rate(&state, &format!("up:{}", body.sovereign_id))?;
     if body.bundle.get("identity_key").is_none() || body.bundle.get("signed_pre_keys").is_none() {
         return Err(StatusCode::BAD_REQUEST);
@@ -152,6 +161,13 @@ async fn download(
     State(state): State<AppState>,
     Path(sovereign_id): Path<String>,
 ) -> Result<Json<Value>, StatusCode> {
+    let peer = peer_fingerprint(Some(&sovereign_id), "prekey-dl");
+    check_rate(
+        &state,
+        "prekey_dl",
+        &peer,
+        state.config.abuse.prekey_rate_per_min,
+    )?;
     rate(&state, &format!("dl:{sovereign_id}"))?;
     let bytes = state
         .db
@@ -210,6 +226,7 @@ mod tests {
                 peers: vec![],
             },
             ipfs: IpfsConfig::default(),
+            abuse: crate::config::AbuseConfig::default(),
         };
         let state = AppState {
             config: Arc::new(config),

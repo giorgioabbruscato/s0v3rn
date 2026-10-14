@@ -97,6 +97,7 @@ pub fn test_app() -> (axum::Router, AppState) {
             peers: vec![],
         },
         ipfs: IpfsConfig::default(),
+        abuse: server::config::AbuseConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),
@@ -139,6 +140,7 @@ pub fn test_app_auth_required() -> (axum::Router, AppState) {
             peers: vec![],
         },
         ipfs: IpfsConfig::default(),
+        abuse: server::config::AbuseConfig::default(),
     };
     let state = AppState {
         config: std::sync::Arc::new(config),
@@ -178,12 +180,18 @@ mod tests {
             .unwrap();
         assert_eq!(res.status(), StatusCode::OK);
 
+        let ct_hex = hex::encode(b"cipher");
+        let diff = 100u32;
+        let pow_nonce =
+            server::abuse::solve_store_pow("m1", "s1", &ct_hex, diff).expect("pow");
         let body = serde_json::json!({
             "message_id": "m1",
             "swarm_id": "s1",
-            "ciphertext_hex": hex::encode(b"cipher"),
+            "ciphertext_hex": ct_hex,
             "owner_public_id": identity.public_id(),
-            "ttl_secs": 60
+            "ttl_secs": 60,
+            "pow_nonce": pow_nonce,
+            "pow_difficulty": diff,
         })
         .to_string();
         let ts = unix_now().to_string();

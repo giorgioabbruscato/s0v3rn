@@ -31,6 +31,8 @@ pub struct PushRegistration {
     pub provider: String,
     /// Optional owner `Sov_…` for DSAR unregister (TASK-105); empty if unbound.
     pub owner_id: String,
+    /// Unix seconds when registered (TASK-082 TTL).
+    pub registered_at: u64,
 }
 
 /// Build a wake-only JSON object for FCM/APNs data messages.
@@ -159,16 +161,39 @@ pub struct PushDirectory {
     by_device: Mutex<HashMap<String, PushRegistration>>,
 }
 
+fn unix_now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
 impl PushDirectory {
-    /// Register or replace opaque token.
-    pub fn register(&self, reg: PushRegistration) -> Result<(), String> {
+    /// Register or replace opaque token with capacity + TTL (TASK-082).
+    ///
+    /// Returns `Err("PUSH_CAPACITY")` when at `max_entries` and device is new.
+    pub fn register(
+        &self,
+        mut reg: PushRegistration,
+        max_entries: usize,
+        ttl_secs: u64,
+    ) -> Result<(), String> {
         if reg.device_id.is_empty() || reg.push_token.is_empty() {
             return Err("PUSH_REGISTER_FAILED".into());
         }
-        self.by_device
-            .lock()
-            .map_err(|_| "lock".to_string())?
-            .insert(reg.device_id.clone(), reg);
+        if reg.registered_at == 0 {
+            reg.registered_at = unix_now();
+        }
+        let mut guard = self.by_device.lock().map_err(|_| "lock".to_string())?;
+        let now = unix_now();
+        if ttl_secs > 0 {
+            guard.retain(|_, r| now.saturating_sub(r.registered_at) < ttl_secs);
+        }
+        let replacing = guard.contains_key(&reg.device_id);
+        if !replacing && max_entries > 0 && guard.len() >= max_entries {
+            return Err("PUSH_CAPACITY".into());
+        }
+        guard.insert(reg.device_id.clone(), reg);
         Ok(())
     }
 
@@ -222,12 +247,17 @@ mod tests {
     #[test]
     fn mock_dispatch_records_wake_only() {
         let dir = PushDirectory::default();
-        dir.register(PushRegistration {
-            device_id: "dev-1".into(),
-            push_token: "fcm-opaque-token-xyz".into(),
-            provider: "mock".into(),
-            owner_id: "Sov_test".into(),
-        })
+        dir.register(
+            PushRegistration {
+                device_id: "dev-1".into(),
+                push_token: "fcm-opaque-token-xyz".into(),
+                provider: "mock".into(),
+                owner_id: "Sov_test".into(),
+                registered_at: 0,
+            },
+            10,
+            3600,
+        )
         .unwrap();
         let mock = MockPushProvider::default();
         assert_eq!(dir.dispatch_wake(&mock, "hint").unwrap(), 1);
@@ -238,6 +268,37 @@ mod tests {
         assert!(dir.owner_registered("Sov_test"));
         assert_eq!(dir.unregister_owner("Sov_test").unwrap(), 1);
         assert!(!dir.owner_registered("Sov_test"));
+    }
+
+    #[test]
+    fn push_capacity_rejects() {
+        let dir = PushDirectory::default();
+        dir.register(
+            PushRegistration {
+                device_id: "a".into(),
+                push_token: "t".into(),
+                provider: "mock".into(),
+                owner_id: String::new(),
+                registered_at: 0,
+            },
+            1,
+            0,
+        )
+        .unwrap();
+        let err = dir
+            .register(
+                PushRegistration {
+                    device_id: "b".into(),
+                    push_token: "t2".into(),
+                    provider: "mock".into(),
+                    owner_id: String::new(),
+                    registered_at: 0,
+                },
+                1,
+                0,
+            )
+            .unwrap_err();
+        assert_eq!(err, "PUSH_CAPACITY");
     }
 
     #[test]

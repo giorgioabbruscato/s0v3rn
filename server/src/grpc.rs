@@ -60,10 +60,25 @@ impl NodeService for NodeSvc {
         request: Request<OnionPacket>,
     ) -> Result<Response<RouteResponse>, Status> {
         let pkt = request.into_inner();
-        if pkt.packet.is_empty() || pkt.packet.len() > 4096 {
+        let max = self.state.config.abuse.ciphertext_max_bytes.max(1);
+        if pkt.packet.is_empty() || pkt.packet.len() > max {
             return Ok(Response::new(RouteResponse {
                 accepted: false,
                 error: "invalid packet".into(),
+            }));
+        }
+        let peer = crate::abuse::peer_fingerprint(None, "grpc-route");
+        if crate::abuse::check_rate(
+            &self.state,
+            "grpc_route",
+            &peer,
+            self.state.config.abuse.grpc_route_rate_per_min,
+        )
+        .is_err()
+        {
+            return Ok(Response::new(RouteResponse {
+                accepted: false,
+                error: "rate limited".into(),
             }));
         }
         // Persist as opaque blob for offline delivery simulation.
@@ -72,6 +87,7 @@ impl NodeService for NodeSvc {
             .db
             .store_message(&id, "onion-route", &pkt.packet, 3600, "grpc-onion")
             .map_err(|e| Status::internal(e.to_string()))?;
+        crate::access_log::audit("grpc/RouteMessage", "ok", &peer);
         Ok(Response::new(RouteResponse {
             accepted: true,
             error: String::new(),
@@ -194,6 +210,7 @@ mod tls_tests {
                 peers: vec![],
             },
             ipfs: crate::config::IpfsConfig::default(),
+            abuse: crate::config::AbuseConfig::default(),
         };
         AppState {
             config: Arc::new(config),

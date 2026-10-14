@@ -78,6 +78,13 @@ curl https://your-server:8443/health
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
+### Abuse controls (TASK-082 / SC-HIGH-005)
+
+- Config `[abuse]` / defaults in `server/config/default.toml`: per-route rates, `pow_required`, TTL/ciphertext/body caps, push max/TTL.
+- Message store requires `pow_nonce` + `pow_difficulty` (challenge = SHA-256 of `message_id|swarm_id|ciphertext_hex`).
+- Exceed rate → `429`; push over capacity → `507`; oversize ciphertext → `413`.
+- Access audit: `RUST_LOG` target `sovereign_node::access` (route, outcome, peer fingerprint only — never bodies/tokens).
+
 ### DSAR erase / export (TASK-105 / SC-HIGH-007–009)
 
 - `POST /api/v1/dsar/erase` — capability must match `sovereign_id`; removes messages (by owner), prekeys, used OPKs, swarm, push regs.

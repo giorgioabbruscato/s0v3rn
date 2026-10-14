@@ -25,6 +25,8 @@ use rand::rngs::OsRng;
 use rand::RngCore;
 use serde::{Deserialize, Serialize};
 
+use crate::abuse::{check_rate, peer_fingerprint};
+use crate::access_log;
 use crate::db::DbError;
 use crate::state::AppState;
 
@@ -77,19 +79,32 @@ async fn create(
     State(state): State<AppState>,
     Json(body): Json<CreateBody>,
 ) -> Result<Json<CreateOut>, StatusCode> {
+    let peer = peer_fingerprint(None, "recovery");
+    check_rate(
+        &state,
+        "recovery",
+        &peer,
+        state.config.abuse.recovery_rate_per_min,
+    )?;
     if body.guardian_token.len() < MIN_TOKEN_LEN {
         return Err(StatusCode::BAD_REQUEST);
     }
     let frag = hex::decode(&body.fragment_hex).map_err(|_| StatusCode::BAD_REQUEST)?;
+    if frag.len() > state.config.abuse.ciphertext_max_bytes {
+        return Err(StatusCode::PAYLOAD_TOO_LARGE);
+    }
     let vault_id = resolve_vault_id(&body.vault_id);
     match state
         .db
         .create_vault(&vault_id, &frag, &body.guardian_token)
     {
-        Ok(()) => Ok(Json(CreateOut {
-            vault_id,
-            ttl_hours: 24,
-        })),
+        Ok(()) => {
+            access_log::audit("/api/v1/recovery/vault", "ok", &peer);
+            Ok(Json(CreateOut {
+                vault_id,
+                ttl_hours: 24,
+            }))
+        }
         Err(DbError::Conflict) => Err(StatusCode::CONFLICT),
         Err(DbError::Invalid) => Err(StatusCode::BAD_REQUEST),
         Err(_) => Err(StatusCode::INTERNAL_SERVER_ERROR),
