@@ -1,6 +1,8 @@
 # Remaining human waivers and Sprint 11 soft gaps
 
-Sprint 7–10 engineering checklists are **Done**. Sprint 11 agent-doable engineering is **closed** (066/069 Done; 067/068 prep Done + live residuals **waived**). Autonomous Sprint 7–10 loop: **STOP**.
+Sprint 7–10 engineering checklists are **Done**. Sprint 11 agent-doable engineering is **closed** (066/069 Done; 067/068 prep Done + live residuals **waived**).
+
+**Autonomous loop continues** on Sprint 12 security-audit remediation (FEAT-078/079). See [`../sprints/15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md).
 
 Closeout steps for humans: [`human-waiver-closeout-playbook.md`](human-waiver-closeout-playbook.md).  
 Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md).
@@ -25,5 +27,11 @@ Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_
 | Cover-traffic Energy Log on device | [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) | FEAT/TASK-068 Proposed; checklist **waived** until device Energy Log |
 | Tauri WebView / `tauri build` | [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12) | FEAT/TASK-069 **Done** (macOS); optional CI WebKit residual |
 
-Do **not** close soft-gap issues until live evidence exists. Human-only issues close only via the playbook.  
-Optional follow-on: security-audit drafts under `stages/01_spec/output/` (not promoted; outside Sprint 7–10 loop).
+Do **not** close soft-gap issues until live evidence exists. Human-only issues close only via the playbook.
+
+## Agent follow-on (in progress)
+
+| Item | Specs |
+|------|--------|
+| Security-audit remediation | FEAT-078/079 promoted; TASK-104 **Done**; remaining P0/P1 in `15_SECURITY_AUDIT_TASKS.md` |
+| Mobile MASVS drafts | FEAT-087 + TASK-087…103 still in `stages/01_spec/output/` (promote next or after P0) |

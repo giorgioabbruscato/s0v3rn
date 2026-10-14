@@ -61,7 +61,8 @@ curl https://your-server:8443/health
 | MAX_CONNECTIONS | 1000 | Concurrent connection limit |
 | BANDWIDTH_LIMIT_GB | 1000 | Monthly bandwidth cap |
 | SWARM_ASSIGNMENT | hash-based | Swarm assignment algorithm |
-| `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). Required for production; never log. |
+| `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). **Required unique value for non-lab** (TASK-104); never log. |
+| `SOVEREIGN_LAB` | `false` | When `true` / `1`, allows documented sample lab DB keys (local Compose/smoke only). Non-lab refuses sample keys (SC-HIGH-003). |
 | `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
 | `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key PEMs (FEAT-048) |
 | `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
@@ -75,6 +76,14 @@ curl https://your-server:8443/health
 - Column AEAD may still wrap selected blobs (defense in depth).
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
+
+### Lab sample key refusal (TASK-104 / FEAT-079 / SC-HIGH-003)
+
+- Documented sample keys in `server/config/default.toml` and federation Compose (`01234567…abcdef`, `fedcba98…3210`) are **public lab fixtures**.
+- Non-lab profiles (`node.lab = false` / unset `SOVEREIGN_LAB`) **refuse to start** if `db_key_hex` matches those fixtures; set a unique `SOVEREIGN_DB_KEY_HEX`.
+- Lab Compose overlays set `SOVEREIGN_LAB=true` and are labeled **LAB ONLY** — not for public/internet-facing binds.
+- If a lab key was ever used on a reachable host: **rotate** (new encrypted DB + offline migrate); treat the old key as compromised.
+- Root `.gitignore` ignores `.env` / `.env.*` while keeping `.env.example` trackable.
 
 ### gRPC TLS 1.3 (FEAT-048)
 

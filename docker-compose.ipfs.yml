@@ -1,3 +1,4 @@
+# LAB ONLY — sample SOVEREIGN_DB_KEY_HEX values are public (TASK-104). Not for production.
 # FEAT-049 — local Kubo (IPFS) for Large-tier live peer tests.
 # Never point this at production public gateways as the sole path.
 #

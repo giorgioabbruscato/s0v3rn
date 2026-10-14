@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-078/079 security-audit remediation specs promoted (`_config/sprints/15_SECURITY_AUDIT_TASKS.md`); TASK-104 Done: non-lab refuses sample SQLCipher keys (`SOVEREIGN_LAB` / `node.lab`), `.env` gitignore, lab-only Compose/smoke labels (SC-HIGH-003)
 - FEAT-069 Tauri WebView / `tauri build`: `src-tauri` invoke → `wave_a::Shell`, isolated `desktop/ui`, `tauri_build.sh`; headless smoke retained (TASK-069)
 - FEAT-067/068 promoted with study/Energy-Log protocols; Status remains Proposed pending human n=5 study [#4] and device Energy Log [#10] (TASK-067/068)
 - Local security review notes for Wave A + Sprint 11 soft-gap landings (`stages/03_verify/output/security-review-wave-a-sprint11.md`); external audit remains human-owned (FEAT-069, FEAT-070)

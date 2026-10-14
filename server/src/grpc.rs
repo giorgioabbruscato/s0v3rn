@@ -181,6 +181,7 @@ mod tls_tests {
                 grpc_address: "127.0.0.1:0".into(),
                 data_dir: std::path::PathBuf::from("/tmp"),
                 db_key_hex: hex::encode(key),
+                lab: false,
                 grpc_tls: GrpcTlsConfig::default(),
             },
             swarm: SwarmConfig {

@@ -43,6 +43,19 @@ impl Default for IpfsConfig {
     }
 }
 
+/// Documented lab SQLCipher fixtures (SC-HIGH-003). Never use outside an explicit lab profile.
+pub const LAB_SAMPLE_DB_KEY_HEX: &str =
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+/// Second lab fixture used by federation compose overlays.
+pub const LAB_FEDERATION_DB_KEY_HEX: &str =
+    "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
+
+fn is_lab_sample_db_key(hex: &str) -> bool {
+    let lower = hex.to_ascii_lowercase();
+    lower == LAB_SAMPLE_DB_KEY_HEX || lower == LAB_FEDERATION_DB_KEY_HEX
+}
+
 /// `[node]` table.
 #[derive(Clone, Debug, Deserialize)]
 pub struct NodeConfig {
@@ -57,6 +70,10 @@ pub struct NodeConfig {
     pub data_dir: PathBuf,
     /// 32-byte hex SQLCipher key (file encryption at rest) + optional column AEAD.
     pub db_key_hex: String,
+    /// Explicit lab profile: allows documented sample `db_key_hex` (TASK-104 / FEAT-079).
+    /// Set via TOML `lab = true` or `SOVEREIGN_LAB=1`. Non-lab must use a unique key.
+    #[serde(default)]
+    pub lab: bool,
     /// gRPC TLS 1.3 settings (FEAT-048).
     #[serde(default)]
     pub grpc_tls: GrpcTlsConfig,
@@ -154,6 +171,12 @@ impl Config {
         if let Ok(v) = env::var("SOVEREIGN_DB_KEY_HEX") {
             cfg.node.db_key_hex = v;
         }
+        if let Ok(v) = env::var("SOVEREIGN_LAB") {
+            cfg.node.lab = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
+        }
         if let Ok(v) = env::var("SOVEREIGN_NODE_ID") {
             cfg.node.id = v;
         }
@@ -202,6 +225,15 @@ impl Config {
         {
             return Err(ConfigError::Invalid(
                 "db_key_hex must be 32 bytes hex".into(),
+            ));
+        }
+        // TASK-104 / SC-HIGH-003: sample lab keys are public — refuse outside lab profile.
+        if is_lab_sample_db_key(&cfg.node.db_key_hex) && !cfg.node.lab {
+            return Err(ConfigError::Invalid(
+                "refusing documented lab SQLCipher key outside lab profile; set a unique \
+                 SOVEREIGN_DB_KEY_HEX (32-byte hex) or set SOVEREIGN_LAB=1 / node.lab=true for \
+                 local lab only (rotate if this key was ever used on a reachable host)"
+                    .into(),
             ));
         }
         if cfg.node.grpc_tls.require {
@@ -279,6 +311,7 @@ mod tests {
 id = "auto-generate"
 bind_address = "127.0.0.1:0"
 data_dir = "/tmp/sov-test"
+lab = true
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 [swarm]
 assignment = "hash-based"
@@ -290,12 +323,67 @@ rotation_hours = 24
         assert_ne!(cfg.node.id, "auto-generate");
         assert_eq!(cfg.swarm.rotation_hours, 24);
         assert_eq!(cfg.db_key().len(), 32);
+        assert!(cfg.node.lab);
         assert!(!cfg.grpc_tls_enabled());
         assert!(!cfg.ipfs.live);
         assert!(matches!(
             cfg.ipfs_store().unwrap(),
             sovereign_storage::IpfsStore::Stub(_)
         ));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn refuses_lab_sample_key_outside_lab_profile() {
+        let dir = env::temp_dir().join(format!("sov-cfg-labkey-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "0.0.0.0:8443"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let err = Config::load(&path).unwrap_err().to_string();
+        assert!(err.contains("refusing documented lab SQLCipher key"));
+        assert!(err.contains("SOVEREIGN_DB_KEY_HEX"));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_lab_accepts_unique_db_key() {
+        let dir = env::temp_dir().join(format!("sov-cfg-uniqkey-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "0.0.0.0:8443"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let cfg = Config::load(&path).unwrap();
+        assert!(!cfg.node.lab);
+        assert_eq!(cfg.db_key().len(), 32);
         let _ = fs::remove_dir_all(dir);
     }
 
@@ -312,6 +400,7 @@ rotation_hours = 24
 id = "n1"
 bind_address = "127.0.0.1:0"
 data_dir = "/tmp/sov-test"
+lab = true
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 [swarm]
 assignment = "hash-based"
@@ -339,6 +428,7 @@ api_url = ""
 id = "n1"
 bind_address = "127.0.0.1:0"
 data_dir = "/tmp/sov-test"
+lab = true
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 [swarm]
 assignment = "hash-based"
@@ -373,6 +463,7 @@ peers = []
 id = "n1"
 bind_address = "127.0.0.1:0"
 data_dir = "/tmp/sov-test"
+lab = true
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 [node.grpc_tls]
 require = true

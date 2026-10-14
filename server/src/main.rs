@@ -81,6 +81,7 @@ pub fn test_app() -> (axum::Router, AppState) {
             grpc_address: "127.0.0.1:0".into(),
             data_dir: PathBuf::from("/tmp"),
             db_key_hex: hex::encode(key),
+            lab: false,
             grpc_tls: GrpcTlsConfig::default(),
         },
         swarm: SwarmConfig {

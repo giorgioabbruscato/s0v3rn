@@ -54,6 +54,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
 | Sprint 11 (soft-gap closeout) | **Engineering closed** — FEAT-066/069 Done; FEAT-067/068 Proposed + **waived** soft gaps [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
+| Sprint 12 (security-audit remediation) | **In progress** — FEAT-078/079 promoted; TASK-104 **Done**; remaining P0/P1 → [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -197,8 +198,26 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 
 Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) for [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) (security), [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8) (legal), [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) (store / acquisition / hosting / outreach). Not a FEAT ID; agents do not execute live hire, store upload, or user recruit.
 
+## Sprint 12 — Security audit remediation (FEAT-078 / FEAT-079)
+
+**Duration:** ongoing (P0 first)  
+**Phase:** Post-audit hardening  
+**Goal:** Close Critical/High findings from `stages/03_verify/output/security-audit-2026-10-14/`  
+**Authoritative checkboxes:** [`_config/sprints/15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md)
+
+### Roadmap Task 12.1: Lab DB-key refuse + `.env` gitignore → [TASK-104](../tasks/TASK-104-refuse-lab-db-key-env-gitignore.md) **Done**
+- [x] Non-lab refuses documented sample `db_key_hex`; unique `SOVEREIGN_DB_KEY_HEX` / `SOVEREIGN_LAB` documented
+- [x] Root `.gitignore` for `.env` / `.env.*` with example exceptions
+- [x] Lab Compose/smoke labeled; deployment docs warn on rotation
+
+### Remaining P0 (agent-doable)
+- [ ] Capability auth + recovery/prekey/message authz → TASK-078…081 (FEAT-078)
+- [ ] DSAR erase/export + GDPR claim alignment → TASK-105 (FEAT-079)
+- [ ] Rate/PoW/access logs → TASK-082
+- [ ] TLS / secure defaults / federation peer auth → TASK-083…085
+
 ## Next Steps
 
-1. **Sprint 7–10 autonomous loop:** STOP — engineering Done; only human-owned waivers remain (see [`human-waivers-remaining.md`](../beta/human-waivers-remaining.md)).
-2. Humans: live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
-3. Optional follow-on (outside Sprint 7–10 loop): human-review then promote `stages/01_spec/output/` security-audit drafts (FEAT-078/079 + TASK-078+) before implement.
+1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-078 capability auth middleware).
+2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
+3. Later: promote mobile MASVS drafts (FEAT-087 + TASK-087…103) from `stages/01_spec/output/`.

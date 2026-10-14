@@ -26,3 +26,9 @@ node_modules/
 server/certs/
 *.pem
 !**/testdata/**/*.pem
+
+# Local env files (TASK-104 / secrets P0) — keep examples trackable
+.env
+.env.*
+!.env.example
+!.env*.example

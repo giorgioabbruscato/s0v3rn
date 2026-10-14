@@ -25,6 +25,7 @@ id = "desk-smoke"
 bind_address = "127.0.0.1:18443"
 grpc_address = "127.0.0.1:18445"
 data_dir = "${TMPDIR_NODE}/data"
+lab = true
 db_key_hex = "${KEY}"
 [swarm]
 assignment = "hash-based"

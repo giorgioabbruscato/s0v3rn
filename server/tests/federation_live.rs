@@ -24,6 +24,7 @@ fn test_config(id: &str, peers: Vec<String>) -> Config {
             grpc_address: "127.0.0.1:0".into(),
             data_dir: std::env::temp_dir().join(format!("sov-fed-{id}")),
             db_key_hex: hex::encode(key),
+            lab: false,
             grpc_tls: GrpcTlsConfig::default(),
         },
         swarm: SwarmConfig {

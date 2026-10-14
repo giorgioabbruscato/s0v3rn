@@ -3,6 +3,10 @@ id = "auto-generate"
 bind_address = "0.0.0.0:8443"
 grpc_address = "0.0.0.0:8444"
 data_dir = "./data"
+# LAB ONLY (TASK-104 / FEAT-079 / SC-HIGH-003). Sample db_key_hex is public — never use on a
+# reachable non-lab host. Non-lab: set lab=false and SOVEREIGN_DB_KEY_HEX to a unique 32-byte hex.
+# Env: SOVEREIGN_LAB=1|true enables lab profile; omit/false refuses the sample key.
+lab = true
 # 32-byte hex SQLCipher DB key (FEAT-047 / ADR-002). Also used for optional column AEAD.
 # Override with SOVEREIGN_DB_KEY_HEX. Never commit production keys. No plaintext prod fallback.
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"

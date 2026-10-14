@@ -1,3 +1,4 @@
+# LAB ONLY — sample SOVEREIGN_DB_KEY_HEX values are public (TASK-104). Not for production.
 # FEAT-050 — local multi-node federation (≥2 sovereign-node instances).
 # Compose/local only — never use as a public cloud deploy.
 #
@@ -19,6 +20,7 @@ services:
       SOVEREIGN_GRPC_ADDRESS: 0.0.0.0:8444
       SOVEREIGN_DATA_DIR: /var/lib/sovereignchat
       SOVEREIGN_DB_KEY_HEX: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      SOVEREIGN_LAB: "true"
       SOVEREIGN_FEDERATION_ENABLED: "true"
       SOVEREIGN_FEDERATION_PEERS: "http://node-b:8443"
       RUST_LOG: info
@@ -38,6 +40,7 @@ services:
       SOVEREIGN_GRPC_ADDRESS: 0.0.0.0:8444
       SOVEREIGN_DATA_DIR: /var/lib/sovereignchat
       SOVEREIGN_DB_KEY_HEX: "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+      SOVEREIGN_LAB: "true"
       SOVEREIGN_FEDERATION_ENABLED: "true"
       SOVEREIGN_FEDERATION_PEERS: "http://node-a:8443"
       RUST_LOG: info
