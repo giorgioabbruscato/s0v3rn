@@ -145,6 +145,13 @@ File Keys (AES-256)
 | Auto-Wipe | ✅ | ✅ | ⚠️ | ✅ |
 | Recommended Use | Primary | Primary | Secondary | Emergency |
 
+Screenshot Prevention evidence (TASK-092 / FEAT-087): Android `FLAG_SECURE` in
+`MainActivity`; iOS privacy cover in `AppDelegate` + `SceneDelegate`; Flutter
+`ScreenPrivacyGuard` on app inactive/background. Device app-switcher / `adb
+screencap` lab notes: `stages/03_verify/output/verify-notes-task-092.md`. iOS
+device verify needs full Xcode (CLT soft gap). Auto-Wipe remains product-gated
+(TASK-103 / TASK-088 residual).
+
 ## Deliverables
 
 | Item | Format | Location |

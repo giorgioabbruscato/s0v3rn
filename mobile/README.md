@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Screenshot / app-switcher (TASK-092)
+
+- Android: `FLAG_SECURE` on `MainActivity` (blocks casual screencap; blanks Recents)
+- iOS: privacy `UIView` cover on resign/background (`AppDelegate` + `SceneDelegate`)
+- Flutter: `ScreenPrivacyGuard` overlay when inactive/paused
+- CI: `./scripts/check_screenshot_protection.sh`
+- Soft gap: iOS device visual verify needs full Xcode (see verify-notes-task-092)
+
 ## Android backup (TASK-091)
 
 Release/main manifest sets `android:allowBackup="false"` plus exclude-all

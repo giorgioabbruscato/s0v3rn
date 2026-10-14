@@ -35,6 +35,9 @@ jobs:
       - name: Assert allowBackup=false (TASK-091)
         run: ./scripts/check_android_allow_backup.sh
 
+      - name: Assert screenshot protection hooks (TASK-092)
+        run: ./scripts/check_screenshot_protection.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest
