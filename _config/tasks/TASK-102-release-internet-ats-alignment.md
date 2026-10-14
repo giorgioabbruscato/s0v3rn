@@ -3,7 +3,7 @@
 **ID:** TASK-102  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Low  
 **Audit findings:** M-17  
 **MASVS:** MASVS-NETWORK-1, MASVS-CODE-1  
@@ -21,11 +21,17 @@ ATS defaults are good (`NSAllowsArbitraryLoads` absent). `INTERNET` exists only 
 
 ## Acceptance Criteria
 
-- [ ] Main manifest gains `INTERNET` when release networking is enabled
-- [ ] Cleartext remains denied (TASK-093 NSC); no `NSAllowsArbitraryLoads`
-- [ ] Release network path uses HTTPS only; ATS/NSC lint clean
-- [ ] Docs note debug vs release permission split
-- [ ] CHANGELOG / FEAT-087 when Done
+- [x] Main manifest gains `INTERNET` when release networking is enabled
+- [x] Cleartext remains denied (TASK-093 NSC); no `NSAllowsArbitraryLoads` true
+- [x] Release network path uses HTTPS only; ATS/NSC lint clean
+- [x] Docs note debug vs release permission split
+- [x] CHANGELOG / FEAT-087 when Done
+
+## Soft gaps
+
+| Gap | Path |
+|-----|------|
+| Device-lab HTTPS smoke on physical release build | Soft — operator confirms cleartext remote still fails; static checks + NodeConfig unit tests cover policy |
 
 ## Scope
 
@@ -42,24 +48,30 @@ ATS defaults are good (`NSAllowsArbitraryLoads` absent). `INTERNET` exists only 
 - `mobile/android/app/src/main/AndroidManifest.xml`
 - `src/debug|profile/AndroidManifest.xml`
 - iOS `Info.plist`
+- `_config/security/mobile-network-transport.md`
+- `scripts/check_release_internet_ats.sh`
 
 ## Implementation Notes
 
-Do not add release INTERNET without NSC + HTTPS-only NodeConfig.
+1. Main manifest declares `INTERNET` with TASK-102/093 pairing comments; debug/profile overlays remain redundant for tooling clarity.
+2. `Info.plist` sets `NSAppTransportSecurity` → `NSAllowsArbitraryLoads` = false (no exception domains).
+3. Transport policy doc + CI assert; NodeConfig release HTTPS-only unchanged (TASK-093).
 
 ## Test Plan
 
-- Release build network smoke over HTTPS
-- Confirm cleartext remote still fails
+- [x] `./scripts/check_release_internet_ats.sh`
+- [x] `./scripts/check_android_nsc_cleartext.sh`
+- [x] `flutter test test/node_config_test.dart`
+- [ ] Device-lab HTTPS smoke / cleartext negative (human soft gap)
 
 ## Documentation Updates
 
-- FEAT-087; deployment/ATS note; CHANGELOG
+- FEAT-087; `_config/security/mobile-network-transport.md`; mobile README; CHANGELOG
 
 ## Definition of Done
 
-- [ ] Manifest / docs
-- [ ] Verification
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Manifest / docs
+- [x] Verification
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

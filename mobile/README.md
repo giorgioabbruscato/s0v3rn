@@ -161,6 +161,15 @@ CI: `./scripts/check_android_secure_storage.sh`.
   enable remote cleartext)
 - CI: `./scripts/check_android_nsc_cleartext.sh`
 
+## Release INTERNET + ATS (TASK-102)
+
+- Android: `INTERNET` on **main** manifest (release networking); debug/profile overlays
+  keep a redundant declaration for tooling clarity
+- iOS: `NSAppTransportSecurity` → `NSAllowsArbitraryLoads` = false (no cleartext exceptions)
+- Must stay paired with TASK-093 NSC + HTTPS-only NodeConfig
+- Policy: [`_config/security/mobile-network-transport.md`](../_config/security/mobile-network-transport.md)
+- CI: `./scripts/check_release_internet_ats.sh`
+
 ## Screenshot / app-switcher (TASK-092)
 
 - Android: `FLAG_SECURE` on `MainActivity` (blocks casual screencap; blanks Recents)

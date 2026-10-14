@@ -1,5 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- TASK-102: release messenger networking (node / invites / push path).
+         Paired with TASK-093 NSC cleartext deny + release HTTPS-only NodeConfig.
+         Do not remove NSC / HTTPS-only when keeping INTERNET. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- FEAT-045: live QR scan for public verifying keys only -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />

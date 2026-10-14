@@ -65,6 +65,9 @@ jobs:
       - name: Assert R8 + Dart obfuscation (TASK-101)
         run: ./scripts/check_r8_dart_obfuscation.sh
 
+      - name: Assert release INTERNET + ATS (TASK-102)
+        run: ./scripts/check_release_internet_ats.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

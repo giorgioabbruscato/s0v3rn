@@ -47,6 +47,12 @@ Device-lab seal/unseal and release fail-closed tests; `adb backup` / screenshot 
 - Legacy draft checklist: `stages/03_verify/output/mobile-audit-tasks.md` (points here after promote)
 - Tasks: TASK-087 … TASK-103 under `_config/tasks/`
 - Changelog: Unreleased item referencing FEAT-087 when work lands
+- Network transport: `_config/security/mobile-network-transport.md` (TASK-102 / TASK-093 / TASK-090)
+
+## Progress (Sprint 13)
+
+- TASK-087…102 **Done** (see `_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- Remaining: TASK-103 Phase 5 checklist alignment
 
 ## How to Operate / Debug
 

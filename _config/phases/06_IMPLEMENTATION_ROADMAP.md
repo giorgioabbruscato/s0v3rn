@@ -290,7 +290,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-099 Done — integrity policy (unknown ack / highRisk block) + heuristic IntegrityPlugin
 - [x] TASK-100 Done — Argon2id v2 (32 MiB/t=3) new seals; v1 open retained; lockout still required
 - [x] TASK-101 Done — R8 minify + Dart `--obfuscate` / split-debug-info; symbols private
-- [ ] Implement Low next: TASK-102…
+- [x] TASK-102 Done — main INTERNET + ATS `NSAllowsArbitraryLoads=false`; NSC/HTTPS-only paired
+- [ ] Implement Low next: TASK-103…
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-102](../tasks/TASK-102-release-internet-ats-alignment.md) (release INTERNET + ATS).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-103](../tasks/TASK-103-phase5-checklist-alignment.md) (Phase 5 checklist alignment).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
