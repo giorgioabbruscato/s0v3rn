@@ -82,8 +82,16 @@ run_android() {
     echo "==> Installing Android NDK 28.2.13676358 (one-time)"
     yes | sdkmanager --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358" >/dev/null || true
   fi
-  echo "==> flutter build apk --release"
-  "$FLUTTER" build apk --release
+  # TASK-101: Dart obfuscation; R8 enabled in Gradle release. Lab hosts may need
+  # SOVEREIGN_ANDROID_RELEASE_ARGS='-PallowDebugReleaseSigning=true'.
+  DEBUG_INFO="$MOBILE/build/debug-info"
+  mkdir -p "$DEBUG_INFO"
+  echo "==> flutter build apk --release --obfuscate --split-debug-info=$DEBUG_INFO"
+  # shellcheck disable=SC2086
+  "$FLUTTER" build apk --release \
+    --obfuscate \
+    --split-debug-info="$DEBUG_INFO" \
+    ${SOVEREIGN_ANDROID_RELEASE_ARGS:-}
   APK="$MOBILE/build/app/outputs/flutter-apk/app-release.apk"
   test -f "$APK"
   ls -lh "$APK"
@@ -97,8 +105,12 @@ run_ios() {
     IOS_SKIP=1
     return 0
   fi
-  echo "==> flutter build ios --release --no-codesign"
-  "$FLUTTER" build ios --release --no-codesign
+  DEBUG_INFO_IOS="$MOBILE/build/debug-info"
+  mkdir -p "$DEBUG_INFO_IOS"
+  echo "==> flutter build ios --release --no-codesign --obfuscate"
+  "$FLUTTER" build ios --release --no-codesign \
+    --obfuscate \
+    --split-debug-info="$DEBUG_INFO_IOS"
   APP_DIR="$MOBILE/build/ios/iphoneos/Runner.app"
   test -d "$APP_DIR"
   du -sh "$APP_DIR"

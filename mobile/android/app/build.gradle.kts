@@ -83,6 +83,13 @@ android {
 
     buildTypes {
         release {
+            // TASK-101: R8 minify/shrink (Dart obfuscation via flutter --obfuscate).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             when {
                 hasUploadSigning -> {
                     signingConfig = signingConfigs.getByName("release")

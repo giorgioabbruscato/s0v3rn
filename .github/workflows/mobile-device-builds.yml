@@ -50,8 +50,13 @@ jobs:
       - name: Build APK
         working-directory: mobile
         # TASK-089: lab path may debug-sign only with explicit opt-in (not production).
+        # TASK-101: Dart obfuscation + split debug info; R8 via Gradle release minify.
         # Production upload key: secrets + android-release-signing.yml / issue #13.
-        run: flutter build apk --release -PallowDebugReleaseSigning=true
+        run: >
+          flutter build apk --release
+          --obfuscate
+          --split-debug-info=build/debug-info
+          -PallowDebugReleaseSigning=true
 
       - name: Record artifact path
         run: |
@@ -62,6 +67,11 @@ jobs:
           echo "APK_PATH=$APK" >> "$GITHUB_ENV"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "artifact=$APK" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f mobile/build/app/outputs/mapping/release/mapping.txt ]]; then
+            echo "r8_mapping=present" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "r8_mapping=missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -69,6 +79,17 @@ jobs:
           name: sovereignchat-android-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          retention-days: 14
+
+      # TASK-101: symbols stay out of git; short-lived private Actions artifacts only.
+      - name: Upload obfuscation symbols (private CI retention)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sovereignchat-android-symbols
+          path: |
+            mobile/build/debug-info/
+            mobile/build/app/outputs/mapping/release/
+          if-no-files-found: warn
           retention-days: 14
 
   ios-no-codesign:
@@ -92,7 +113,11 @@ jobs:
 
       - name: Build iOS (no codesign)
         working-directory: mobile
-        run: flutter build ios --release --no-codesign
+        # TASK-101: Dart obfuscation on iOS release path as well (no R8).
+        run: >
+          flutter build ios --release --no-codesign
+          --obfuscate
+          --split-debug-info=build/debug-info
 
       - name: Record artifact path
         run: |

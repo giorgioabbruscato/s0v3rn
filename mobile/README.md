@@ -30,6 +30,24 @@ Workflow: [`.github/workflows/mobile-device-builds.yml`](../.github/workflows/mo
 | Operator / store candidate | `keystore.properties` or `ANDROID_UPLOAD_*` env | Upload-key signed |
 | CI gate | [`android-release-signing.yml`](../.github/workflows/android-release-signing.yml) + [`scripts/check_android_release_signing.sh`](../scripts/check_android_release_signing.sh) | Fails on `CN=Android Debug` |
 
+### R8 + Dart obfuscation (TASK-101)
+
+| Layer | Mechanism |
+|-------|-----------|
+| Android JVM | R8 `isMinifyEnabled` / `isShrinkResources` + `proguard-rules.pro` |
+| Dart (Android/iOS) | `flutter build … --obfuscate --split-debug-info=build/debug-info` |
+
+```bash
+./scripts/build_android_release.sh apk -- -PallowDebugReleaseSigning=true   # lab
+./scripts/build_android_release.sh appbundle                                 # store candidate
+./scripts/check_r8_dart_obfuscation.sh
+```
+
+**Never commit** `build/debug-info/` or R8 `mapping.txt` — archive privately (CI
+symbol artifacts, operator vault) for crash symbolication. Soft gap: dex name
+inspection / symbolicate dry-run after a full release build on CI/host SDK.
+
+
 - Example (no secrets): `mobile/android/keystore.properties.example`
 - Human upload key enrollment: [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13)
 - Store publish (never from agents): [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)

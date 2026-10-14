@@ -19,14 +19,17 @@ Store publish remains [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
    `mobile/android/keystore.properties.example` (gitignored) **or** set
    `ANDROID_UPLOAD_KEYSTORE` / `ANDROID_UPLOAD_KEYSTORE_PASSWORD` /
    `ANDROID_UPLOAD_KEY_ALIAS` / `ANDROID_UPLOAD_KEY_PASSWORD`.
-2. Host: `cd mobile && flutter build appbundle --release` (or `apk`) — no
-   `allowDebugReleaseSigning` for store candidates.
+2. Host: `./scripts/build_android_release.sh appbundle` (or `apk`) — no
+   `allowDebugReleaseSigning` for store candidates. TASK-101 enables R8 +
+   `--obfuscate --split-debug-info`.
 3. Verify: `./scripts/check_android_release_signing.sh --require-apk path/to/app-release.apk`
    (must not show `CN=Android Debug`).
-4. CI: `.github/workflows/android-release-signing.yml` (secrets optional; self-test always).
-5. Human: upload AAB to Play Console → internal testing track (never from agent/CI).
-6. Record versionName/versionCode in release notes (no PII).
-7. Smoke: install from internal track on lab device; run biometric/PIN unlock (FEAT-060).
+4. Archive privately (never git): `mobile/build/debug-info/` +
+   `mobile/build/app/outputs/mapping/release/mapping.txt` for crash symbolication.
+5. CI: `.github/workflows/android-release-signing.yml` (secrets optional; self-test always).
+6. Human: upload AAB to Play Console → internal testing track (never from agent/CI).
+7. Record versionName/versionCode in release notes (no PII).
+8. Smoke: install from internal track on lab device; run biometric/PIN unlock (FEAT-060).
 
 ## iOS (TestFlight)
 

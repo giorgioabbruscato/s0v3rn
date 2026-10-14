@@ -22,6 +22,11 @@ cobertura.xml
 build/
 node_modules/
 
+# TASK-101: crash symbolication inputs — never commit (archive privately / CI artifacts)
+**/debug-info/
+**/mapping.txt
+**/mapping/
+
 # Local/dev TLS material (FEAT-048) — never commit private keys
 server/certs/
 *.pem
