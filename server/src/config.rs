@@ -74,9 +74,36 @@ pub struct NodeConfig {
     /// Set via TOML `lab = true` or `SOVEREIGN_LAB=1`. Non-lab must use a unique key.
     #[serde(default)]
     pub lab: bool,
+    /// Capability auth (TASK-078 / ADR §4.3). Non-lab must set `require = true`.
+    #[serde(default)]
+    pub capability_auth: CapabilityAuthConfig,
     /// gRPC TLS 1.3 settings (FEAT-048).
     #[serde(default)]
     pub grpc_tls: GrpcTlsConfig,
+}
+
+/// `[node.capability_auth]` — Ed25519 REST capability envelope (TASK-078).
+#[derive(Clone, Debug, Deserialize)]
+pub struct CapabilityAuthConfig {
+    /// When true, `/api/v1/*` and `/federation/v1/*` require a valid capability signature.
+    #[serde(default)]
+    pub require: bool,
+    /// Max |now − timestamp| skew in seconds (default 300).
+    #[serde(default = "default_skew")]
+    pub max_skew_secs: u64,
+}
+
+fn default_skew() -> u64 {
+    300
+}
+
+impl Default for CapabilityAuthConfig {
+    fn default() -> Self {
+        Self {
+            require: false,
+            max_skew_secs: default_skew(),
+        }
+    }
 }
 
 /// gRPC TLS termination (tonic + rustls). Production must set `require = true`.
@@ -177,6 +204,12 @@ impl Config {
                 "1" | "true" | "yes" | "on"
             );
         }
+        if let Ok(v) = env::var("SOVEREIGN_CAPABILITY_AUTH_REQUIRE") {
+            cfg.node.capability_auth.require = matches!(
+                v.to_ascii_lowercase().as_str(),
+                "1" | "true" | "yes" | "on"
+            );
+        }
         if let Ok(v) = env::var("SOVEREIGN_NODE_ID") {
             cfg.node.id = v;
         }
@@ -233,6 +266,14 @@ impl Config {
                 "refusing documented lab SQLCipher key outside lab profile; set a unique \
                  SOVEREIGN_DB_KEY_HEX (32-byte hex) or set SOVEREIGN_LAB=1 / node.lab=true for \
                  local lab only (rotate if this key was ever used on a reachable host)"
+                    .into(),
+            ));
+        }
+        // TASK-078: non-lab must enforce capability auth (fail closed).
+        if !cfg.node.lab && !cfg.node.capability_auth.require {
+            return Err(ConfigError::Invalid(
+                "non-lab profile requires node.capability_auth.require=true \
+                 (or SOVEREIGN_CAPABILITY_AUTH_REQUIRE=1); lab may disable for local smoke only"
                     .into(),
             ));
         }
@@ -375,6 +416,8 @@ bind_address = "0.0.0.0:8443"
 data_dir = "/tmp/sov-test"
 lab = false
 db_key_hex = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+[node.capability_auth]
+require = true
 [swarm]
 assignment = "hash-based"
 rotation_hours = 24
@@ -383,7 +426,34 @@ rotation_hours = 24
         .unwrap();
         let cfg = Config::load(&path).unwrap();
         assert!(!cfg.node.lab);
+        assert!(cfg.node.capability_auth.require);
         assert_eq!(cfg.db_key().len(), 32);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_lab_without_capability_auth_fails_closed() {
+        let dir = env::temp_dir().join(format!("sov-cfg-authfail-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("cfg.toml");
+        let mut f = fs::File::create(&path).unwrap();
+        write!(
+            f,
+            r#"
+[node]
+id = "n1"
+bind_address = "0.0.0.0:8443"
+data_dir = "/tmp/sov-test"
+lab = false
+db_key_hex = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+"#
+        )
+        .unwrap();
+        let err = Config::load(&path).unwrap_err().to_string();
+        assert!(err.contains("capability_auth.require"));
         let _ = fs::remove_dir_all(dir);
     }
 

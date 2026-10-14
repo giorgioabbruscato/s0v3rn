@@ -1,7 +1,7 @@
 # FEAT-078: API security hardening (OWASP API Top 10 audit)
 
 **ID:** FEAT-078  
-**Status:** Proposed  
+**Status:** In progress  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -56,7 +56,8 @@ Integration tests: unauthenticated → reject; valid capability → success; cro
 - Companion: FEAT-079 (DSAR, DB-key refuse, push sign, deps, CI)
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
 - Prior Done surfaces: TASK-036/038/039/040/041/042/043/048
-- Changelog: Unreleased item referencing FEAT-078
+- Partial Done: TASK-078 (capability middleware + swarm rotate identity bind)
+- Changelog: Unreleased item referencing FEAT-078 / TASK-078
 
 ## How to Operate / Debug
 

@@ -29,6 +29,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         config: std::sync::Arc::new(config.clone()),
         db: db.clone(),
         push: std::sync::Arc::new(PushDirectory::default()),
+        nonce_cache: std::sync::Arc::new(server::nonce_cache::NonceCache::default()),
     };
 
     // Hourly TTL cleanup.
@@ -70,7 +71,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 /// Test helper: build router with in-memory DB.
 #[cfg(test)]
 pub fn test_app() -> (axum::Router, AppState) {
-    use server::config::{FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig, SwarmConfig};
+    use server::config::{
+        CapabilityAuthConfig, FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig, SwarmConfig,
+    };
 
     let key = [9u8; 32];
     let db = Db::open_memory(key).expect("db");
@@ -81,7 +84,8 @@ pub fn test_app() -> (axum::Router, AppState) {
             grpc_address: "127.0.0.1:0".into(),
             data_dir: PathBuf::from("/tmp"),
             db_key_hex: hex::encode(key),
-            lab: false,
+            lab: true,
+            capability_auth: CapabilityAuthConfig::default(),
             grpc_tls: GrpcTlsConfig::default(),
         },
         swarm: SwarmConfig {
@@ -98,6 +102,49 @@ pub fn test_app() -> (axum::Router, AppState) {
         config: std::sync::Arc::new(config),
         db,
         push: std::sync::Arc::new(PushDirectory::default()),
+        nonce_cache: std::sync::Arc::new(server::nonce_cache::NonceCache::default()),
+    };
+    (api::router(state.clone()), state)
+}
+
+/// Test helper: capability auth required (TASK-078).
+#[cfg(test)]
+pub fn test_app_auth_required() -> (axum::Router, AppState) {
+    use server::config::{
+        CapabilityAuthConfig, FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig, SwarmConfig,
+    };
+
+    let key = [9u8; 32];
+    let db = Db::open_memory(key).expect("db");
+    let config = Config {
+        node: NodeConfig {
+            id: "test-node-auth".into(),
+            bind_address: "127.0.0.1:0".into(),
+            grpc_address: "127.0.0.1:0".into(),
+            data_dir: PathBuf::from("/tmp"),
+            db_key_hex: hex::encode(key),
+            lab: true,
+            capability_auth: CapabilityAuthConfig {
+                require: true,
+                max_skew_secs: 300,
+            },
+            grpc_tls: GrpcTlsConfig::default(),
+        },
+        swarm: SwarmConfig {
+            assignment: "hash-based".into(),
+            rotation_hours: 24,
+        },
+        federation: FederationConfig {
+            enabled: true,
+            peers: vec![],
+        },
+        ipfs: IpfsConfig::default(),
+    };
+    let state = AppState {
+        config: std::sync::Arc::new(config),
+        db,
+        push: std::sync::Arc::new(PushDirectory::default()),
+        nonce_cache: std::sync::Arc::new(server::nonce_cache::NonceCache::default()),
     };
     (api::router(state.clone()), state)
 }
@@ -246,5 +293,110 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(res.status(), StatusCode::OK);
+    }
+
+    #[tokio::test]
+    async fn capability_auth_rejects_unsigned_and_accepts_valid() {
+        use server::api::capability_auth::{
+            sign_capability, unix_now, HDR_CAPABILITY_ID, HDR_NONCE, HDR_SIGNATURE, HDR_TIMESTAMP,
+        };
+        use sovereign_crypto::Identity;
+
+        let (app, _) = test_app_auth_required();
+        let dir: Vec<_> = (0..8).map(|i| format!("n{i}")).collect();
+        let identity = Identity::generate().unwrap();
+        let rot = serde_json::json!({
+            "sovereign_id": identity.public_id(),
+            "directory": dir,
+        });
+        let body = rot.to_string();
+
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/swarm/rotate")
+                    .header("content-type", "application/json")
+                    .body(Body::from(body.clone()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
+
+        let health = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/health")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(health.status(), StatusCode::OK);
+
+        let ts = unix_now().to_string();
+        let nonce = "integ-nonce-1";
+        let sig = sign_capability(
+            &identity,
+            "POST",
+            "/api/v1/swarm/rotate",
+            body.as_bytes(),
+            &ts,
+            nonce,
+        );
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/swarm/rotate")
+                    .header("content-type", "application/json")
+                    .header(HDR_CAPABILITY_ID.as_str(), identity.public_id())
+                    .header(HDR_TIMESTAMP.as_str(), &ts)
+                    .header(HDR_NONCE.as_str(), nonce)
+                    .header(HDR_SIGNATURE.as_str(), &sig)
+                    .body(Body::from(body))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+
+        let foreign = Identity::generate().unwrap();
+        let dir2: Vec<_> = (0..8).map(|i| format!("m{i}")).collect();
+        let rot2 = serde_json::json!({
+            "sovereign_id": identity.public_id(),
+            "directory": dir2,
+        });
+        let body2 = rot2.to_string();
+        let ts2 = unix_now().to_string();
+        let nonce2 = "integ-nonce-2";
+        let sig2 = sign_capability(
+            &foreign,
+            "POST",
+            "/api/v1/swarm/rotate",
+            body2.as_bytes(),
+            &ts2,
+            nonce2,
+        );
+        let res = app
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/v1/swarm/rotate")
+                    .header("content-type", "application/json")
+                    .header(HDR_CAPABILITY_ID.as_str(), foreign.public_id())
+                    .header(HDR_TIMESTAMP.as_str(), &ts2)
+                    .header(HDR_NONCE.as_str(), nonce2)
+                    .header(HDR_SIGNATURE.as_str(), &sig2)
+                    .body(Body::from(body2))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
     }
 }

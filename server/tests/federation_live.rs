@@ -9,7 +9,8 @@ use std::time::Duration;
 
 use server::api;
 use server::config::{
-    Config, FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig, SwarmConfig,
+    CapabilityAuthConfig, Config, FederationConfig, GrpcTlsConfig, IpfsConfig, NodeConfig,
+    SwarmConfig,
 };
 use server::db::Db;
 use server::federation_client::FederationClient;
@@ -24,7 +25,8 @@ fn test_config(id: &str, peers: Vec<String>) -> Config {
             grpc_address: "127.0.0.1:0".into(),
             data_dir: std::env::temp_dir().join(format!("sov-fed-{id}")),
             db_key_hex: hex::encode(key),
-            lab: false,
+            lab: true,
+            capability_auth: CapabilityAuthConfig::default(),
             grpc_tls: GrpcTlsConfig::default(),
         },
         swarm: SwarmConfig {
@@ -47,6 +49,7 @@ async fn spawn_node(cfg: Config) -> (SocketAddr, AppState, tokio::task::JoinHand
         config: Arc::new(cfg),
         db,
         push: Arc::new(server::push::PushDirectory::default()),
+        nonce_cache: Arc::new(server::nonce_cache::NonceCache::default()),
     };
     let app = api::router(state.clone());
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0")

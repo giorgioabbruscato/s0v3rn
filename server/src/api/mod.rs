@@ -1,5 +1,6 @@
 //! REST API routers (Axum). Handlers depend only on [`crate::state::AppState`].
 
+pub mod capability_auth;
 mod federation;
 mod health;
 mod messages;
@@ -8,19 +9,32 @@ mod push;
 mod recovery;
 mod swarm;
 
+use axum::middleware;
 use axum::Router;
 
 use crate::state::AppState;
 
+use capability_auth::capability_middleware;
+
 /// Build the full HTTP router.
+///
+/// `GET /health` stays unauthenticated. When `capability_auth.require` is true,
+/// `/api/v1/*` and `/federation/v1/*` go through Ed25519 capability middleware (TASK-078).
 pub fn router(state: AppState) -> Router {
-    Router::new()
-        .merge(health::router())
+    let protected = Router::new()
         .merge(messages::router())
         .merge(prekeys::router())
         .merge(swarm::router())
         .merge(recovery::router())
         .merge(federation::router())
         .merge(push::router())
+        .layer(middleware::from_fn_with_state(
+            state.clone(),
+            capability_middleware,
+        ));
+
+    Router::new()
+        .merge(health::router())
+        .merge(protected)
         .with_state(state)
 }

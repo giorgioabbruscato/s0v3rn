@@ -1,12 +1,13 @@
 //! Swarm management REST API.
 
-use axum::extract::{Path, State};
+use axum::extract::{Extension, Path, State};
 use axum::http::StatusCode;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+use crate::api::capability_auth::VerifiedCapability;
 use crate::state::AppState;
 
 pub fn router() -> Router<AppState> {
@@ -49,8 +50,16 @@ async fn get_swarm(
 
 async fn rotate(
     State(state): State<AppState>,
+    capability: Option<Extension<VerifiedCapability>>,
     Json(body): Json<RotateBody>,
 ) -> Result<Json<SwarmOut>, StatusCode> {
+    // When capability auth is on, caller must own the sovereign_id being rotated (SC-HIGH-001).
+    if state.config.node.capability_auth.require {
+        let Extension(cap) = capability.ok_or(StatusCode::UNAUTHORIZED)?;
+        if cap.public_id != body.sovereign_id {
+            return Err(StatusCode::UNAUTHORIZED);
+        }
+    }
     if body.directory.len() < 7 {
         return Err(StatusCode::BAD_REQUEST);
     }

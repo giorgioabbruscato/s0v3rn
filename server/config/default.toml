@@ -11,6 +11,13 @@ lab = true
 # Override with SOVEREIGN_DB_KEY_HEX. Never commit production keys. No plaintext prod fallback.
 db_key_hex = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
+# TASK-078 / ADR §4.3: Ed25519 capability envelope on /api/v1/* and /federation/v1/*.
+# Lab may leave require=false for unsigned smoke; non-lab refuses start unless require=true.
+# Env: SOVEREIGN_CAPABILITY_AUTH_REQUIRE
+[node.capability_auth]
+require = false
+max_skew_secs = 300
+
 # FEAT-048: tonic-native TLS for gRPC. Production compose sets require=true + cert/key paths.
 # Env: SOVEREIGN_GRPC_TLS_REQUIRE, SOVEREIGN_GRPC_TLS_CERT, SOVEREIGN_GRPC_TLS_KEY
 [node.grpc_tls]

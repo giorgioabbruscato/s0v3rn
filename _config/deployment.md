@@ -63,6 +63,7 @@ curl https://your-server:8443/health
 | SWARM_ASSIGNMENT | hash-based | Swarm assignment algorithm |
 | `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). **Required unique value for non-lab** (TASK-104); never log. |
 | `SOVEREIGN_LAB` | `false` | When `true` / `1`, allows documented sample lab DB keys (local Compose/smoke only). Non-lab refuses sample keys (SC-HIGH-003). |
+| `SOVEREIGN_CAPABILITY_AUTH_REQUIRE` | `false` (lab default) | When `true`, REST `/api/v1/*` and `/federation/v1/*` require Ed25519 capability headers (TASK-078). Non-lab must enable (fail-closed). |
 | `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
 | `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key PEMs (FEAT-048) |
 | `SOVEREIGN_GRPC_TLS_CERT` | (empty) | Path to gRPC server certificate PEM |
@@ -76,6 +77,14 @@ curl https://your-server:8443/health
 - Column AEAD may still wrap selected blobs (defense in depth).
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
+
+### Capability auth (TASK-078 / FEAT-078 / ADR §4.3)
+
+- Sensitive REST routes require headers: `X-Sovereign-Capability-Id`, `X-Sovereign-Timestamp`, `X-Sovereign-Nonce`, `X-Sovereign-Signature`.
+- Canonical signed bytes: `METHOD|path|body_sha256_hex|timestamp|nonce` (Ed25519 over identity key embedded in `Sov_…` id).
+- `POST /api/v1/swarm/rotate` additionally requires capability id == `sovereign_id` in the body.
+- `GET /health` remains unauthenticated.
+- Non-lab profiles refuse start unless `node.capability_auth.require=true` (or `SOVEREIGN_CAPABILITY_AUTH_REQUIRE=1`).
 
 ### Lab sample key refusal (TASK-104 / FEAT-079 / SC-HIGH-003)
 

@@ -181,7 +181,8 @@ mod tls_tests {
                 grpc_address: "127.0.0.1:0".into(),
                 data_dir: std::path::PathBuf::from("/tmp"),
                 db_key_hex: hex::encode(key),
-                lab: false,
+                lab: true,
+                capability_auth: crate::config::CapabilityAuthConfig::default(),
                 grpc_tls: GrpcTlsConfig::default(),
             },
             swarm: SwarmConfig {
@@ -198,6 +199,7 @@ mod tls_tests {
             config: Arc::new(config),
             db,
             push: Arc::new(crate::push::PushDirectory::default()),
+            nonce_cache: Arc::new(crate::nonce_cache::NonceCache::default()),
         }
     }
 
