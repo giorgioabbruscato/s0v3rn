@@ -39,7 +39,8 @@ rusqlite = { version = "0.32", features = ["bundled-sqlcipher-vendored-openssl"]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
-sharks = "0.5"
+# TASK-107 / RUSTSEC-2024-0398: blahaj is the fixed Shamir fork (unbiased coeffs).
+blahaj = "0.6"
 sovereign-crypto = { path = "crates/sovereign-crypto" }
 sovereign-network = { path = "crates/sovereign-network" }
 sovereign-protocol = { path = "crates/sovereign-protocol" }

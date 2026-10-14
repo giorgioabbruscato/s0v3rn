@@ -32,8 +32,9 @@ Stable Layer 3 reference for `sovereign-crypto` / `sovereign-storage` identity w
 | Mnemonic | BIP-39 12 or 24 words from master entropy |
 | PIN KDF | Argon2id with fixed v1 parameters (see `MasterKey` rustdoc) |
 | Seal | AES-256-GCM, CSPRNG nonce |
-| Shamir | N=5, K=3 |
+| Shamir | N=5, K=3 via `blahaj` (unbiased coeffs; not `sharks` 0.5.0 / RUSTSEC-2024-0398) |
 | Recovery vault | 24h TTL |
+| TLS (node) | `rustls` ≥ 0.23.46 (TASK-107) |
 
 ## What must never be logged or telemetried
 

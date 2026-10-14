@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-079 TASK-107 Done: replace `sharks` 0.5.0 with `blahaj` 0.6 (RUSTSEC-2024-0398); bump `rustls` to 0.23.46 (SC-HIGH-006)
 - FEAT-079 TASK-106 Done: device-signed push register/unregister (`PUSH-REG`/`PUSH-UNREG` Ed25519); owner-bound device slots; per-device + per-identity rate buckets (SC-HIGH-002)
 - FEAT-078 TASK-085 Done: federation peer auth — `peer_keys` allow-list + Ed25519 signed handshake/lookup/relay; unknown lookup `404`; outbound JSON integrity; `redirect::Policy::none()` (SC-HIGH-001 federation)
 - FEAT-078 TASK-084 Done: secure-by-default networking — loopback REST/gRPC defaults, federation off, non-lab public bind fail-closed (`http.tls_terminated` + `grpc_tls.require`), CORS allow-list, baseline security headers, explicit body limit (SC-HIGH-004)

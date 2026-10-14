@@ -51,9 +51,9 @@ Integration: sample key → refuse start; unsigned push → `401`; store without
 - Phase: `_config/phases/04_PHASE_4_SERVER_DATABASE.md`
 - Tasks: TASK-104 … TASK-110 (new); P0 authz/TLS via TASK-078 … TASK-085
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
-- Partial Done: TASK-104 (lab key refuse); TASK-105 (DSAR erase/export); TASK-106 (device-signed push)
-- Remaining P1: TASK-107…110
-- Changelog: Unreleased item referencing FEAT-079 / TASK-104…106
+- Partial Done: TASK-104 (lab key refuse); TASK-105 (DSAR); TASK-106 (signed push); TASK-107 (`blahaj` + `rustls` ≥ 0.23.46)
+- Remaining P1: TASK-108…110
+- Changelog: Unreleased item referencing FEAT-079 / TASK-104…107
 - Runbook: `_config/privacy/dsar-operator-runbook.md`
 
 

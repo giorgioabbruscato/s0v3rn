@@ -14,7 +14,7 @@ Split master entropy into N=5 shares with threshold K=3. Fewer than 3 shares fai
 
 ## Architecture
 
-`sovereign-crypto` only (`shamir`, guardian seal, vault). Network delivery of shares is out of scope.
+`sovereign-crypto` only (`shamir` via **blahaj** GF(256) dealer — TASK-107 / RUSTSEC-2024-0398 fix replacing `sharks` 0.5.0; guardian seal; vault). Network delivery of shares is out of scope.
 
 ## Public APIs / UI Surfaces
 
