@@ -41,6 +41,9 @@ jobs:
       - name: Assert NSC cleartext deny (TASK-093)
         run: ./scripts/check_android_nsc_cleartext.sh
 
+      - name: Assert secure storage options (TASK-094)
+        run: ./scripts/check_android_secure_storage.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

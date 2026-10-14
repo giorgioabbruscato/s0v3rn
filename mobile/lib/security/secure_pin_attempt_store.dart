@@ -1,20 +1,15 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../identity/sovereign_secure_storage.dart';
 import 'pin_lockout.dart';
 
-/// Keychain/Keystore-backed PIN attempt counter (TASK-088).
+/// Keychain/Keystore-backed PIN attempt counter (TASK-088 / TASK-094).
 ///
 /// Stores only `failedAttempts` and `unlockAvailableAtMs` — never PIN,
-/// sealed blobs, or public ids.
+/// sealed blobs, or public ids. Uses [SovereignSecureStorage] Android options.
 class SecurePinAttemptStore implements PinAttemptStore {
   SecurePinAttemptStore({FlutterSecureStorage? storage})
-      : _storage = storage ??
-            const FlutterSecureStorage(
-              aOptions: AndroidOptions(),
-              iOptions: IOSOptions(
-                accessibility: KeychainAccessibility.first_unlock_this_device,
-              ),
-            );
+      : _storage = storage ?? SovereignSecureStorage.create();
 
   final FlutterSecureStorage _storage;
 

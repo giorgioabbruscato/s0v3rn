@@ -4,20 +4,15 @@ import 'dart:typed_data';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'sealed_identity_store.dart';
+import 'sovereign_secure_storage.dart';
 
-/// Keychain (iOS) / Keystore-backed (Android) sealed-blob store (FEAT-051 / ADR-001).
+/// Keychain (iOS) / Keystore-backed (Android) sealed-blob store (FEAT-051 / ADR-001 / TASK-094).
 ///
 /// Stores **opaque sealed bytes only** — never PIN, mnemonic, or plaintext keys.
 /// Soft gap: seal/unseal cryptography remains in Rust FFI (`IdentityFfiBridge`).
 class SecureSealedStore implements SealedIdentityStore {
   SecureSealedStore({FlutterSecureStorage? storage})
-      : _storage = storage ??
-            const FlutterSecureStorage(
-              aOptions: AndroidOptions(),
-              iOptions: IOSOptions(
-                accessibility: KeychainAccessibility.first_unlock_this_device,
-              ),
-            );
+      : _storage = storage ?? SovereignSecureStorage.create();
 
   final FlutterSecureStorage _storage;
 

@@ -17,6 +17,11 @@ native plugin is missing (no silent fixture). CI/debug may still inject
   and return `NATIVE_MISSING` until CI `.github/workflows/mobile-ffi.yml` builds
   `libsovereign_mobile_ffi.a` and the Swift plugin calls the C ABI.
 
+**Secure persistence (TASK-094):** `SecureSealedStore` uses
+`SovereignSecureStorage` — Android Keystore RSA-OAEP + AES-GCM (explicit
+`flutter_secure_storage` v11 options), iOS `first_unlock_this_device`. See
+`_config/secure-storage-migration.md`.
+
 ## Rules
 
 1. All cryptography runs in Rust (`sovereign-crypto`). Dart holds only:

@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Secure storage (TASK-094)
+
+`SovereignSecureStorage` configures `flutter_secure_storage` v11 explicitly:
+Android Keystore RSA-OAEP + AES-GCM (`storageNamespace: chat.sovereign.secure`),
+iOS `first_unlock_this_device`. Used by sealed identity + PIN lockout stores.
+Migration: [`_config/secure-storage-migration.md`](../_config/secure-storage-migration.md).
+CI: `./scripts/check_android_secure_storage.sh`.
+
 ## Cleartext / HTTPS policy (TASK-093)
 
 - Android NSC: `cleartextTrafficPermitted="false"` (main/release); debug allowlists
