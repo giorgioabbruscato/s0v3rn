@@ -1,19 +1,18 @@
 # FEAT-044 / TASK-044 — prove Android APK + iOS --no-codesign Flutter builds.
 # No store signing secrets. Artifacts are unsigned/debug-signed only.
+#
+# DISABLED FOR PRIVATE REPO: push/PR triggers removed so Actions do not run
+# automatically. Re-enable when the project becomes public by restoring:
+#   on:
+#     workflow_dispatch:
+#     push:
+#       paths: [mobile/**, this file, scripts/mobile_device_builds.sh]
+#     pull_request:
+#       paths: [same]
 name: mobile-device-builds
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "mobile/**"
-      - ".github/workflows/mobile-device-builds.yml"
-      - "scripts/mobile_device_builds.sh"
-  pull_request:
-    paths:
-      - "mobile/**"
-      - ".github/workflows/mobile-device-builds.yml"
-      - "scripts/mobile_device_builds.sh"
 
 concurrency:
   group: mobile-device-builds-${{ github.ref }}
