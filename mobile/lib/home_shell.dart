@@ -41,7 +41,8 @@ class _HomeShellState extends State<HomeShell> {
   late final ConversationService _conversations = widget.conversationService ??
       ConversationService(
         store: MemoryConversationStore(),
-        crypto: FixtureMessageCryptoBridge(),
+        // TASK-087: native message seal; fixture fallback only in debug.
+        crypto: MessageCryptoBridge.forApp(),
         transport: FixtureConversationTransport(),
       );
 

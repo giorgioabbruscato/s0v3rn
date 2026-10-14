@@ -1,7 +1,7 @@
 # FEAT-087: Mobile MASVS L2 audit remediation
 
 **ID:** FEAT-087  
-**Status:** Proposed  
+**Status:** In progress  
 **Owners:** mobile / crypto / android / ios / build  
 
 Status values: Proposed | In progress | Done | Deprecated

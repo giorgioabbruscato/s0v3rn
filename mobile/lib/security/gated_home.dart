@@ -52,7 +52,8 @@ class _GatedHomeState extends State<GatedHome> {
           UnlockController(
             integrity: FixtureIntegrityChecker(),
             biometric: FixtureBiometricGate(),
-            ffi: FixtureIdentityFfi(),
+            // TASK-087: native in release; debug may fall back to fixture.
+            ffi: IdentityFfiBridge.forApp(),
           ),
       store: _store,
       publicId: widget.publicId ?? FixtureIdentityFfi.fixturePublicId,

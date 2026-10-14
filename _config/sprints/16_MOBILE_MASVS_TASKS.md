@@ -7,7 +7,7 @@
 
 | FEAT | Scope | Status |
 |------|--------|--------|
-| [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) | Mobile MASVS L2 hardening (M-01–M-18 + Low) | Proposed |
+| [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) | Mobile MASVS L2 hardening (M-01–M-18 + Low) | In progress |
 
 IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
@@ -15,7 +15,7 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 | # | Remediation | Findings | TASK | Priority | Status |
 |---|-------------|----------|------|----------|--------|
-| 1 | Wire Rust FFI crypto; fail closed | M-01, M-02 | [087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) | Critical | Proposed |
+| 1 | Wire Rust FFI crypto; fail closed | M-01, M-02 | [087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) | Critical | **In progress** (Dart fail-closed; native cdylib remaining) |
 | 2 | PIN attempt lockout | M-03 | [088](../tasks/TASK-088-pin-attempt-lockout.md) | High | Proposed |
 | 3 | Release signing upload key | M-04 | [089](../tasks/TASK-089-release-signing-upload-key.md) | High | Proposed |
 | 4 | Certificate pinning | M-05 | [090](../tasks/TASK-090-certificate-pinning.md) | High | Proposed |

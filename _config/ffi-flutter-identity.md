@@ -2,12 +2,13 @@
 
 Documents the Dart ↔ Rust boundary for identity APIs (FEAT-007 / FEAT-051).
 
-**M5 status (FEAT-051):** `mobile/lib/identity/` implements sealed-blob persistence via
+**M5 + TASK-087 status:** `mobile/lib/identity/` implements sealed-blob persistence via
 iOS Keychain / Android Keystore (`flutter_secure_storage` plugin) and an
-`IdentityFfiBridge` surface matching the table below. CI uses `FixtureIdentityFfi`
-+ `MemorySealedStore`. Soft gap: compiled `sovereign-crypto` cdylib / flutter_rust_bridge
-for production AEAD seal/unseal is not linked in the beta APK — replace
-`FixtureIdentityFfi` with the native channel before production unlock claims.
+`IdentityFfiBridge` surface matching the table below. Production entry uses
+`NativeIdentityFfi` / `IdentityFfiBridge.forApp()` — **release fails closed** when the
+native plugin is missing (no silent fixture). CI/debug may still inject
+`FixtureIdentityFfi`. Soft gap remaining: compile/link `sovereign-crypto` cdylib so
+MethodChannel `sovereign.identity` performs real AEAD on device.
 
 ## Rules
 

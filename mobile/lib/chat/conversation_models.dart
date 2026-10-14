@@ -5,6 +5,8 @@ enum ConversationErrorCode {
   offline,
   sessionMissing,
   aeadFailed,
+  /// Release build missing linked sovereign-crypto plugin (TASK-087).
+  nativeMissing,
   sendRejected,
 }
 

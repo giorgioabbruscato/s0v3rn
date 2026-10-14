@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'conversation_models.dart';
@@ -9,7 +10,7 @@ import 'conversation_models.dart';
 ///
 /// Production: MethodChannel / flutter_rust_bridge into `sovereign-crypto`
 /// Double Ratchet / group `seal_message` / `open_message`. Dart never implements
-/// real AEAD — [FixtureMessageCryptoBridge] is CI-only envelope marking.
+/// real AEAD — [FixtureMessageCryptoBridge] is CI/debug-only (TASK-087).
 ///
 /// Example:
 /// ```dart
@@ -17,7 +18,8 @@ import 'conversation_models.dart';
 /// final plain = await crypto.open('c1', sealed);
 /// ```
 ///
-/// Errors: [ConversationErrorCode.sessionMissing], [ConversationErrorCode.aeadFailed].
+/// Errors: [ConversationErrorCode.sessionMissing], [ConversationErrorCode.aeadFailed],
+/// [ConversationErrorCode.nativeMissing] when release builds lack the plugin.
 ///
 /// Security: never log plaintext, keys, or full ciphertext.
 abstract class MessageCryptoBridge {
@@ -26,24 +28,31 @@ abstract class MessageCryptoBridge {
 
   /// Open ciphertext for [conversationId] → plaintext bytes.
   Future<Uint8List> open(String conversationId, Uint8List ciphertext);
+
+  /// App entry wiring (TASK-087): native channel; fixture fallback only in debug.
+  static MessageCryptoBridge forApp() {
+    return NativeMessageCryptoBridge(
+      fallback: kDebugMode ? FixtureMessageCryptoBridge() : null,
+    );
+  }
 }
 
 /// MethodChannel production bridge (`sovereign.message`) per
 /// `_config/ffi-flutter-message.md`.
 ///
-/// Falls back to [fallback] when the native plugin is absent (CI / host without
-/// cdylib). Soft gap: linked NDK/Xcode cdylib on device lab.
+/// When [fallback] is null (release), missing native plugin fails closed —
+/// never silently seals with fixture marker envelopes (TASK-087 / M-01–M-02).
 class NativeMessageCryptoBridge implements MessageCryptoBridge {
   NativeMessageCryptoBridge({
     this.channel = const MethodChannel('sovereign.message'),
-    MessageCryptoBridge? fallback,
-  }) : fallback = fallback ?? FixtureMessageCryptoBridge();
+    this.fallback,
+  });
 
   /// Platform channel name.
   final MethodChannel channel;
 
-  /// Used when [MissingPluginException] (no native lib).
-  final MessageCryptoBridge fallback;
+  /// Debug/test only. Must be null in release builds.
+  final MessageCryptoBridge? fallback;
 
   @override
   Future<Uint8List> seal(String conversationId, Uint8List plaintext) async {
@@ -60,7 +69,13 @@ class NativeMessageCryptoBridge implements MessageCryptoBridge {
       }
       return Uint8List.fromList(out.cast<int>());
     } on MissingPluginException {
-      return fallback.seal(conversationId, plaintext);
+      if (fallback != null) {
+        return fallback!.seal(conversationId, plaintext);
+      }
+      throw ConversationException(
+        ConversationErrorCode.nativeMissing,
+        'Native crypto unavailable',
+      );
     } on PlatformException catch (e) {
       if (e.code == 'SESSION_MISSING') {
         throw ConversationException(
@@ -90,7 +105,13 @@ class NativeMessageCryptoBridge implements MessageCryptoBridge {
       }
       return Uint8List.fromList(out.cast<int>());
     } on MissingPluginException {
-      return fallback.open(conversationId, ciphertext);
+      if (fallback != null) {
+        return fallback!.open(conversationId, ciphertext);
+      }
+      throw ConversationException(
+        ConversationErrorCode.nativeMissing,
+        'Native crypto unavailable',
+      );
     } on PlatformException catch (e) {
       if (e.code == 'SESSION_MISSING') {
         throw ConversationException(

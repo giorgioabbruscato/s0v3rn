@@ -3,7 +3,7 @@
 **ID:** TASK-087  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** Proposed  
+**Status:** In progress  
 **Priority:** Critical  
 **Audit findings:** M-01, M-02  
 **MASVS:** MASVS-CRYPTO-1, MASVS-CRYPTO-2, MASVS-AUTH-2  
@@ -22,11 +22,17 @@ Replace fixture identity and message crypto bridges in production entrypoints wi
 ## Acceptance Criteria
 
 - [ ] Release/profile builds link `sovereign-crypto` (MethodChannel / flutter_rust_bridge) for identity seal/unseal and message seal/open
-- [ ] `FixtureIdentityFfi` / fixture message bridge unreachable in release (assert/fail if native missing)
-- [ ] Fixtures remain only behind `kDebugMode` / test injection
+- [x] `FixtureIdentityFfi` / fixture message bridge unreachable in release (assert/fail if native missing) — Dart fail-closed landed
+- [x] Fixtures remain only behind `kDebugMode` / test injection (`IdentityFfiBridge.forApp` / `MessageCryptoBridge.forApp`)
 - [ ] Device: seal → Keystore persist → kill → wrong PIN fails AEAD; correct PIN restores `public_id`
-- [ ] Release without native lib refuses send; with lib, ciphertext not recoverable as plaintext prefix
+- [x] Release without native lib refuses send (`ConversationErrorCode.nativeMissing` / `NATIVE_MISSING`); with lib, ciphertext not recoverable as plaintext prefix — **native cdylib still soft-gap**
 - [ ] FEAT/TASK-087 docs updated when Done; CHANGELOG cites FEAT-087
+
+## Partial progress (this tick)
+
+- `NativeIdentityFfi` + fail-closed `NativeMessageCryptoBridge` (no silent release fixture)
+- App entrypoints use `*.forApp()`; unit tests in `mobile/test/ffi_fail_closed_test.dart`
+- Remaining: link/package `sovereign-crypto` cdylib for Android/iOS release MethodChannels
 
 ## Scope
 

@@ -28,7 +28,8 @@ class SovereignChatApp extends StatelessWidget {
         controller: UnlockController(
           integrity: HostIntegrityChecker(),
           biometric: HostBiometricGate(),
-          ffi: FixtureIdentityFfi(),
+          // TASK-087: native FFI; fixture fallback only in debug.
+          ffi: IdentityFfiBridge.forApp(),
         ),
         useSecureStore: true,
       ),
