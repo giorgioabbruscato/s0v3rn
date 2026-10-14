@@ -273,9 +273,10 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.16: OpenAPI inventory → [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) **Done**
 - [x] `server/openapi.yaml` + Axum drift gate; Phase-4 `by-swarm` reconciliation; FEAT-078 **Done**
 
-### Roadmap Task 13.0: Mobile MASVS L2 → [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) **Promoted**
+### Roadmap Task 13.0: Mobile MASVS L2 → [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) **In progress**
 - [x] FEAT-087 + TASK-087…103 promoted (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
-- [ ] Implement Critical/High first: TASK-087 (FFI fail-closed), then 088…091
+- [x] TASK-087 Done — Android `sovereign-mobile-ffi` jniLibs + MethodChannels; iOS Xcode soft-gap + `mobile-ffi.yml`
+- [ ] Implement High next: TASK-088…091
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) (Critical FFI / fail-closed).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-088](../tasks/TASK-088-pin-attempt-lockout.md) (PIN attempt lockout).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).

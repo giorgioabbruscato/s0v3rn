@@ -5,6 +5,7 @@ members = [
     "crates/sovereign-network",
     "crates/sovereign-protocol",
     "crates/sovereign-storage",
+    "crates/sovereign-mobile-ffi",
     "server",
     "desktop",
     "desktop/src-tauri",

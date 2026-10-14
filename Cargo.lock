@@ -4358,6 +4358,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "sovereign-mobile-ffi"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "hkdf",
+ "jni",
+ "rand 0.8.8",
+ "sha2",
+ "sovereign-crypto",
+ "zeroize",
+]
+
+[[package]]
 name = "sovereign-network"
 version = "0.1.0"
 dependencies = [

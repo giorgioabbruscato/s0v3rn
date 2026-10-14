@@ -15,8 +15,8 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 | # | Remediation | Findings | TASK | Priority | Status |
 |---|-------------|----------|------|----------|--------|
-| 1 | Wire Rust FFI crypto; fail closed | M-01, M-02 | [087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) | Critical | **In progress** (Dart fail-closed; native cdylib remaining) |
-| 2 | PIN attempt lockout | M-03 | [088](../tasks/TASK-088-pin-attempt-lockout.md) | High | Proposed |
+| 1 | Wire Rust FFI crypto; fail closed | M-01, M-02 | [087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) | Critical | **Done** (Android cdylib packaged; iOS Xcode soft-gap + CI) |
+| 2 | PIN attempt lockout | M-03 | [088](../tasks/TASK-088-pin-attempt-lockout.md) | High | **In progress** |
 | 3 | Release signing upload key | M-04 | [089](../tasks/TASK-089-release-signing-upload-key.md) | High | Proposed |
 | 4 | Certificate pinning | M-05 | [090](../tasks/TASK-090-certificate-pinning.md) | High | Proposed |
 | 5 | Android `allowBackup=false` | M-06 | [091](../tasks/TASK-091-android-allow-backup-false.md) | High | Proposed |
@@ -53,6 +53,6 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 ## Next implement
 
-1. **TASK-087** (Critical FFI fail-closed) first — blocks credible E2EE claims for other mobile TASKs.
-2. Then TASK-088…091 (High), then Medium/Low.
+1. **TASK-088** (PIN attempt lockout) next — High after FFI Done.
+2. Then TASK-089…091 (High), then Medium/Low.
 3. Human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) remain out of agent scope. TASK-089 store upload key material stays human-owned for secrets.

@@ -7,8 +7,15 @@ iOS Keychain / Android Keystore (`flutter_secure_storage` plugin) and an
 `IdentityFfiBridge` surface matching the table below. Production entry uses
 `NativeIdentityFfi` / `IdentityFfiBridge.forApp()` — **release fails closed** when the
 native plugin is missing (no silent fixture). CI/debug may still inject
-`FixtureIdentityFfi`. Soft gap remaining: compile/link `sovereign-crypto` cdylib so
-MethodChannel `sovereign.identity` performs real AEAD on device.
+`FixtureIdentityFfi`.
+
+**Native link (TASK-087 Done with soft gap):**
+- **Android:** MethodChannel `sovereign.identity` → Kotlin `SovereignCryptoPlugin` →
+  `libsovereign_mobile_ffi.so` (JNI) → `sovereign-crypto` AEAD. Rebuild with
+  `./scripts/build_mobile_ffi.sh --android` (NDK + cargo-ndk).
+- **iOS soft gap:** full Xcode required; this host/CLT cannot link. Channels register
+  and return `NATIVE_MISSING` until CI `.github/workflows/mobile-ffi.yml` builds
+  `libsovereign_mobile_ffi.a` and the Swift plugin calls the C ABI.
 
 ## Rules
 

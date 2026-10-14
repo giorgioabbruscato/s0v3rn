@@ -11,7 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
-- FEAT-087 TASK-087 In progress: release fail-closed identity/message MethodChannel bridges (no silent fixture); native `sovereign-crypto` cdylib link still open
+- FEAT-087 TASK-087 Done: `sovereign-mobile-ffi` cdylib + Android JNI MethodChannels (`sovereign.identity` / `sovereign.message`); jniLibs packaged; release fail-closed; iOS Xcode staticlib soft-gap + `mobile-ffi.yml` CI path
 - FEAT-078 TASK-086 Done: REST OpenAPI inventory (`server/openapi.yaml`), Axum drift gate (`scripts/check_openapi_routes.py`), Phase-4 `by-swarm` path reconciliation; GraphQL/webhooks/`sovereign-api` crate explicitly absent (API9)
 - FEAT-079 TASK-110 Done: `.env.example` with `SOVEREIGN_*` placeholders; deployment/quickstart/README aligned (no stale `NODE_PRIVATE_KEY` / Grafana defaults); lab Compose banners unchanged (Secrets P1 docs)
 - FEAT-079 TASK-109 Done: Art. 33/34 breach appendix (72h), prekey/OPK/swarm/rate_limit retention GC, sub-processor/DPA checklist before live push/hosted beta (PRIV-006–008); counsel [#8] remains human

@@ -77,6 +77,12 @@ class NativeMessageCryptoBridge implements MessageCryptoBridge {
         'Native crypto unavailable',
       );
     } on PlatformException catch (e) {
+      if (e.code == 'NATIVE_MISSING') {
+        throw ConversationException(
+          ConversationErrorCode.nativeMissing,
+          'Native crypto unavailable',
+        );
+      }
       if (e.code == 'SESSION_MISSING') {
         throw ConversationException(
           ConversationErrorCode.sessionMissing,
@@ -113,6 +119,12 @@ class NativeMessageCryptoBridge implements MessageCryptoBridge {
         'Native crypto unavailable',
       );
     } on PlatformException catch (e) {
+      if (e.code == 'NATIVE_MISSING') {
+        throw ConversationException(
+          ConversationErrorCode.nativeMissing,
+          'Native crypto unavailable',
+        );
+      }
       if (e.code == 'SESSION_MISSING') {
         throw ConversationException(
           ConversationErrorCode.sessionMissing,

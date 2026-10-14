@@ -1,0 +1,23 @@
+[package]
+name = "sovereign-mobile-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "C ABI + MethodChannel FFI surface for mobile sovereign-crypto (TASK-087)"
+repository.workspace = true
+
+[lib]
+name = "sovereign_mobile_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+aes-gcm = { workspace = true }
+hkdf = { workspace = true }
+rand = { workspace = true }
+sha2 = { workspace = true }
+sovereign-crypto = { path = "../sovereign-crypto" }
+zeroize = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"

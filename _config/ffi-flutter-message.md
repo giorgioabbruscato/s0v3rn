@@ -4,9 +4,11 @@ Documents the Dart ↔ Rust boundary for Double Ratchet / group seal and file
 encryption (FEAT-070 / FEAT-024 / FEAT-030 / FEAT-031 / FEAT-074). Complements
 `_config/ffi-flutter-identity.md`.
 
-**Status:** In-repo contract + Rust wire helpers Done. Native mobile cdylib /
-device MethodChannel link remains a soft gap until NDK/Xcode ship a linked
-plugin (CI keeps `FixtureMessageCryptoBridge` / `FixtureMediaPickerBridge`).
+**Status:** In-repo contract + Rust wire helpers Done. **Android** MethodChannel
+`sovereign.message` is wired to `libsovereign_mobile_ffi.so` (process-local
+HKDF+AES-GCM per conversation until Double Ratchet/X3DH session establish).
+**iOS** soft gap: Xcode CI builds staticlib (`mobile-ffi.yml`); plugin returns
+`NATIVE_MISSING` until linked. Debug/CI may inject `FixtureMessageCryptoBridge`.
 
 ## Rules
 
@@ -33,15 +35,16 @@ Prefer short-lived Rust-owned session handles over exporting chain keys.
 
 - `MessageCryptoBridge` — production: MethodChannel `sovereign.message`
 - `FixtureMessageCryptoBridge` — CI only (legacy `SMSG` marker; not AEAD)
-- `NativeMessageCryptoBridge` — channel invoke; falls back to fixture when
-  channel missing (host without cdylib)
+- `NativeMessageCryptoBridge` — channel invoke; fixture fallback **debug only**;
+  release fails closed (`NATIVE_MISSING`)
 - `MediaPickerBridge` / `NativeMediaPickerBridge` — same pattern for FEAT-031
 
 ## Soft gaps
 
 | Gap | Tracker / residual |
 |-----|-------------------|
-| Linked `sovereign-crypto` cdylib in mobile APK/IPA | Device / CI NDK+Xcode job |
+| iOS staticlib link + Swift C ABI (Android Done) | `mobile-ffi.yml` macos-14 + Xcode |
+| Double Ratchet session establish on mobile | Soft gap — local AEAD map until X3DH |
 | Live X3DH before `session_establish` on clients | Prekey fetch vs home node |
 | Gallery pick + OS permissions | Device lab |
 

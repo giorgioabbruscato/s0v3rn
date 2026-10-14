@@ -19,7 +19,7 @@ Edge cases: debug/test flavors may keep fixtures and localhost cleartext; releas
 ## Architecture
 
 - Flutter `mobile/` UI and platform configs (Android/iOS)
-- Rust `sovereign-crypto` linked via MethodChannel / flutter_rust_bridge (no Dart crypto)
+- Rust `sovereign-crypto` linked via crate `sovereign-mobile-ffi` (cdylib/staticlib + MethodChannel; no Dart crypto)
 - Existing specs: `_config/ffi-flutter-identity.md`, `_config/crypto-security.md`, FEAT-047 (SQLCipher), FEAT-060 (biometric/integrity), FEAT-077 (node config)
 
 ## Public APIs / UI Surfaces
