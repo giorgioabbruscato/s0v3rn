@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-078 TASK-080 Done: message BOLA — store binds `owner_id`; retrieve filters by capability owner; delete requires Phase-4 `deletion_signature` (SC-CRIT-001)
 - FEAT-078 TASK-079 Done: recovery vault stores SHA-256 guardian hash; retrieve requires `X-Sovereign-Guardian-Token` (constant-time); duplicate vault_id → 409; short ids server-minted (SC-CRIT-003)
 - FEAT-078 TASK-078 Done: Ed25519 capability auth middleware on `/api/v1/*` + `/federation/v1/*` (headers + nonce replay); swarm rotate bound to capability id; non-lab fail-closed without `capability_auth.require` (API2 / SC-HIGH-001)
 - FEAT-078/079 security-audit remediation specs promoted (`_config/sprints/15_SECURITY_AUDIT_TASKS.md`); TASK-104 Done: non-lab refuses sample SQLCipher keys (`SOVEREIGN_LAB` / `node.lab`), `.env` gitignore, lab-only Compose/smoke labels (SC-HIGH-003)

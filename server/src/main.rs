@@ -159,7 +159,13 @@ mod tests {
 
     #[tokio::test]
     async fn health_and_message_round_trip() {
-        let (app, _) = test_app();
+        use server::api::capability_auth::{
+            sign_capability, unix_now, HDR_CAPABILITY_ID, HDR_NONCE, HDR_SIGNATURE, HDR_TIMESTAMP,
+        };
+        use sovereign_crypto::Identity;
+
+        let (app, _) = test_app_auth_required();
+        let identity = Identity::generate().unwrap();
         let res = app
             .clone()
             .oneshot(
@@ -176,8 +182,19 @@ mod tests {
             "message_id": "m1",
             "swarm_id": "s1",
             "ciphertext_hex": hex::encode(b"cipher"),
+            "owner_public_id": identity.public_id(),
             "ttl_secs": 60
-        });
+        })
+        .to_string();
+        let ts = unix_now().to_string();
+        let sig = sign_capability(
+            &identity,
+            "POST",
+            "/api/v1/messages",
+            body.as_bytes(),
+            &ts,
+            "n-msg-store",
+        );
         let res = app
             .clone()
             .oneshot(
@@ -185,18 +202,29 @@ mod tests {
                     .method("POST")
                     .uri("/api/v1/messages")
                     .header("content-type", "application/json")
-                    .body(Body::from(body.to_string()))
+                    .header(HDR_CAPABILITY_ID.as_str(), identity.public_id())
+                    .header(HDR_TIMESTAMP.as_str(), &ts)
+                    .header(HDR_NONCE.as_str(), "n-msg-store")
+                    .header(HDR_SIGNATURE.as_str(), sig)
+                    .body(Body::from(body))
                     .unwrap(),
             )
             .await
             .unwrap();
         assert_eq!(res.status(), StatusCode::CREATED);
 
+        let path = "/api/v1/messages/by-swarm/s1";
+        let ts = unix_now().to_string();
+        let sig = sign_capability(&identity, "GET", path, b"", &ts, "n-msg-get");
         let res = app
             .clone()
             .oneshot(
                 Request::builder()
-                    .uri("/api/v1/messages/by-swarm/s1")
+                    .uri(path)
+                    .header(HDR_CAPABILITY_ID.as_str(), identity.public_id())
+                    .header(HDR_TIMESTAMP.as_str(), &ts)
+                    .header(HDR_NONCE.as_str(), "n-msg-get")
+                    .header(HDR_SIGNATURE.as_str(), sig)
                     .body(Body::empty())
                     .unwrap(),
             )

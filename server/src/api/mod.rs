@@ -3,7 +3,7 @@
 pub mod capability_auth;
 mod federation;
 mod health;
-mod messages;
+pub mod messages;
 mod prekeys;
 mod push;
 mod recovery;

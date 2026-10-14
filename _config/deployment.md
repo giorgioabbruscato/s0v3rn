@@ -78,6 +78,13 @@ curl https://your-server:8443/health
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
+### Message object authorization (TASK-080 / SC-CRIT-001)
+
+- Store requires capability proof and `owner_public_id` matching the caller; persists `owner_id`.
+- `GET /api/v1/messages/by-swarm/{swarm_id}` returns only that owner's rows (foreign → `404`, no ciphertext).
+- `DELETE /api/v1/messages/{message_id}` JSON `{ "deletion_signature": "<hex>" }` over `DELETE|{message_id}` by owner key.
+- Retrieve/delete always require a verified capability bound to `owner_id`. Lab `require=false` may omit the envelope on store only (owner_public_id still required).
+
 ### Recovery vault guardian auth (TASK-079 / SC-CRIT-003)
 
 - Create: `POST /api/v1/recovery/vault` with `guardian_token` (≥16 chars); server stores SHA-256 only.

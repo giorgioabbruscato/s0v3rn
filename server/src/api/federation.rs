@@ -81,7 +81,13 @@ async fn relay(
     );
     state
         .db
-        .store_message(&mid, &format!("fed:{}", body.home_server), &ct, 3600)
+        .store_message(
+            &mid,
+            &format!("fed:{}", body.home_server),
+            &ct,
+            3600,
+            "federation-relay",
+        )
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
     Ok(Json(json!({ "relayed": true, "message_id": mid })))
 }

@@ -178,7 +178,8 @@ pub struct VerifiedCapability {
     pub public_id: String,
 }
 
-fn header_str<'a>(
+/// Read a header as UTF-8 (used by message BOLA when middleware is lab-off).
+pub fn header_str<'a>(
     headers: &'a axum::http::HeaderMap,
     name: &HeaderName,
 ) -> Option<&'a str> {

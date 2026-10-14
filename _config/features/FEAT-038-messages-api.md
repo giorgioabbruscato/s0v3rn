@@ -10,7 +10,7 @@ Message store/retrieve/delete REST API. Sprint 6 Task 6.3.
 
 ## Behavior
 
-POST /api/v1/messages; GET by-swarm; DELETE by id.
+POST `/api/v1/messages` with `owner_public_id`; GET by-swarm filtered to caller owner; DELETE with Phase-4 `deletion_signature`. Hardened in TASK-080 (SC-CRIT-001).
 
 ## Architecture
 
@@ -22,7 +22,7 @@ See `server/src/api/messages.rs`.
 
 ## Security and Privacy
 
-Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher soft-gap: portable bundled SQLite + app-level seal). No PII logs.
+Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher). Swarm/message id secrecy is not ACL — capability + owner bind + deletion signature (TASK-080). No PII logs.
 
 ## Configuration, Limits, and TTLs
 

@@ -10,7 +10,7 @@ Recovery vault API with 24h TTL. Sprint 6 Task 6.6.
 
 ## Behavior
 
-POST/GET vault; guardian token; single retrieve delete.
+POST/GET vault; guardian token (≥16 chars) hashed at rest (SHA-256); single retrieve delete. Retrieve requires `X-Sovereign-Guardian-Token`. Duplicate `vault_id` → `409`. Weak client ids are server-minted (128-bit hex). Hardened in TASK-079 (SC-CRIT-003).
 
 ## Architecture
 
@@ -22,7 +22,7 @@ See `server/src/api/recovery.rs`.
 
 ## Security and Privacy
 
-Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher soft-gap: portable bundled SQLite + app-level seal). No PII logs.
+Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher). Guardian token never stored plaintext; constant-time verify on GET. No PII/token logs.
 
 ## Configuration, Limits, and TTLs
 

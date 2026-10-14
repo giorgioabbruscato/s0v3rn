@@ -176,7 +176,8 @@ impl Db {
               swarm_id TEXT NOT NULL,
               ciphertext BLOB NOT NULL,
               expires_at INTEGER NOT NULL,
-              delivered INTEGER NOT NULL DEFAULT 0
+              delivered INTEGER NOT NULL DEFAULT 0,
+              owner_id TEXT NOT NULL DEFAULT ''
             );
             CREATE TABLE IF NOT EXISTS prekeys (
               sovereign_id TEXT PRIMARY KEY,
@@ -248,6 +249,25 @@ impl Db {
             }
             conn.execute("INSERT INTO schema_migrations(version) VALUES (3)", [])?;
         }
+        // v4: owner_id on messages for BOLA (TASK-080 / SC-CRIT-001).
+        if ver < 4 {
+            let mut has_owner = false;
+            let mut stmt = conn.prepare("PRAGMA table_info(messages)")?;
+            let rows = stmt.query_map([], |r| r.get::<_, String>(1))?;
+            for row in rows {
+                if row? == "owner_id" {
+                    has_owner = true;
+                    break;
+                }
+            }
+            if !has_owner {
+                conn.execute(
+                    "ALTER TABLE messages ADD COLUMN owner_id TEXT NOT NULL DEFAULT ''",
+                    [],
+                )?;
+            }
+            conn.execute("INSERT INTO schema_migrations(version) VALUES (4)", [])?;
+        }
         Ok(())
     }
 
@@ -280,13 +300,16 @@ impl Db {
             .map_err(|_| DbError::Crypto)
     }
 
-    /// Store encrypted message blob.
+    /// Store encrypted message blob with optional owner binding (TASK-080).
+    ///
+    /// `owner_id` is the storer's `Sov_…` public id (empty only for lab unscoped rows).
     pub fn store_message(
         &self,
         message_id: &str,
         swarm_id: &str,
         ciphertext: &[u8],
         ttl_secs: i64,
+        owner_id: &str,
     ) -> Result<(), DbError> {
         if message_id.is_empty() || swarm_id.is_empty() || ciphertext.is_empty() {
             return Err(DbError::Invalid);
@@ -294,14 +317,37 @@ impl Db {
         let expires = Self::now() + ttl_secs;
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
         conn.execute(
-            "INSERT OR REPLACE INTO messages(message_id, swarm_id, ciphertext, expires_at, delivered)
-             VALUES (?1,?2,?3,?4,0)",
-            params![message_id, swarm_id, ciphertext, expires],
+            "INSERT OR REPLACE INTO messages(message_id, swarm_id, ciphertext, expires_at, delivered, owner_id)
+             VALUES (?1,?2,?3,?4,0,?5)",
+            params![message_id, swarm_id, ciphertext, expires, owner_id],
         )?;
         Ok(())
     }
 
-    /// Retrieve undelivered non-expired messages for swarm.
+    /// Retrieve undelivered non-expired messages for swarm owned by `owner_id`.
+    pub fn get_messages_for_owner(
+        &self,
+        swarm_id: &str,
+        owner_id: &str,
+        limit: i64,
+    ) -> Result<Vec<(String, Vec<u8>)>, DbError> {
+        let now = Self::now();
+        let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
+        let mut stmt = conn.prepare(
+            "SELECT message_id, ciphertext FROM messages
+             WHERE swarm_id=?1 AND owner_id=?2 AND delivered=0 AND expires_at>?3
+             ORDER BY expires_at ASC LIMIT ?4",
+        )?;
+        let rows = stmt
+            .query_map(params![swarm_id, owner_id, now, limit], |r| {
+                Ok((r.get::<_, String>(0)?, r.get::<_, Vec<u8>>(1)?))
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
+    /// Lab-only unscoped retrieve (empty `owner_id` rows + all owners). Prefer
+    /// [`Self::get_messages_for_owner`] when capability auth is required.
     pub fn get_messages(&self, swarm_id: &str, limit: i64) -> Result<Vec<(String, Vec<u8>)>, DbError> {
         let now = Self::now();
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
@@ -316,6 +362,17 @@ impl Db {
             })?
             .collect::<Result<Vec<_>, _>>()?;
         Ok(rows)
+    }
+
+    /// Return `(swarm_id, owner_id)` for a message.
+    pub fn message_meta(&self, message_id: &str) -> Result<(String, String), DbError> {
+        let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
+        conn.query_row(
+            "SELECT swarm_id, owner_id FROM messages WHERE message_id=?1",
+            params![message_id],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .map_err(|_| DbError::NotFound)
     }
 
     /// Delete message immediately.
@@ -556,27 +613,65 @@ fn verify_key(conn: &Connection) -> Result<(), DbError> {
 fn copy_softgap_tables(plain: &Connection, enc: &Db) -> Result<(), DbError> {
     let dest = enc.conn.lock().map_err(|_| DbError::Lock)?;
 
-    // messages
+    // messages (legacy rows without owner_id keep empty owner — unretriable)
     {
-        let mut stmt = plain.prepare(
-            "SELECT message_id, swarm_id, ciphertext, expires_at, delivered FROM messages",
-        )?;
-        let rows = stmt.query_map([], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, Vec<u8>>(2)?,
-                r.get::<_, i64>(3)?,
-                r.get::<_, i64>(4)?,
-            ))
-        })?;
-        for row in rows {
-            let (id, swarm, ct, exp, del) = row?;
-            dest.execute(
-                "INSERT OR REPLACE INTO messages(message_id, swarm_id, ciphertext, expires_at, delivered)
-                 VALUES (?1,?2,?3,?4,?5)",
-                params![id, swarm, ct, exp, del],
+        let mut has_owner = false;
+        {
+            let mut info = plain.prepare("PRAGMA table_info(messages)")?;
+            let cols = info.query_map([], |r| r.get::<_, String>(1))?;
+            for col in cols {
+                if col? == "owner_id" {
+                    has_owner = true;
+                    break;
+                }
+            }
+        }
+        if has_owner {
+            let mut stmt = plain.prepare(
+                "SELECT message_id, swarm_id, ciphertext, expires_at, delivered, owner_id
+                 FROM messages",
             )?;
+            let rows = stmt.query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, Vec<u8>>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, i64>(4)?,
+                    r.get::<_, String>(5)?,
+                ))
+            })?;
+            for row in rows {
+                let (id, swarm, ct, exp, del, owner) = row?;
+                dest.execute(
+                    "INSERT OR REPLACE INTO messages(
+                       message_id, swarm_id, ciphertext, expires_at, delivered, owner_id)
+                     VALUES (?1,?2,?3,?4,?5,?6)",
+                    params![id, swarm, ct, exp, del, owner],
+                )?;
+            }
+        } else {
+            let mut stmt = plain.prepare(
+                "SELECT message_id, swarm_id, ciphertext, expires_at, delivered FROM messages",
+            )?;
+            let rows = stmt.query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, Vec<u8>>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, i64>(4)?,
+                ))
+            })?;
+            for row in rows {
+                let (id, swarm, ct, exp, del) = row?;
+                dest.execute(
+                    "INSERT OR REPLACE INTO messages(
+                       message_id, swarm_id, ciphertext, expires_at, delivered, owner_id)
+                     VALUES (?1,?2,?3,?4,?5,'')",
+                    params![id, swarm, ct, exp, del],
+                )?;
+            }
         }
     }
 
@@ -674,9 +769,17 @@ mod tests {
     fn message_prekey_vault_flow() {
         let key = [7u8; 32];
         let db = Db::open_memory(key).unwrap();
-        db.store_message("m1", "swarm-a", b"cipher", 60).unwrap();
-        let got = db.get_messages("swarm-a", 10).unwrap();
+        db.store_message("m1", "swarm-a", b"cipher", 60, "Sov_owner")
+            .unwrap();
+        let got = db
+            .get_messages_for_owner("swarm-a", "Sov_owner", 10)
+            .unwrap();
         assert_eq!(got.len(), 1);
+        assert!(db
+            .get_messages_for_owner("swarm-a", "Sov_other", 10)
+            .unwrap()
+            .is_empty());
+        assert_eq!(db.message_meta("m1").unwrap().1, "Sov_owner");
         db.ack_message("m1").unwrap();
         db.delete_message("m1").unwrap();
         assert!(db.delete_message("m1").is_err());
@@ -719,10 +822,13 @@ mod tests {
         let key = [3u8; 32];
         {
             let db = Db::open(&dir, key).unwrap();
-            db.store_message("m1", "s", b"ct", 120).unwrap();
+            db.store_message("m1", "s", b"ct", 120, "Sov_a").unwrap();
         }
         let db2 = Db::open(&dir, key).unwrap();
-        assert_eq!(db2.get_messages("s", 10).unwrap().len(), 1);
+        assert_eq!(
+            db2.get_messages_for_owner("s", "Sov_a", 10).unwrap().len(),
+            1
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -735,7 +841,7 @@ mod tests {
         let bad = [2u8; 32];
         {
             let db = Db::open(&dir, good).unwrap();
-            db.store_message("m1", "s", b"ct", 120).unwrap();
+            db.store_message("m1", "s", b"ct", 120, "Sov_a").unwrap();
         }
         let err = match Db::open(&dir, bad) {
             Err(e) => e,
@@ -807,9 +913,12 @@ mod tests {
 
         let key = [9u8; 32];
         let db = Db::migrate_from_plaintext(&plain_path, &enc_dir, key).unwrap();
-        let msgs = db.get_messages("swarm", 10).unwrap();
-        assert_eq!(msgs.len(), 1);
-        assert_eq!(msgs[0].0, "m1");
+        // Legacy soft-gap rows have empty owner_id — not listable by a real owner.
+        let msgs = db
+            .get_messages_for_owner("swarm", "Sov_anyone", 10)
+            .unwrap();
+        assert!(msgs.is_empty());
+        assert_eq!(db.get_messages("swarm", 10).unwrap().len(), 1);
         let (nodes, epoch) = db.get_swarm("Sov_a").unwrap();
         assert_eq!(nodes, "[\"n1\"]");
         assert_eq!(epoch, 1);

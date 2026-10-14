@@ -70,7 +70,7 @@ impl NodeService for NodeSvc {
         let id = format!("onion-{}", hex::encode(&pkt.packet[..8.min(pkt.packet.len())]));
         self.state
             .db
-            .store_message(&id, "onion-route", &pkt.packet, 3600)
+            .store_message(&id, "onion-route", &pkt.packet, 3600, "grpc-onion")
             .map_err(|e| Status::internal(e.to_string()))?;
         Ok(Response::new(RouteResponse {
             accepted: true,
