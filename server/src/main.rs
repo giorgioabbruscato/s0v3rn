@@ -264,7 +264,7 @@ mod tests {
         let vault = serde_json::json!({
             "vault_id":"v1",
             "fragment_hex": hex::encode(b"share"),
-            "guardian_token":"tok"
+            "guardian_token":"guardian-token-16b"
         });
         let res = app
             .clone()
