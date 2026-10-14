@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../network/spki_pinning.dart';
@@ -89,9 +90,14 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
     );
     if (cfg == null) {
       setState(() {
-        _error = _url.text.trim().startsWith('http://')
-            ? 'Insecure HTTP — confirm for local/dev only'
-            : 'Invalid node URL';
+        final raw = _url.text.trim();
+        if (raw.startsWith('http://')) {
+          _error = kReleaseMode
+              ? 'Release builds require https:// (cleartext disabled)'
+              : 'Cleartext HTTP only for localhost / 10.0.2.2 in debug';
+        } else {
+          _error = 'Invalid node URL';
+        }
         _busy = false;
       });
       return;
@@ -162,13 +168,19 @@ class _NodeSettingsScreenState extends State<NodeSettingsScreen> {
               helperText: 'Rotation standby — must differ from primary',
             ),
           ),
-          CheckboxListTile(
-            key: const Key('node-ack-http'),
-            value: _ackHttp,
-            onChanged: (v) => setState(() => _ackHttp = v ?? false),
-            title: const Text('I understand cleartext HTTP is for local/dev only'),
-            controlAffinity: ListTileControlAffinity.leading,
-          ),
+          if (!kReleaseMode)
+            CheckboxListTile(
+              key: const Key('node-ack-http'),
+              value: _ackHttp,
+              onChanged: (v) => setState(() => _ackHttp = v ?? false),
+              title: const Text(
+                'Debug lab: I will only use cleartext on localhost / emulator',
+              ),
+              subtitle: const Text(
+                'Remote http:// is always rejected; release requires https://',
+              ),
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
           if (_error != null)
             Text(
               _error!,

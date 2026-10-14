@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TASK-093 / MASVS-NETWORK-1: deny cleartext by default (release + main).
+     Debug overlays localhost allowlist in src/debug/res/xml/. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

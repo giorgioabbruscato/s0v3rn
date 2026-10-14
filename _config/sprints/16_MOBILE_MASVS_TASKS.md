@@ -26,8 +26,8 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 | # | Remediation | Findings | TASK | Priority | Status |
 |---|-------------|----------|------|----------|--------|
 | 6 | Screenshot / app-switcher protection | M-07 | [092](../tasks/TASK-092-screenshot-app-switcher-protection.md) | Medium | **Done** |
-| 7 | NSC cleartext deny + HTTPS-only release | M-08, M-18 | [093](../tasks/TASK-093-nsc-cleartext-https-only-release.md) | Medium | **In progress** |
-| 8 | Android secure storage options | M-09 | [094](../tasks/TASK-094-android-secure-storage-options.md) | Medium | Proposed |
+| 7 | NSC cleartext deny + HTTPS-only release | M-08, M-18 | [093](../tasks/TASK-093-nsc-cleartext-https-only-release.md) | Medium | **Done** |
+| 8 | Android secure storage options | M-09 | [094](../tasks/TASK-094-android-secure-storage-options.md) | Medium | **In progress** |
 | 9 | Wire `local_auth` biometric | M-10 | [095](../tasks/TASK-095-wire-local-auth-biometric.md) | Medium | Proposed |
 | 10 | Sensitive clipboard hardening | M-11 | [096](../tasks/TASK-096-sensitive-clipboard-hardening.md) | Medium | Proposed |
 | 11 | Sealed conversation persistence | M-12 | [097](../tasks/TASK-097-sealed-conversation-persistence.md) | Medium | Proposed |
@@ -53,6 +53,6 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 ## Next implement
 
-1. **TASK-093** (NSC cleartext deny + HTTPS-only release) next — Medium.
-2. Then Medium/Low (TASK-094…).
+1. **TASK-094** (Android secure storage options) next — Medium.
+2. Then Medium/Low (TASK-095…).
 3. Human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); TASK-089 upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

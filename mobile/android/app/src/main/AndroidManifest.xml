@@ -10,7 +10,8 @@
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules">
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules,android:networkSecurityConfig">
         <activity
             android:name=".MainActivity"
             android:exported="true"

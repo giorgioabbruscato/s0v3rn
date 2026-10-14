@@ -3,7 +3,7 @@
 **ID:** TASK-093  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Medium  
 **Audit findings:** M-08, M-18  
 **MASVS:** MASVS-NETWORK-1  
@@ -21,11 +21,11 @@ No `network_security_config.xml`; Dart `NodeConfig` can accept `http://evil.exam
 
 ## Acceptance Criteria
 
-- [ ] Ship NSC with `cleartextTrafficPermitted="false"`; localhost allowlist only for debug flavors
-- [ ] Release build rejects all `http://` node URLs (tests updated)
-- [ ] Debug flavor: localhost cleartext still works for lab
-- [ ] Release cannot open `http://evil.example`
-- [ ] CHANGELOG / FEAT-087 when Done
+- [x] Ship NSC with `cleartextTrafficPermitted="false"`; localhost allowlist only for debug flavors
+- [x] Release build rejects all `http://` node URLs (tests updated)
+- [x] Debug flavor: localhost cleartext still works for lab
+- [x] Release cannot open `http://evil.example`
+- [x] CHANGELOG / FEAT-087 when Done
 
 ## Scope
 
@@ -38,19 +38,23 @@ No `network_security_config.xml`; Dart `NodeConfig` can accept `http://evil.exam
 
 ## Files and Crates
 
-- `mobile/android/app/src/main/res/xml/network_security_config.xml` (new)
+- `mobile/android/app/src/main/res/xml/network_security_config.xml`
+- `mobile/android/app/src/debug/res/xml/network_security_config.xml` (localhost allowlist)
 - `AndroidManifest.xml` NSC reference
 - `mobile/lib/settings/node_config.dart`, `node_settings_screen.dart`
+- `scripts/check_android_nsc_cleartext.sh`
 
 ## Implementation Notes
 
-1. Update tests that currently expect evil.example HTTP under ack for release path.
-2. Keep self-host lab workflow on debug/localhost.
+1. Release (`isRelease` / `kReleaseMode`): reject every `http://` URL.
+2. Debug Dart: only `127.0.0.1` / `localhost` / `::1` / `10.0.2.2`; ack does not unlock remotes.
+3. Profile NSC matches main (no cleartext).
 
 ## Test Plan
 
-- Unit: release parser rejects HTTP; debug localhost OK
-- Emulator: cleartext to remote host fails at platform or app layer
+- [x] Unit: release parser rejects HTTP; debug localhost OK; evil+ack rejected
+- [x] `./scripts/check_android_nsc_cleartext.sh`
+- [ ] Emulator: cleartext to remote host fails (device lab residual)
 
 ## Documentation Updates
 
@@ -58,8 +62,8 @@ No `network_security_config.xml`; Dart `NodeConfig` can accept `http://evil.exam
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

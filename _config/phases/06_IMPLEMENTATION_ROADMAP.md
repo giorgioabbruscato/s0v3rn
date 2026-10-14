@@ -281,7 +281,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-090 Done — SPKI primary+backup pinning for HTTPS node clients; rotation runbook
 - [x] TASK-091 Done — `allowBackup=false` + data extraction / backup exclusion rules + CI assert
 - [x] TASK-092 Done — FLAG_SECURE + iOS/Flutter privacy covers; Xcode device lab soft gap
-- [ ] Implement Medium next: TASK-093…
+- [x] TASK-093 Done — NSC cleartext deny; release HTTPS-only NodeConfig; debug localhost only
+- [ ] Implement Medium next: TASK-094…
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-093](../tasks/TASK-093-nsc-cleartext-https-only-release.md) (NSC cleartext / HTTPS-only).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-094](../tasks/TASK-094-android-secure-storage-options.md) (secure storage options).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

@@ -17,7 +17,9 @@ Happy path: operator deploys node per existing self-host quickstart; users open 
 Edge cases:
 
 - Invalid URL / health fail → refuse save or save with warning; do not send credentials to random hosts without confirm.
-- Cleartext HTTP → warn; allow only for local/dev with explicit ack.
+- Cleartext HTTP → **release rejects all `http://`** (TASK-093); debug allows
+  localhost / `10.0.2.2` only (ack cannot enable remote cleartext). Android NSC
+  denies cleartext by default; debug NSC allowlists loopback.
 - Switching nodes mid-session → document session/prekey implications; require confirm.
 - No enterprise SSO, user directory, or admin message viewer in this FEAT.
 
@@ -41,7 +43,7 @@ Dependencies: FEAT-036, FEAT-052/065 packs, FEAT-070, FEAT-076.
 
 - Operators process opaque ciphertext only — UI must not imply admin plaintext access
 - No PII collected for “company account”
-- Warn on insecure transport
+- Warn / refuse insecure transport (TASK-093 NSC + release HTTPS-only)
 
 ## Configuration, Limits, and TTLs
 

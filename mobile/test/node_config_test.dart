@@ -5,17 +5,50 @@ import 'package:sovereignchat/settings/node_config.dart';
 import 'package:sovereignchat/settings/node_settings_screen.dart';
 
 void main() {
-  test('parse https and local http; reject insecure remote without ack', () {
-    expect(NodeConfig.parse('https://node.example:8443')?.baseUrl,
-        'https://node.example:8443');
-    expect(NodeConfig.parse('http://127.0.0.1:8443')?.allowInsecureHttp, isTrue);
-    expect(NodeConfig.parse('http://evil.example'), isNull);
+  test('debug: localhost http OK; remote http rejected even with ack', () {
     expect(
-      NodeConfig.parse('http://evil.example', acknowledgeInsecureHttp: true)
+      NodeConfig.parse('https://node.example:8443', isRelease: false)?.baseUrl,
+      'https://node.example:8443',
+    );
+    expect(
+      NodeConfig.parse('http://127.0.0.1:8443', isRelease: false)
           ?.allowInsecureHttp,
       isTrue,
     );
-    expect(NodeConfig.parse('not-a-url'), isNull);
+    expect(
+      NodeConfig.parse('http://10.0.2.2:8443', isRelease: false)
+          ?.allowInsecureHttp,
+      isTrue,
+    );
+    expect(NodeConfig.parse('http://evil.example', isRelease: false), isNull);
+    expect(
+      NodeConfig.parse(
+        'http://evil.example',
+        acknowledgeInsecureHttp: true,
+        isRelease: false,
+      ),
+      isNull,
+    );
+    expect(NodeConfig.parse('not-a-url', isRelease: false), isNull);
+  });
+
+  test('release: all http:// rejected including localhost and evil', () {
+    expect(
+      NodeConfig.parse('http://127.0.0.1:8443', isRelease: true),
+      isNull,
+    );
+    expect(
+      NodeConfig.parse(
+        'http://evil.example',
+        acknowledgeInsecureHttp: true,
+        isRelease: true,
+      ),
+      isNull,
+    );
+    expect(
+      NodeConfig.parse('https://node.example:8443', isRelease: true)?.baseUrl,
+      'https://node.example:8443',
+    );
   });
 
   test('parse https carries SPKI pin-set', () {
@@ -26,6 +59,7 @@ void main() {
     final cfg = NodeConfig.parse(
       'https://node.example:8443',
       tlsPins: pins,
+      isRelease: false,
     );
     expect(cfg?.tlsPins?.primary, pins.primary);
     expect(cfg?.tlsPins?.backup, pins.backup);

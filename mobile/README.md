@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Cleartext / HTTPS policy (TASK-093)
+
+- Android NSC: `cleartextTrafficPermitted="false"` (main/release); debug allowlists
+  `localhost` / `127.0.0.1` / `10.0.2.2` only
+- Dart `NodeConfig`: release rejects all `http://`; debug loopback only (ack cannot
+  enable remote cleartext)
+- CI: `./scripts/check_android_nsc_cleartext.sh`
+
 ## Screenshot / app-switcher (TASK-092)
 
 - Android: `FLAG_SECURE` on `MainActivity` (blocks casual screencap; blanks Recents)

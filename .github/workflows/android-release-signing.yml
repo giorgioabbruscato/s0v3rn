@@ -38,6 +38,9 @@ jobs:
       - name: Assert screenshot protection hooks (TASK-092)
         run: ./scripts/check_screenshot_protection.sh
 
+      - name: Assert NSC cleartext deny (TASK-093)
+        run: ./scripts/check_android_nsc_cleartext.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest
