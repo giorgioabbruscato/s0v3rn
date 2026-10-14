@@ -32,6 +32,9 @@ jobs:
           test -f mobile/android/keystore.properties.example
           echo "Gradle fail-closed scaffolding present (human keystore → #13)"
 
+      - name: Assert allowBackup=false (TASK-091)
+        run: ./scripts/check_android_allow_backup.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

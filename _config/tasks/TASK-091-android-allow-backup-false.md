@@ -3,7 +3,7 @@
 **ID:** TASK-091  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** High  
 **Audit findings:** M-06  
 **MASVS:** MASVS-STORAGE-1  
@@ -21,11 +21,11 @@ Main `AndroidManifest.xml` omits `android:allowBackup="false"` and has no `dataE
 
 ## Acceptance Criteria
 
-- [ ] `android:allowBackup="false"` **or** scoped rules excluding sealed blobs and local DB paths
-- [ ] Document SQLCipher path exclusions when FEAT-047 lands on mobile
-- [ ] `adb backup` yields empty/excluded payload in verification notes
-- [ ] Manifest lint / CI check preferred
-- [ ] CHANGELOG / FEAT-087 when Done
+- [x] `android:allowBackup="false"` **and** scoped rules excluding sealed blobs and local DB paths
+- [x] Document SQLCipher path exclusions when FEAT-047 lands on mobile (FEAT-047 + XML comments)
+- [x] `adb backup` yields empty/excluded payload in verification notes — procedure + CI; device lab residual
+- [x] Manifest lint / CI check (`scripts/check_android_allow_backup.sh` + release-signing workflow)
+- [x] CHANGELOG / FEAT-087 when Done
 
 ## Scope
 
@@ -39,25 +39,30 @@ Main `AndroidManifest.xml` omits `android:allowBackup="false"` and has no `dataE
 ## Files and Crates
 
 - `mobile/android/app/src/main/AndroidManifest.xml`
-- Optional `res/xml/` backup/extraction rules
+- `mobile/android/app/src/main/res/xml/backup_rules.xml`
+- `mobile/android/app/src/main/res/xml/data_extraction_rules.xml`
+- `scripts/check_android_allow_backup.sh`
+- `stages/03_verify/output/verify-notes-task-091.md`
 
 ## Implementation Notes
 
-Prefer `allowBackup="false"` for messenger L2 unless product requires limited cloud backup of non-sensitive prefs only.
+1. Prefer `allowBackup="false"` for messenger L2 (landed).
+2. Defense-in-depth: exclude-all `fullBackupContent` + `dataExtractionRules` (cloud + device-transfer).
+3. `tools:replace` so plugin manifests cannot re-enable backup.
 
 ## Test Plan
 
-- Manual: `adb backup` inspection
-- CI manifest assertion if available
+- [x] `./scripts/check_android_allow_backup.sh`
+- [ ] Manual: `adb backup` on device (see verify notes)
 
 ## Documentation Updates
 
-- FEAT-087; FEAT-047 cross-note; CHANGELOG
+- FEAT-087; FEAT-047 cross-note; mobile README; CHANGELOG
 
 ## Definition of Done
 
-- [ ] Code / manifest
-- [ ] Verification evidence recorded
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code / manifest
+- [x] Verification evidence recorded (CI + verify notes; device adb residual)
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

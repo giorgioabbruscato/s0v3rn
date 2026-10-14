@@ -87,6 +87,13 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Android backup (TASK-091)
+
+Release/main manifest sets `android:allowBackup="false"` plus exclude-all
+`backup_rules` / `dataExtractionRules` (cloud + device transfer). CI:
+`./scripts/check_android_allow_backup.sh`. Future SQLCipher DBs (FEAT-047) must
+stay under `databases/` so `domain="database"` exclusions apply.
+
 ## TLS SPKI pinning (TASK-090)
 
 HTTPS home-node URLs require **primary + backup** SPKI pins (Base64 SHA-256 of

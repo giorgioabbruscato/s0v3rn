@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- FEAT-087 TASK-091 Done: Android `allowBackup=false` with full backup/data-extraction exclusions; CI manifest assert
 - FEAT-087 TASK-090 Done: SPKI primary+backup TLS pinning for HTTPS home-node clients; pin rotation runbook; HTTPS settings require pins
 - FEAT-087 TASK-089 Done: Android release signing fail-closed (upload keystore / lab opt-in); CI debug-cert reject; human upload key [#13] / store [#9]
 - FEAT-087 TASK-088 Done: progressive PIN unlock lockout (1–300s backoff; 10 fails → 15m cooldown); persisted attempt counters; Auto-Wipe residual deferred to TASK-103

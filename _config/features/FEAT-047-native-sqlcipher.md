@@ -54,6 +54,8 @@ Per **ADR-002** (`_config/adr/ADR-002-native-sqlcipher.md`). Server DB module (`
 - Tasks: TASK-047
 - Supersedes soft-gap on FEAT-036–043 (forward ref; do not rewrite Done FEATs in this pass)
 - Changelog: Unreleased item referencing FEAT-047 (on implementation)
+- Mobile Auto Backup: TASK-091 sets `allowBackup=false` and excludes `domain="database"`;
+  when a client SQLCipher DB lands, keep files under app `databases/` so exclusions apply
 
 ## How to Operate / Debug
 
