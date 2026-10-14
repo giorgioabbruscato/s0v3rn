@@ -78,6 +78,13 @@ curl https://your-server:8443/health
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
+### Recovery vault guardian auth (TASK-079 / SC-CRIT-003)
+
+- Create: `POST /api/v1/recovery/vault` with `guardian_token` (≥16 chars); server stores SHA-256 only.
+- Retrieve: `GET /api/v1/recovery/vault/{vault_id}` with header `X-Sovereign-Guardian-Token`; missing/wrong → `401`; success is single-take.
+- Duplicate `vault_id` → `409`. Short client ids are replaced with a server-minted 128-bit hex id.
+- Never log guardian tokens or fragment plaintext.
+
 ### Capability auth (TASK-078 / FEAT-078 / ADR §4.3)
 
 - Sensitive REST routes require headers: `X-Sovereign-Capability-Id`, `X-Sovereign-Timestamp`, `X-Sovereign-Nonce`, `X-Sovereign-Signature`.

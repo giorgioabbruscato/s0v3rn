@@ -28,7 +28,9 @@ use aes_gcm::aead::{Aead, KeyInit};
 use aes_gcm::{Aes256Gcm, Nonce};
 use rand::rngs::OsRng;
 use rand::RngCore;
+use rusqlite::ErrorCode;
 use rusqlite::{params, Connection};
+use sha2::{Digest, Sha256};
 use thiserror::Error;
 
 /// Shared DB handle.
@@ -56,12 +58,43 @@ pub enum DbError {
     /// Not found.
     #[error("not found")]
     NotFound,
+    /// Guardian token mismatch (recovery vault).
+    #[error("unauthorized")]
+    Unauthorized,
+    /// Unique constraint / duplicate resource.
+    #[error("conflict")]
+    Conflict,
     /// Bad input / IO.
     #[error("invalid parameter")]
     Invalid,
     /// Migration failure.
     #[error("migration failed")]
     Migrate,
+}
+
+/// SHA-256 digest of a guardian token (never store plaintext).
+///
+/// # Security
+///
+/// Persist only this digest. Never log `token` or write it to SQL as plaintext.
+pub fn hash_guardian_token(token: &str) -> [u8; 32] {
+    let dig = Sha256::digest(token.as_bytes());
+    let mut out = [0u8; 32];
+    out.copy_from_slice(&dig);
+    out
+}
+
+/// Constant-time equality for 32-byte digests (TASK-079).
+///
+/// # Security
+///
+/// Avoids early-exit compares on guardian hashes.
+pub fn ct_eq_32(a: &[u8; 32], b: &[u8; 32]) -> bool {
+    let mut diff = 0u8;
+    for (x, y) in a.iter().zip(b.iter()) {
+        diff |= x ^ y;
+    }
+    diff == 0
 }
 
 impl Db {
@@ -170,7 +203,8 @@ impl Db {
               vault_id TEXT PRIMARY KEY,
               fragment_sealed BLOB NOT NULL,
               expires_at INTEGER NOT NULL,
-              retrieved INTEGER NOT NULL DEFAULT 0
+              retrieved INTEGER NOT NULL DEFAULT 0,
+              guardian_hash BLOB NOT NULL
             );
             CREATE TABLE IF NOT EXISTS rate_limits (
               bucket TEXT PRIMARY KEY,
@@ -192,6 +226,27 @@ impl Db {
         // v2 marks SQLCipher-at-rest as the production default (ADR-002).
         if ver < 2 {
             conn.execute("INSERT INTO schema_migrations(version) VALUES (2)", [])?;
+        }
+        // v3: guardian_hash on recovery vaults (TASK-079 / SC-CRIT-003).
+        if ver < 3 {
+            let mut has_guardian = false;
+            let mut stmt = conn.prepare("PRAGMA table_info(recovery_vaults)")?;
+            let rows = stmt.query_map([], |r| r.get::<_, String>(1))?;
+            for row in rows {
+                if row? == "guardian_hash" {
+                    has_guardian = true;
+                    break;
+                }
+            }
+            if !has_guardian {
+                // Drop unverifiable vaults; empty DEFAULT hash is not a valid verifier.
+                conn.execute("DELETE FROM recovery_vaults", [])?;
+                conn.execute(
+                    "ALTER TABLE recovery_vaults ADD COLUMN guardian_hash BLOB NOT NULL DEFAULT X''",
+                    [],
+                )?;
+            }
+            conn.execute("INSERT INTO schema_migrations(version) VALUES (3)", [])?;
         }
         Ok(())
     }
@@ -367,28 +422,51 @@ impl Db {
         Ok(())
     }
 
-    /// Create recovery vault fragment (24h TTL hard-coded).
-    pub fn create_vault(&self, vault_id: &str, fragment: &[u8]) -> Result<(), DbError> {
+    /// Create recovery vault fragment (24h TTL). Persists guardian token hash only.
+    ///
+    /// Duplicate `vault_id` → [`DbError::Conflict`] (no overwrite).
+    pub fn create_vault(
+        &self,
+        vault_id: &str,
+        fragment: &[u8],
+        guardian_token: &str,
+    ) -> Result<(), DbError> {
+        if vault_id.is_empty() || guardian_token.is_empty() {
+            return Err(DbError::Invalid);
+        }
+        let guardian_hash = hash_guardian_token(guardian_token);
         let sealed = self.seal(fragment)?;
         let expires = Self::now() + 24 * 60 * 60;
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
-        conn.execute(
-            "INSERT OR REPLACE INTO recovery_vaults(vault_id, fragment_sealed, expires_at, retrieved)
-             VALUES (?1,?2,?3,0)",
-            params![vault_id, sealed, expires],
-        )?;
-        Ok(())
+        match conn.execute(
+            "INSERT INTO recovery_vaults(vault_id, fragment_sealed, expires_at, retrieved, guardian_hash)
+             VALUES (?1,?2,?3,0,?4)",
+            params![vault_id, sealed, expires, guardian_hash.as_slice()],
+        ) {
+            Ok(_) => Ok(()),
+            Err(rusqlite::Error::SqliteFailure(e, _))
+                if e.code == ErrorCode::ConstraintViolation =>
+            {
+                Err(DbError::Conflict)
+            }
+            Err(e) => Err(e.into()),
+        }
     }
 
-    /// Retrieve vault fragment once (marks retrieved).
-    pub fn take_vault(&self, vault_id: &str) -> Result<Vec<u8>, DbError> {
+    /// Retrieve vault fragment once after timing-safe guardian check; then delete.
+    pub fn take_vault(&self, vault_id: &str, guardian_token: &str) -> Result<Vec<u8>, DbError> {
+        if guardian_token.is_empty() {
+            return Err(DbError::Unauthorized);
+        }
+        let presented = hash_guardian_token(guardian_token);
         let now = Self::now();
         let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
-        let (sealed, expires, retrieved): (Vec<u8>, i64, i64) = conn
+        let (sealed, expires, retrieved, stored_hash): (Vec<u8>, i64, i64, Vec<u8>) = conn
             .query_row(
-                "SELECT fragment_sealed, expires_at, retrieved FROM recovery_vaults WHERE vault_id=?1",
+                "SELECT fragment_sealed, expires_at, retrieved, guardian_hash
+                 FROM recovery_vaults WHERE vault_id=?1",
                 params![vault_id],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
             )
             .map_err(|_| DbError::NotFound)?;
         if retrieved != 0 || expires <= now {
@@ -397,6 +475,13 @@ impl Db {
                 params![vault_id],
             );
             return Err(DbError::NotFound);
+        }
+        let stored: [u8; 32] = stored_hash
+            .as_slice()
+            .try_into()
+            .map_err(|_| DbError::Unauthorized)?;
+        if !ct_eq_32(&presented, &stored) {
+            return Err(DbError::Unauthorized);
         }
         conn.execute(
             "UPDATE recovery_vaults SET retrieved=1 WHERE vault_id=?1",
@@ -515,26 +600,45 @@ fn copy_softgap_tables(plain: &Connection, enc: &Db) -> Result<(), DbError> {
         }
     }
 
-    // recovery_vaults
+    // recovery_vaults (skip rows without guardian_hash — unverifiable)
     {
-        let mut stmt = plain.prepare(
-            "SELECT vault_id, fragment_sealed, expires_at, retrieved FROM recovery_vaults",
-        )?;
-        let rows = stmt.query_map([], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, Vec<u8>>(1)?,
-                r.get::<_, i64>(2)?,
-                r.get::<_, i64>(3)?,
-            ))
-        })?;
-        for row in rows {
-            let (id, sealed, exp, ret) = row?;
-            dest.execute(
-                "INSERT OR REPLACE INTO recovery_vaults(vault_id, fragment_sealed, expires_at, retrieved)
-                 VALUES (?1,?2,?3,?4)",
-                params![id, sealed, exp, ret],
+        let mut has_guardian = false;
+        {
+            let mut info = plain.prepare("PRAGMA table_info(recovery_vaults)")?;
+            let cols = info.query_map([], |r| r.get::<_, String>(1))?;
+            for col in cols {
+                if col? == "guardian_hash" {
+                    has_guardian = true;
+                    break;
+                }
+            }
+        }
+        if has_guardian {
+            let mut stmt = plain.prepare(
+                "SELECT vault_id, fragment_sealed, expires_at, retrieved, guardian_hash
+                 FROM recovery_vaults",
             )?;
+            let rows = stmt.query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, Vec<u8>>(1)?,
+                    r.get::<_, i64>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, Vec<u8>>(4)?,
+                ))
+            })?;
+            for row in rows {
+                let (id, sealed, exp, ret, ghash) = row?;
+                if ghash.len() != 32 {
+                    continue;
+                }
+                dest.execute(
+                    "INSERT OR REPLACE INTO recovery_vaults(
+                       vault_id, fragment_sealed, expires_at, retrieved, guardian_hash)
+                     VALUES (?1,?2,?3,?4,?5)",
+                    params![id, sealed, exp, ret, ghash],
+                )?;
+            }
         }
     }
 
@@ -580,13 +684,31 @@ mod tests {
         assert_eq!(db.get_prekeys("Sov_x").unwrap(), b"{\"ok\":true}");
         db.consume_opk("Sov_x", 1).unwrap();
         assert!(db.consume_opk("Sov_x", 1).is_err());
-        db.create_vault("v1", b"frag").unwrap();
-        assert_eq!(db.take_vault("v1").unwrap(), b"frag");
-        assert!(db.take_vault("v1").is_err());
+        let tok = "guardian-token-16b";
+        db.create_vault("v1", b"frag", tok).unwrap();
+        assert!(matches!(
+            db.create_vault("v1", b"other", tok),
+            Err(DbError::Conflict)
+        ));
+        assert!(matches!(
+            db.take_vault("v1", "wrong-token-xxxxx"),
+            Err(DbError::Unauthorized)
+        ));
+        assert_eq!(db.take_vault("v1", tok).unwrap(), b"frag");
+        assert!(db.take_vault("v1", tok).is_err());
         assert!(db.rate_allow("ip:1", 2, 60).unwrap());
         assert!(db.rate_allow("ip:1", 2, 60).unwrap());
         assert!(!db.rate_allow("ip:1", 2, 60).unwrap());
         let _ = db.cleanup_expired().unwrap();
+    }
+
+    #[test]
+    fn guardian_hash_is_not_plaintext() {
+        let tok = "high-entropy-token!";
+        let h = hash_guardian_token(tok);
+        assert_ne!(h.as_slice(), tok.as_bytes());
+        assert!(ct_eq_32(&h, &hash_guardian_token(tok)));
+        assert!(!ct_eq_32(&h, &hash_guardian_token("other-token-xxxxx")));
     }
 
     #[test]
