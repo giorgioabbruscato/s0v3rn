@@ -7,6 +7,10 @@
 
 Status values: Proposed | In progress | Done | Cancelled
 
+## Soft gap
+
+Human recruiting required — see FEAT-067 soft-gap table and `stages/03_verify/output/verify-notes-feat-067.md`. Agent prep (protocol + CI proxy) Done; **Status stays Proposed**.
+
 ## Goal
 
 Replace FEAT-045 five-participant waiver with a live anonymized study so [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4) can close and checklist User testing is evidenced.

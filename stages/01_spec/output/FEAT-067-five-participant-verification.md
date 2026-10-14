@@ -6,6 +6,14 @@
 
 Status values: Proposed | In progress | Done | Deprecated
 
+## Soft gap (agent-blocked)
+
+| Residual | Why | Tracker |
+|----------|-----|---------|
+| Live n=5 human usability study | Requires recruiting volunteers (human-owned acquisition) | [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4) |
+
+**Do not mark Done** until five anonymized completes are recorded. Agent-doable prep: protocol + CI proxy green + promoted FEAT/TASK (this file).
+
 ## Problem / User Value
 
 FEAT-045 waived the five-participant usability study for safety-number emoji readability and match/mismatch identification to [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4). CI proxies on a 320×568 viewport are not a substitute for five humans. Closing this gap validates verification UX for beta.

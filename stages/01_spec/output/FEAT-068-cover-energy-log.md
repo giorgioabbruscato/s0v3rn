@@ -6,6 +6,14 @@
 
 Status values: Proposed | In progress | Done | Deprecated
 
+## Soft gap (agent-blocked)
+
+| Residual | Why | Tracker |
+|----------|-----|---------|
+| Real Android batterystats / iOS Energy Log | No physical device / farm on engineering host | [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) |
+
+**Do not mark Done** from Simulator/synthetic alone. Agent-doable prep: methodology + synthetic harness green + promoted FEAT/TASK + device result template in verify-notes.
+
 ## Problem / User Value
 
 FEAT-054 shipped a synthetic host/CI cover-traffic battery profile and beta default (`CoverPolicy::beta_default()` = Balanced + wifi_only), with real Android/iOS Energy Log deferred to [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10). Device evidence is needed to confirm or adjust beta defaults before trusting drain vs privacy guidance on real hardware.

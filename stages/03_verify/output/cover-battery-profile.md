@@ -36,8 +36,12 @@ Rel. energy is normalized (Max ≈ 1.0). Privacy rank 4 = most cover.
 2. Android: `adb shell dumpsys batterystats` before/after fixed window; compare Estimated power use for the app UID — record **mode + % delta only**.
 3. iOS: Xcode Energy Log / Instruments Energy Gauge on device (not Simulator for Done claims).
 4. Hold screen-off, Wi-Fi on for wifi_only modes; same window length per mode (≥15 min).
-5. Soft gap: if no device/farm, ship this synthetic report + host/CI script evidence.
+5. Soft gap: if no device/farm, ship this synthetic report + host/CI script evidence (FEAT-068 remains Proposed until device rows land).
+
+## Device Energy Log (FEAT-068) — empty until hardware
+
+See `stages/03_verify/output/verify-notes-feat-068.md` for the fill-in table. Tracker: [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10).
 
 ## Related
 
-- FEAT-019 cover foundation · FEAT-054 task · `scripts/cover_battery_profile.sh`
+- FEAT-019 cover foundation · FEAT-054 · FEAT-068 · `scripts/cover_battery_profile.sh`

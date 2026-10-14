@@ -7,6 +7,10 @@
 
 Status values: Proposed | In progress | Done | Cancelled
 
+## Soft gap
+
+Physical device Energy Log required — see FEAT-068 soft-gap table and `stages/03_verify/output/verify-notes-feat-068.md`. Synthetic harness + methodology Done; **Status stays Proposed**.
+
 ## Goal
 
 Obtain real Android and/or iOS Energy Log evidence for cover-traffic modes, confirm or adjust `CoverPolicy::beta_default()`, and close [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10).

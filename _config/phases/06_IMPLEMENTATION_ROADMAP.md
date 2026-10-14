@@ -53,7 +53,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
-| Sprint 11 (soft-gap closeout) | **In progress** — FEAT-066 Done; FEAT-067–069 drafts → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
+| Sprint 11 (soft-gap closeout) | **In progress** — FEAT-066/069 Done; FEAT-067/068 Proposed (human study / device Energy Log soft gaps) → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -177,16 +177,16 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Anonymized evidence in verify-notes; no PII
 - [x] Update [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) with outcomes path (comment template; live residual until device lab)
 
-### Roadmap Task 11.2: Five-participant verification study → [FEAT-067](../../stages/01_spec/output/FEAT-067-five-participant-verification.md) / [TASK-067](../../stages/01_spec/output/TASK-067-five-participant-verification.md) (closes [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)) — draft pending promote
+### Roadmap Task 11.2: Five-participant verification study → [FEAT-067](../features/FEAT-067-five-participant-verification.md) / [TASK-067](../tasks/TASK-067-five-participant-verification.md) (closes [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)) — **Proposed** (human soft gap)
 - [ ] Five anonymized participants complete emoji readability + match/mismatch
 - [ ] Results recorded on [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4) / verify-notes
-- [ ] CI proxy (`verification_test.dart`) remains green
-- [ ] No names, phones, or face photos in artifacts
+- [x] CI proxy (`verification_test.dart`) remains green; protocol + FEAT promoted
+- [x] No names, phones, or face photos in artifacts (protocol forbids)
 
-### Roadmap Task 11.3: Cover-traffic Energy Log on device → [FEAT-068](../../stages/01_spec/output/FEAT-068-cover-energy-log.md) / [TASK-068](../../stages/01_spec/output/TASK-068-cover-energy-log.md) (closes [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)) — draft pending promote
+### Roadmap Task 11.3: Cover-traffic Energy Log on device → [FEAT-068](../features/FEAT-068-cover-energy-log.md) / [TASK-068](../tasks/TASK-068-cover-energy-log.md) (closes [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)) — **Proposed** (device soft gap)
 - [ ] Real Android `batterystats` and/or iOS Energy Log per `cover-battery-profile.md` methodology
 - [ ] Confirm or adjust `CoverPolicy::beta_default()` from device evidence
-- [ ] Synthetic harness remains available; no PII in artifacts
+- [x] Synthetic harness remains available; no PII in artifacts; FEAT promoted + device template
 - [ ] Close or update [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)
 
 ### Roadmap Task 11.4: Tauri WebView / `tauri build` → [FEAT-069](../features/FEAT-069-tauri-webview-build.md) / [TASK-069](../tasks/TASK-069-tauri-webview-build.md) (closes [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)) — **Done**

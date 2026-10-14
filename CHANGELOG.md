@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-069 Tauri WebView / `tauri build`: `src-tauri` invoke → `wave_a::Shell`, isolated `desktop/ui`, `tauri_build.sh`; headless smoke retained (TASK-069)
+- FEAT-067/068 promoted with study/Energy-Log protocols; Status remains Proposed pending human n=5 study [#4] and device Energy Log [#10] (TASK-067/068)
 - FEAT-070 Conversation UI: list, thread, and composer replace Flutter chat smoke; fixture seal/open bridge; typed offline/session/AEAD errors (TASK-070)
 - FEAT-071 Contact invite UX: `Sov_` / `sovereign://u/` / `sovid1:` QR share + add-contact; deep-link capture helper (TASK-071)
 - FEAT-072 Privacy-preserving push: ADR-003 wake-only payload allowlist, opaque token register, settings + mute honor (TASK-072)
