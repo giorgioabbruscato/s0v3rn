@@ -3,6 +3,9 @@
     <!-- FEAT-045: live QR scan for public verifying keys only -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- TASK-095: OS biometric session gate (PIN remains AEAD root) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <application
         android:label="sovereignchat"
         android:name="${applicationName}"

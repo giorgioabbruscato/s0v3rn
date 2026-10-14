@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Scan a contact verifying-key QR to compare safety numbers. No photos or PII are stored.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Optional session unlock. Your PIN still unlocks the encrypted identity — biometrics never replace PIN for AEAD.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

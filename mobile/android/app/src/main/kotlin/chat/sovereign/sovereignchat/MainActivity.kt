@@ -2,14 +2,14 @@ package chat.sovereign.sovereignchat
 
 import android.os.Bundle
 import android.view.WindowManager
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 
 /**
- * TASK-092: FLAG_SECURE blocks casual screenshots / screen capture and blanks
- * the app-switcher thumbnail for the messenger UI (PIN, chat, invite QR).
+ * TASK-092: FLAG_SECURE blanks app-switcher / blocks casual screencap.
+ * TASK-095: FlutterFragmentActivity required for `local_auth` biometric prompts.
  */
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(

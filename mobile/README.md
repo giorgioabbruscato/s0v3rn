@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Biometric session gate (TASK-095)
+
+Optional OS biometric via `local_auth` (`HostBiometricGate`). **PIN remains the
+AEAD root** — biometric success never unseals identity; unlock UI still requires
+PIN. Android uses `FlutterFragmentActivity` + `USE_BIOMETRIC`. iOS:
+`NSFaceIDUsageDescription`. Biometric-bound Keystore wrap deferred.
+CI: `./scripts/check_local_auth_biometric.sh`. Device-lab OS prompt: human.
+
 ## Secure storage (TASK-094)
 
 `SovereignSecureStorage` configures `flutter_secure_storage` v11 explicitly:

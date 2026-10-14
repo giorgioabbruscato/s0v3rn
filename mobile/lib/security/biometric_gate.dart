@@ -1,16 +1,18 @@
-/// Biometric unlock gate (FEAT-060). Never handles PIN or sealed blobs.
+import 'package:local_auth/local_auth.dart';
+
+/// Biometric unlock gate (FEAT-060 / TASK-095). Never handles PIN or sealed blobs.
 ///
-/// # Soft gap (host / CI)
+/// **Invariant:** biometric success never unseals identity. PIN remains the
+/// AEAD root via [IdentityFfiBridge.unseal]. Biometric-bound Keystore wrap is
+/// intentionally **not** enabled (deferred) — OS prompt is session UX only.
 ///
-/// CI and `flutter test` use [FixtureBiometricGate]. On-device biometric OS
-/// prompts require a host build with a platform plugin (e.g. `local_auth`)
-/// wired behind [HostBiometricGate] — see
-/// `_config/beta/feat-060-biometric-integrity-evidence.md`.
+/// CI / `flutter test` use [FixtureBiometricGate]. Production uses
+/// [HostBiometricGate] → `local_auth` OS prompt.
 enum BiometricAvailability {
   /// Device reports biometric hardware + enrollment.
   available,
 
-  /// Hardware missing, not enrolled, or host plugin not wired.
+  /// Hardware missing, not enrolled, or plugin unavailable.
   unavailable,
 
   /// Probe failed (treat as unavailable; fall back to PIN).
@@ -19,7 +21,7 @@ enum BiometricAvailability {
 
 /// Result of a biometric prompt.
 enum BiometricResult {
-  /// User authenticated.
+  /// User authenticated with the OS.
   success,
 
   /// User cancelled or failed; caller should offer PIN.
@@ -62,30 +64,62 @@ class FixtureBiometricGate implements BiometricGate {
   }
 }
 
-/// Host / device path: MethodChannel stub until `local_auth` (or equivalent) is wired.
+/// Thin wrapper so tests can inject a fake without binding the plugin.
+abstract class LocalAuthDriver {
+  Future<bool> deviceSupportsBiometrics();
+  Future<bool> isDeviceSupported();
+  Future<List<BiometricType>> getAvailableBiometrics();
+  Future<bool> authenticate({required String localizedReason});
+}
+
+/// Production driver over [`local_auth`](https://pub.dev/packages/local_auth).
+class PluginLocalAuthDriver implements LocalAuthDriver {
+  PluginLocalAuthDriver({LocalAuthentication? auth})
+      : _auth = auth ?? LocalAuthentication();
+
+  final LocalAuthentication _auth;
+
+  @override
+  Future<bool> deviceSupportsBiometrics() => _auth.canCheckBiometrics;
+
+  @override
+  Future<bool> isDeviceSupported() => _auth.isDeviceSupported();
+
+  @override
+  Future<List<BiometricType>> getAvailableBiometrics() =>
+      _auth.getAvailableBiometrics();
+
+  @override
+  Future<bool> authenticate({required String localizedReason}) {
+    // biometricOnly: do not accept device PIN/pattern here — app PIN is AEAD root.
+    return _auth.authenticate(
+      localizedReason: localizedReason,
+      biometricOnly: true,
+      sensitiveTransaction: true,
+    );
+  }
+}
+
+/// Host / device path: real OS biometric prompt via `local_auth` (TASK-095).
 ///
-/// Returns [BiometricAvailability.unavailable] when the channel is absent (CI,
-/// desktop, simulators without enrollment). Soft gap: replace channel impl with
-/// real LocalAuthentication on beta device lab builds.
+/// Returns [BiometricAvailability.unavailable] when hardware is missing, not
+/// enrolled, or the plugin throws (CI hosts, simulators). Cancel/failure →
+/// [BiometricResult.failed] so unlock UI falls back to PIN.
 class HostBiometricGate implements BiometricGate {
-  HostBiometricGate({this.channelInvoke});
+  HostBiometricGate({LocalAuthDriver? driver})
+      : _driver = driver ?? PluginLocalAuthDriver();
 
-  /// Optional injector for tests; production uses MethodChannel when wired.
-  final Future<dynamic> Function(String method, [dynamic args])? channelInvoke;
-
-  static const channelName = 'sovereign.biometric';
+  final LocalAuthDriver _driver;
 
   @override
   Future<BiometricAvailability> availability() async {
     try {
-      final invoke = channelInvoke;
-      if (invoke == null) {
-        return BiometricAvailability.unavailable;
-      }
-      final raw = await invoke('availability');
-      if (raw == 'available') return BiometricAvailability.available;
-      if (raw == 'unavailable') return BiometricAvailability.unavailable;
-      return BiometricAvailability.unknown;
+      final supported = await _driver.isDeviceSupported();
+      final can = await _driver.deviceSupportsBiometrics();
+      if (!supported || !can) return BiometricAvailability.unavailable;
+      final enrolled = await _driver.getAvailableBiometrics();
+      if (enrolled.isEmpty) return BiometricAvailability.unavailable;
+      return BiometricAvailability.available;
     } on Object {
       return BiometricAvailability.unavailable;
     }
@@ -96,16 +130,15 @@ class HostBiometricGate implements BiometricGate {
     String reason = 'Unlock SovereignChat',
   }) async {
     try {
-      final invoke = channelInvoke;
-      if (invoke == null) {
+      final avail = await availability();
+      if (avail != BiometricAvailability.available) {
         return BiometricResult.unavailable;
       }
-      final raw = await invoke('authenticate', {'reason': reason});
-      if (raw == true || raw == 'success') return BiometricResult.success;
-      if (raw == 'unavailable') return BiometricResult.unavailable;
-      return BiometricResult.failed;
+      final ok = await _driver.authenticate(localizedReason: reason);
+      return ok ? BiometricResult.success : BiometricResult.failed;
     } on Object {
-      return BiometricResult.unavailable;
+      // Includes user cancel / LocalAuthException — PIN fallback.
+      return BiometricResult.failed;
     }
   }
 }

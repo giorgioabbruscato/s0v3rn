@@ -44,6 +44,9 @@ jobs:
       - name: Assert secure storage options (TASK-094)
         run: ./scripts/check_android_secure_storage.sh
 
+      - name: Assert local_auth biometric wiring (TASK-095)
+        run: ./scripts/check_local_auth_biometric.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest
