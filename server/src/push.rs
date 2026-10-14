@@ -189,12 +189,37 @@ impl PushDirectory {
         if ttl_secs > 0 {
             guard.retain(|_, r| now.saturating_sub(r.registered_at) < ttl_secs);
         }
+        if let Some(existing) = guard.get(&reg.device_id) {
+            // TASK-106: foreign identity cannot hijack another owner's device slot.
+            if !existing.owner_id.is_empty() && existing.owner_id != reg.owner_id {
+                return Err("PUSH_OWNER_MISMATCH".into());
+            }
+        }
         let replacing = guard.contains_key(&reg.device_id);
         if !replacing && max_entries > 0 && guard.len() >= max_entries {
             return Err("PUSH_CAPACITY".into());
         }
+        if reg.owner_id.is_empty() {
+            return Err("PUSH_OWNER_REQUIRED".into());
+        }
         guard.insert(reg.device_id.clone(), reg);
         Ok(())
+    }
+
+    /// Remove one device if owned by `owner_id` (TASK-106). Returns whether removed.
+    pub fn unregister_device(&self, device_id: &str, owner_id: &str) -> Result<bool, String> {
+        if device_id.is_empty() || owner_id.is_empty() {
+            return Ok(false);
+        }
+        let mut guard = self.by_device.lock().map_err(|_| "lock".to_string())?;
+        match guard.get(device_id) {
+            Some(reg) if reg.owner_id == owner_id => {
+                guard.remove(device_id);
+                Ok(true)
+            }
+            Some(_) => Err("PUSH_OWNER_MISMATCH".into()),
+            None => Ok(false),
+        }
     }
 
     /// Remove all registrations bound to `owner_id` (DSAR erase). Returns count removed.
@@ -278,7 +303,7 @@ mod tests {
                 device_id: "a".into(),
                 push_token: "t".into(),
                 provider: "mock".into(),
-                owner_id: String::new(),
+                owner_id: "Sov_a".into(),
                 registered_at: 0,
             },
             1,
@@ -291,7 +316,7 @@ mod tests {
                     device_id: "b".into(),
                     push_token: "t2".into(),
                     provider: "mock".into(),
-                    owner_id: String::new(),
+                    owner_id: "Sov_b".into(),
                     registered_at: 0,
                 },
                 1,
@@ -299,6 +324,20 @@ mod tests {
             )
             .unwrap_err();
         assert_eq!(err, "PUSH_CAPACITY");
+        let hijack = dir
+            .register(
+                PushRegistration {
+                    device_id: "a".into(),
+                    push_token: "stolen".into(),
+                    provider: "mock".into(),
+                    owner_id: "Sov_eve".into(),
+                    registered_at: 0,
+                },
+                1,
+                0,
+            )
+            .unwrap_err();
+        assert_eq!(hijack, "PUSH_OWNER_MISMATCH");
     }
 
     #[test]

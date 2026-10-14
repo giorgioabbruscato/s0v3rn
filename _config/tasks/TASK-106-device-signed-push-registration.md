@@ -4,7 +4,7 @@
 **Feature:** FEAT-079  
 **Sprint:** security-audit-2026-10-14 P1  
 **Priority:** High  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -14,13 +14,13 @@ Require device/identity-bound signatures on push token registration and apply IP
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/devices/push` (or live path) rejects missing/invalid device or identity signature → `401`
-- [ ] Registration binds `device_id` / push token to verified pubkey; foreign identity cannot overwrite another device’s token
-- [ ] Per-IP and per-identity rate limits on register (compose with TASK-082 buckets)
-- [ ] Unregister path exists or is covered by TASK-105 erase fan-out
-- [ ] Wake-only payload rules (ADR-003) unchanged — no message content in push
-- [ ] Audit refs: **SC-HIGH-002**; Hunt H8; OWASP A01; rate companion TASK-082
-- [ ] FEAT/TASK docs + CHANGELOG cite FEAT-079 / TASK-106
+- [x] `POST /api/v1/devices/push` (or live path) rejects missing/invalid device or identity signature → `401`
+- [x] Registration binds `device_id` / push token to verified pubkey; foreign identity cannot overwrite another device’s token
+- [x] Per-IP and per-identity rate limits on register (compose with TASK-082 buckets)
+- [x] Unregister path exists or is covered by TASK-105 erase fan-out (`DELETE /api/v1/devices/push` + DSAR)
+- [x] Wake-only payload rules (ADR-003) unchanged — no message content in push
+- [x] Audit refs: **SC-HIGH-002**; Hunt H8; OWASP A01; rate companion TASK-082
+- [x] FEAT/TASK docs + CHANGELOG cite FEAT-079 / TASK-106
 
 ## Scope
 
@@ -41,9 +41,9 @@ Require device/identity-bound signatures on push token registration and apply IP
 
 ## Implementation Notes
 
-1. Source: `security-audit-2026-10-14/00-executive-summary.md` P1 #6; `01-owasp-audit.md` unauthenticated push; Hunt H8.
-2. Align signing envelope with TASK-078 where practical.
-3. Keep fixture tokens in tests opaque (Accepted Risk in secrets audit).
+1. Canonical: `PUSH-REG|{owner}|{device_id}|{sha256(token)}|{provider}|{ts}|{nonce}` signed by owner Ed25519.
+2. Dual rate buckets: `push` (device) + `push_id` (owner public id).
+3. `DELETE` unregister with `PUSH-UNREG|…`; DSAR erase still fans out via `unregister_owner`.
 
 ## Test Plan
 
@@ -57,10 +57,10 @@ Require device/identity-bound signatures on push token registration and apply IP
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

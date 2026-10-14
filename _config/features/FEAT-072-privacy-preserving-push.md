@@ -37,8 +37,8 @@ Dependencies: FEAT-017, FEAT-038, FEAT-070, FEAT-075 (mute); ADR-003.
 ## Public APIs / UI Surfaces
 
 - Settings: notification permission + enable/disable
-- Node routes (illustrative): `POST /api/v1/devices/push` register; internal dispatch hook on message store
-- Errors: `PUSH_REGISTER_FAILED`, `PERMISSION_DENIED`
+- Node routes: signed `POST/DELETE /api/v1/devices/push` (TASK-106); internal wake dispatch on message store
+- Errors: `PUSH_REGISTER_FAILED`, `PUSH_OWNER_MISMATCH`, `401` unsigned, `429` rate, `507` capacity
 
 ## Security and Privacy
 

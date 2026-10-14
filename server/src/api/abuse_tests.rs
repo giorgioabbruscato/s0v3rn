@@ -179,12 +179,23 @@ async fn message_rate_limit_429() {
 
 #[tokio::test]
 async fn push_capacity_507() {
+    use crate::api::capability_auth::unix_now;
+    use crate::api::push::sign_register;
+    use sovereign_crypto::Identity;
+
     let mut abuse = AbuseConfig::default();
     abuse.push_max_entries = 1;
     let app = router_with_abuse(abuse);
+    let id = Identity::generate().unwrap();
+    let ts = unix_now().to_string();
+    let sig1 = sign_register(&id, "d1", "tok1", "mock", &ts, "n1");
     let a = serde_json::json!({
         "device_id": "d1",
         "push_token": "tok1",
+        "owner_public_id": id.public_id(),
+        "timestamp": ts,
+        "nonce": "n1",
+        "signature": sig1,
     })
     .to_string();
     let res = app
@@ -200,9 +211,15 @@ async fn push_capacity_507() {
         .await
         .unwrap();
     assert_eq!(res.status(), StatusCode::OK);
+    let ts2 = unix_now().to_string();
+    let sig2 = sign_register(&id, "d2", "tok2", "mock", &ts2, "n2");
     let b = serde_json::json!({
         "device_id": "d2",
         "push_token": "tok2",
+        "owner_public_id": id.public_id(),
+        "timestamp": ts2,
+        "nonce": "n2",
+        "signature": sig2,
     })
     .to_string();
     let res = app

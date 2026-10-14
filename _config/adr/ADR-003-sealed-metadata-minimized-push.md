@@ -38,5 +38,6 @@ Wave A requires mobile push (and desktop notifications) for a usable messenger (
 
 - `_config/architecture-decisions.md`
 - `_config/security.md`
+- Registration auth: TASK-106 (device-signed `POST/DELETE /api/v1/devices/push`); wake payload rules unchanged
 - FEAT-072, TASK-072, FEAT-075
 - Post-M6 Feature Waves plan (Wave A)

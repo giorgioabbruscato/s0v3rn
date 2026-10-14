@@ -107,6 +107,7 @@ proxy_pass http://127.0.0.1:8443;
 - Message store requires `pow_nonce` + `pow_difficulty` (challenge = SHA-256 of `message_id|swarm_id|ciphertext_hex`).
 - Exceed rate → `429`; push over capacity → `507`; oversize ciphertext → `413`.
 - Access audit: `RUST_LOG` target `sovereign_node::access` (route, outcome, peer fingerprint only — never bodies/tokens).
+- **Push (TASK-106 / SC-HIGH-002):** `POST /api/v1/devices/push` requires Ed25519 `PUSH-REG|…` signature by `owner_public_id`; foreign overwrite → `403`; `DELETE` unregister with `PUSH-UNREG|…`; DSAR erase also clears owner devices.
 
 ### DSAR erase / export (TASK-105 / SC-HIGH-007–009)
 
