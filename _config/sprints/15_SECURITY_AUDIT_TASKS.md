@@ -37,11 +37,11 @@ Also Done (inventory): [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) (O
 
 P2 items from the executive summary are **not** drafted here.
 
-## Mobile MASVS drafts (not yet promoted)
+## Mobile MASVS (promoted)
 
-FEAT-087 + TASK-087…103 remain under `stages/01_spec/output/` until a dedicated promote tick.
+FEAT-087 + TASK-087…103 → [`16_MOBILE_MASVS_TASKS.md`](16_MOBILE_MASVS_TASKS.md).
 
 ## Next implement
 
-1. FEAT-078/079 engineering closed. Next agent work: promote FEAT-087 mobile MASVS drafts from `stages/01_spec/output/` into `_config/`.
+1. Sprint 12 closed. Continue on [TASK-087](../tasks/TASK-087-wire-rust-ffi-fail-closed.md) (FEAT-087 Critical FFI).
 2. Keep human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) out of agent scope.
