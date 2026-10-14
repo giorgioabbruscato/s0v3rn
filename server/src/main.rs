@@ -27,6 +27,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let state = AppState {
         config: std::sync::Arc::new(config.clone()),
         db: db.clone(),
+        push: std::sync::Arc::new(crate::push::PushDirectory::default()),
     };
 
     // Hourly TTL cleanup.
@@ -94,6 +95,7 @@ pub fn test_app() -> (axum::Router, AppState) {
     let state = AppState {
         config: std::sync::Arc::new(config),
         db,
+        push: std::sync::Arc::new(crate::push::PushDirectory::default()),
     };
     (api::router(state.clone()), state)
 }

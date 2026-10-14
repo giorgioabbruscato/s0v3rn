@@ -4,6 +4,7 @@ mod federation;
 mod health;
 mod messages;
 mod prekeys;
+mod push;
 mod recovery;
 mod swarm;
 
@@ -20,5 +21,6 @@ pub fn router(state: AppState) -> Router {
         .merge(swarm::router())
         .merge(recovery::router())
         .merge(federation::router())
+        .merge(push::router())
         .with_state(state)
 }

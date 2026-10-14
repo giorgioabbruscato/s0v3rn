@@ -9,4 +9,5 @@ pub mod config;
 pub mod db;
 pub mod federation_client;
 pub mod grpc;
+pub mod push;
 pub mod state;

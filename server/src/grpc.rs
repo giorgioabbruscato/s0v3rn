@@ -196,6 +196,7 @@ mod tls_tests {
         AppState {
             config: Arc::new(config),
             db,
+            push: Arc::new(crate::push::PushDirectory::default()),
         }
     }
 

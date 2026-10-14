@@ -45,6 +45,7 @@ async fn spawn_node(cfg: Config) -> (SocketAddr, AppState, tokio::task::JoinHand
     let state = AppState {
         config: Arc::new(cfg),
         db,
+        push: Arc::new(server::push::PushDirectory::default()),
     };
     let app = api::router(state.clone());
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0")

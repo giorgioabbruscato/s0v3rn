@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use crate::config::Config;
 use crate::db::Db;
+use crate::push::PushDirectory;
 
 /// Process-wide state for REST / gRPC handlers.
 #[derive(Clone)]
@@ -12,4 +13,6 @@ pub struct AppState {
     pub config: Arc<Config>,
     /// Database.
     pub db: Db,
+    /// Opaque device push registrations (FEAT-072).
+    pub push: Arc<PushDirectory>,
 }
