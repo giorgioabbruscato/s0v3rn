@@ -78,7 +78,7 @@ pub use files::{
 pub use group::{Group, GroupMessage, MemberId, EPOCH_MSG_LIMIT, MAX_GROUP_MEMBERS};
 pub use guardian::{open_share, seal_share_for_guardian, SealedGuardianShare};
 pub use identity::Identity;
-pub use master::{MasterKey, PinSalt};
+pub use master::{MasterKey, PinKdfParams, PinSalt, PIN_KDF_CURRENT, PIN_KDF_V1, PIN_KDF_V2};
 pub use mnemonic::MnemonicLength;
 pub use public_id::verifying_key_from_public_id;
 pub use pow::{

@@ -30,7 +30,7 @@ Stable Layer 3 reference for `sovereign-crypto` / `sovereign-storage` identity w
 |-----------|-------|
 | Public ID | `Sov_` + Base58Check(Ed25519 verifying key), length 45–55 |
 | Mnemonic | BIP-39 12 or 24 words from master entropy |
-| PIN KDF | Argon2id with fixed v1 parameters (see `MasterKey` rustdoc) |
+| PIN KDF | Argon2id versioned params (TASK-100): **v2** new seals = 32 MiB / t=3 / p=1; **v1** legacy open = 19 MiB / t=2 / p=1 — see [`crypto/argon2id-pin-kdf.md`](crypto/argon2id-pin-kdf.md) |
 | Seal | AES-256-GCM, CSPRNG nonce |
 | Shamir | N=5, K=3 via `blahaj` (unbiased coeffs; not `sharks` 0.5.0 / RUSTSEC-2024-0398) |
 | Recovery vault | 24h TTL |
@@ -48,7 +48,7 @@ Safe: `public_id`, sealed blob *length*, error enum variant names, timing metric
 
 | Threat | Mitigation in-tree | Residual |
 |--------|--------------------|----------|
-| Disk theft of sealed blob | PIN/AEAD; OS keychain; UI progressive lockout (TASK-088: 1–300s backoff, 10 fails → 15m) | Short-PIN offline still limited by Argon2id (TASK-100); Auto-Wipe after N deferred (TASK-103) |
+| Disk theft of sealed blob | PIN/AEAD; OS keychain; UI progressive lockout (TASK-088: 1–300s backoff, 10 fails → 15m); Argon2id v2 cost (TASK-100) | Short-PIN offline still feasible with huge compute; prefer longer PIN/passphrase; Auto-Wipe after N deferred (TASK-103) |
 | Lost device | Mnemonic + Shamir guardians | Social engineering of guardians |
 | Malicious guardian | Needs K=3; shares AEAD-sealed to guardian | Collusion of ≥3 guardians |
 | Log scraping | Redacted Debug; fixed errors | Misconfigured app logging outside crates |

@@ -3,7 +3,7 @@
 **ID:** TASK-101  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** Proposed  
+**Status:** In progress  
 **Priority:** Low  
 **Audit findings:** M-16  
 **MASVS:** MASVS-CODE-3, MASVS-RESILIENCE-2 (optional)  

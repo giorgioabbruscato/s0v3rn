@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- FEAT-087 TASK-100 Done: Argon2id PIN KDF v2 (32 MiB/t=3) for new seals; v1 open retained; TASK-088 lockout still required
 - FEAT-087 TASK-099 Done: integrity policy (standard unknown→ack; highRisk→block) + heuristic `IntegrityPlugin`; residual documented
 - FEAT-087 TASK-098 Done: HTTPS App Links / Universal Links for invites (`invite.sovereign.chat`); custom scheme secondary; unlock-then-confirm; association hosting soft gap
 - FEAT-087 TASK-097 Done: sealed ciphertext-only conversation/safety persistence + wipe-on-lock/logout; native SQLCipher mobile soft gap (Keystore blobs)

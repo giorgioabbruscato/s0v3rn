@@ -8,7 +8,7 @@ use zeroize::{Zeroize, ZeroizeOnDrop};
 
 use crate::guardian::{open_share, seal_share_for_guardian, SealedGuardianShare};
 use crate::master::{
-    derive_ed25519_seed, derive_x25519_seed, fill_csprng, MasterKey, PinSalt,
+    derive_ed25519_seed, derive_x25519_seed, fill_csprng, MasterKey, PinKdfParams, PinSalt,
 };
 use crate::mnemonic::{self, MnemonicLength};
 use crate::public_id::encode_public_id;
@@ -193,8 +193,12 @@ impl Identity {
     }
 
     /// Open a sealed identity by re-deriving the master key from PIN + embedded salt.
+    ///
+    /// Argon2id params are selected from the seal version byte (TASK-100):
+    /// v1 legacy (19 MiB/t=2) or v2 current (32 MiB/t=3).
     pub fn unseal_with_pin(sealed: &SealedIdentity, pin: &str) -> Result<Self, CryptoError> {
-        let key = MasterKey::derive_from_pin(pin, sealed.pin_salt())?;
+        let params = PinKdfParams::for_seal_version(sealed.version())?;
+        let key = MasterKey::derive_from_pin_with_params(pin, sealed.pin_salt(), &params)?;
         Self::unseal(sealed, &key)
     }
 

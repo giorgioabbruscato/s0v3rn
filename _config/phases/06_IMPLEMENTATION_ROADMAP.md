@@ -288,7 +288,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-097 Done — sealed ciphertext-only chat/safety persistence + wipe-on-lock; SQLCipher mobile soft gap
 - [x] TASK-098 Done — App Links / Universal Links for invites; unlock-then-confirm; association hosting soft gap
 - [x] TASK-099 Done — integrity policy (unknown ack / highRisk block) + heuristic IntegrityPlugin
-- [ ] Implement Low next: TASK-100…
+- [x] TASK-100 Done — Argon2id v2 (32 MiB/t=3) new seals; v1 open retained; lockout still required
+- [ ] Implement Low next: TASK-101…
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-100](../tasks/TASK-100-argon2id-params-review.md) (Argon2id params review).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-101](../tasks/TASK-101-r8-dart-obfuscation.md) (R8 + Dart obfuscation).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
