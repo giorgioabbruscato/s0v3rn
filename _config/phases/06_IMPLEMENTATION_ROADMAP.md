@@ -276,7 +276,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 13.0: Mobile MASVS L2 → [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) **In progress**
 - [x] FEAT-087 + TASK-087…103 promoted (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
 - [x] TASK-087 Done — Android `sovereign-mobile-ffi` jniLibs + MethodChannels; iOS Xcode soft-gap + `mobile-ffi.yml`
-- [ ] Implement High next: TASK-088…091
+- [x] TASK-088 Done — progressive PIN lockout (1–300s / 10→15m); Auto-Wipe residual → TASK-103
+- [ ] Implement High next: TASK-089…091
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-088](../tasks/TASK-088-pin-attempt-lockout.md) (PIN attempt lockout).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-089](../tasks/TASK-089-release-signing-upload-key.md) (release signing; human secrets).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).

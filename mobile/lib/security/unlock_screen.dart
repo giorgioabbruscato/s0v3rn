@@ -7,9 +7,13 @@ import '../identity/secure_sealed_store.dart';
 import 'biometric_gate.dart';
 import 'device_integrity.dart';
 import 'integrity_fail_screen.dart';
+import 'pin_lockout.dart';
+import 'secure_pin_attempt_store.dart';
 import 'unlock_controller.dart';
 
 /// Unlock sheet: integrity → biometric (optional) → PIN + secure-element store.
+///
+/// Shows progressive lockout status (TASK-088) without echoing PIN material.
 class UnlockScreen extends StatefulWidget {
   const UnlockScreen({
     super.key,
@@ -41,6 +45,8 @@ class _UnlockScreenState extends State<UnlockScreen> {
   bool _offerBiometric = false;
   String _status = 'Checking device integrity…';
   bool _blocked = false;
+  bool _pinSubmitting = false;
+  Duration _lockoutRemaining = Duration.zero;
 
   @override
   void initState() {
@@ -50,6 +56,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
           integrity: HostIntegrityChecker(),
           biometric: HostBiometricGate(),
           ffi: FixtureIdentityFfi(),
+          attemptStore: SecurePinAttemptStore(),
         );
     _store = widget.store ??
         (widget.useSecureStore ? SecureSealedStore() : MemorySealedStore());
@@ -60,6 +67,17 @@ class _UnlockScreenState extends State<UnlockScreen> {
   void dispose() {
     _pin.dispose();
     super.dispose();
+  }
+
+  Future<void> _refreshLockout() async {
+    final remaining = await _controller.remainingLockout();
+    if (!mounted) return;
+    setState(() {
+      _lockoutRemaining = remaining;
+      if (remaining > Duration.zero) {
+        _status = PinLockoutException(remaining).message;
+      }
+    });
   }
 
   Future<void> _bootstrap() async {
@@ -81,6 +99,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
           ? 'Authenticate with biometrics or enter PIN'
           : 'Enter PIN (secure-element sealed blob)';
     });
+    await _refreshLockout();
   }
 
   Future<void> _onBiometric() async {
@@ -100,21 +119,42 @@ class _UnlockScreenState extends State<UnlockScreen> {
   }
 
   Future<void> _onPinUnlock() async {
+    if (_pinSubmitting || _lockoutRemaining > Duration.zero) return;
+    setState(() => _pinSubmitting = true);
     final pin = _pin.text;
     final id = widget.publicId ?? FixtureIdentityFfi.fixturePublicId;
     try {
       final sealed = await _store.load(id);
       final publicId = await _controller.unsealWithPin(sealed, pin);
       if (!mounted) return;
+      _pin.clear();
       widget.onUnlocked(publicId);
+    } on PinLockoutException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _lockoutRemaining = e.remaining;
+        _status = e.message;
+      });
     } on IdentityStoreException catch (e) {
+      if (!mounted) return;
       if (e.code == 'NOT_FOUND') {
         setState(() => _status = 'No sealed identity yet — continue to create');
         return;
       }
-      setState(() => _status = e.message);
+      await _refreshLockout();
+      if (!mounted) return;
+      setState(() {
+        if (_lockoutRemaining > Duration.zero) {
+          _status = PinLockoutException(_lockoutRemaining).message;
+        } else {
+          _status = e.message;
+        }
+      });
     } on Object {
+      if (!mounted) return;
       setState(() => _status = 'Unlock failed');
+    } finally {
+      if (mounted) setState(() => _pinSubmitting = false);
     }
   }
 
@@ -136,6 +176,8 @@ class _UnlockScreenState extends State<UnlockScreen> {
         },
       );
     }
+
+    final locked = _lockoutRemaining > Duration.zero;
 
     return Scaffold(
       key: const Key('unlock-screen'),
@@ -163,6 +205,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
               key: const Key('unlock-pin'),
               controller: _pin,
               obscureText: true,
+              enabled: !locked,
               decoration: const InputDecoration(
                 labelText: 'PIN',
                 helperText: 'Fallback / required for unseal — never logged',
@@ -172,8 +215,8 @@ class _UnlockScreenState extends State<UnlockScreen> {
             const SizedBox(height: 12),
             FilledButton(
               key: const Key('unlock-pin-submit'),
-              onPressed: _onPinUnlock,
-              child: const Text('Unlock with PIN'),
+              onPressed: locked || _pinSubmitting ? null : _onPinUnlock,
+              child: Text(locked ? 'Locked — wait' : 'Unlock with PIN'),
             ),
             const SizedBox(height: 8),
             TextButton(
@@ -183,6 +226,16 @@ class _UnlockScreenState extends State<UnlockScreen> {
             ),
             const SizedBox(height: 16),
             Text(_status, key: const Key('unlock-status')),
+            if (locked)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  key: const Key('unlock-lockout'),
+                  'Lockout active (${_lockoutRemaining.inSeconds}s). '
+                  'Auto-wipe after N failures is not enabled (see TASK-088 residual).',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
           ],
         ),
       ),

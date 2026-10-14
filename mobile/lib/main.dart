@@ -4,6 +4,7 @@ import 'identity/identity_ffi_bridge.dart';
 import 'security/biometric_gate.dart';
 import 'security/device_integrity.dart';
 import 'security/gated_home.dart';
+import 'security/secure_pin_attempt_store.dart';
 import 'security/unlock_controller.dart';
 
 void main() {
@@ -30,6 +31,8 @@ class SovereignChatApp extends StatelessWidget {
           biometric: HostBiometricGate(),
           // TASK-087: native FFI; fixture fallback only in debug.
           ffi: IdentityFfiBridge.forApp(),
+          // TASK-088: persist attempt counters across process kill.
+          attemptStore: SecurePinAttemptStore(),
         ),
         useSecureStore: true,
       ),

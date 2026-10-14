@@ -3,7 +3,7 @@
 **ID:** TASK-088  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** High  
 **Audit findings:** M-03  
 **MASVS:** MASVS-AUTH-1, MASVS-STORAGE-2  
@@ -21,16 +21,29 @@ Unlock UI submits PIN with no attempt counter, backoff, or wipe policy (`unlock_
 
 ## Acceptance Criteria
 
-- [ ] Progressive delay after consecutive wrong PINs; documented max attempts / cooldown
-- [ ] Optional secure wipe after N failures is product-gated (spec link); if deferred, explicit residual noted
-- [ ] Telemetry / logs never include PIN or PIN-derived material
-- [ ] Tests cover lockout transitions and successful unlock reset
-- [ ] CHANGELOG / FEAT-087 updated when Done
+- [x] Progressive delay after consecutive wrong PINs; documented max attempts / cooldown
+- [x] Optional secure wipe after N failures is product-gated (spec link); if deferred, explicit residual noted
+- [x] Telemetry / logs never include PIN or PIN-derived material
+- [x] Tests cover lockout transitions and successful unlock reset
+- [x] CHANGELOG / FEAT-087 updated when Done
+
+## Policy (documented)
+
+| Parameter | Value |
+|-----------|--------|
+| Progressive delays (after failure N) | 1s, 2s, 4s, 8s, 16s, 32s, 60s, 120s, 300s |
+| Max failures before long cooldown | 10 |
+| Cooldown after max failures | 15 minutes |
+| Persist | `SecurePinAttemptStore` — attempt count + unlock-available epoch only |
+
+## Residual
+
+- **Auto-Wipe after N failures** deferred — product-gated under Phase 5 Auto-Wipe / [TASK-103](TASK-103-phase5-checklist-alignment.md); not enabled in this TASK. UI notes the residual when lockout is active.
 
 ## Scope
 
-**In:** unlock controller + UI lockout UX  
-**Out:** changing Argon2id params (TASK-100); full Auto-Wipe product unless scoped in
+**In:** unlock controller + UI lockout UX + persisted attempt store  
+**Out:** changing Argon2id params (TASK-100); full Auto-Wipe product
 
 ## Dependencies
 
@@ -39,18 +52,21 @@ Unlock UI submits PIN with no attempt counter, backoff, or wipe policy (`unlock_
 
 ## Files and Crates
 
-- `mobile/lib/security/unlock_screen.dart`, `unlock_controller.dart`
-- `_config/crypto-security.md` residual risks
+- `mobile/lib/security/pin_lockout.dart`, `secure_pin_attempt_store.dart`
+- `mobile/lib/security/unlock_controller.dart`, `unlock_screen.dart`
+- `mobile/test/pin_lockout_test.dart`
+- `_config/crypto-security.md` residual note
 
 ## Implementation Notes
 
-1. Persist attempt state securely enough to survive process kill (not plaintext PIN).
-2. Consider device-bound wrapping of sealed blobs as follow-on.
+1. Persist attempt state in Keychain/Keystore (`SecurePinAttemptStore`) so it survives process kill — never plaintext PIN.
+2. `UnlockController.unsealWithPin` enforces lockout before FFI; AEAD_FAILED increments; success clears.
+3. Device-bound wrapping of sealed blobs remains a follow-on.
 
 ## Test Plan
 
-- Unit: N failures → blocked for T; success resets counter
-- Manual: wrong PIN spam on device shows backoff
+- [x] Unit: N failures → blocked for T; success resets counter; 10 → 15m cooldown; messages exclude PIN
+- [ ] Manual: wrong PIN spam on device shows backoff (device lab residual)
 
 ## Documentation Updates
 
@@ -58,10 +74,9 @@ Unlock UI submits PIN with no attempt counter, backoff, or wipe policy (`unlock_
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

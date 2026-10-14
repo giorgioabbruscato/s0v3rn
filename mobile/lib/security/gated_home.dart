@@ -7,6 +7,7 @@ import '../identity/sealed_identity_store.dart';
 import '../identity/secure_sealed_store.dart';
 import 'biometric_gate.dart';
 import 'device_integrity.dart';
+import 'secure_pin_attempt_store.dart';
 import 'unlock_controller.dart';
 import 'unlock_screen.dart';
 
@@ -54,6 +55,7 @@ class _GatedHomeState extends State<GatedHome> {
             biometric: FixtureBiometricGate(),
             // TASK-087: native in release; debug may fall back to fixture.
             ffi: IdentityFfiBridge.forApp(),
+            attemptStore: SecurePinAttemptStore(),
           ),
       store: _store,
       publicId: widget.publicId ?? FixtureIdentityFfi.fixturePublicId,
