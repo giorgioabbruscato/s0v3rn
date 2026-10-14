@@ -56,6 +56,9 @@ Per **ADR-002** (`_config/adr/ADR-002-native-sqlcipher.md`). Server DB module (`
 - Changelog: Unreleased item referencing FEAT-047 (on implementation)
 - Mobile Auto Backup: TASK-091 sets `allowBackup=false` and excludes `domain="database"`;
   when a client SQLCipher DB lands, keep files under app `databases/` so exclusions apply
+- Mobile chat/safety durable path (TASK-097): Keystore/Keychain-sealed ciphertext-only
+  blobs until Flutter SQLCipher (`local.db` per `sovereign_storage::local_db`) is wired;
+  native SQLCipher binding remains a soft gap — no plaintext message bodies at rest either way
 
 ## How to Operate / Debug
 

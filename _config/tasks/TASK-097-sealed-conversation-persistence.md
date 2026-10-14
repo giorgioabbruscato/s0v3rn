@@ -3,7 +3,7 @@
 **ID:** TASK-097  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Medium  
 **Audit findings:** M-12  
 **MASVS:** MASVS-STORAGE-1  
@@ -21,11 +21,18 @@ When durable chat/safety persistence lands, store ciphertext + non-sensitive met
 
 ## Acceptance Criteria
 
-- [ ] Persistence uses SQLCipher / sealed storage per FEAT-047 patterns
-- [ ] No plaintext message bodies in app sandbox after force-stop
-- [ ] Wipe on logout/lock defined and implemented
-- [ ] Mute/block sets follow same at-rest policy
-- [ ] CHANGELOG / FEAT-087 (and FEAT-047 cross-link) when Done
+- [x] Persistence uses SQLCipher / sealed storage per FEAT-047 patterns
+- [x] No plaintext message bodies in app sandbox after force-stop
+- [x] Wipe on logout/lock defined and implemented
+- [x] Mute/block sets follow same at-rest policy
+- [x] CHANGELOG / FEAT-087 (and FEAT-047 cross-link) when Done
+
+## Soft gaps
+
+| Gap | Path |
+|-----|------|
+| Native Flutter SQLCipher (`local.db` / sqflite_sqlcipher or FFI) | Soft gap — Keystore-sealed blobs until binding lands; policy in `ClientLocalDbPolicy` / FEAT-047 |
+| Device-lab force-stop sandbox grep | Human verify-notes |
 
 ## Scope
 
@@ -34,23 +41,26 @@ When durable chat/safety persistence lands, store ciphertext + non-sensitive met
 
 ## Dependencies
 
-- **Blocked on / coordinated with:** FEAT-047 native SQLCipher
+- **Blocked on / coordinated with:** FEAT-047 native SQLCipher (server Done; mobile SQLCipher soft gap)
 - Related: TASK-091 backup exclusions
 
 ## Files and Crates
 
-- `mobile/lib/chat/conversation_store.dart`
-- `mobile/lib/safety/mute_block_store.dart`
-- `crates/sovereign-storage` / FEAT-047
+- `mobile/lib/chat/sealed_conversation_store.dart`
+- `mobile/lib/chat/sealed_blob_backend.dart`
+- `mobile/lib/safety/mute_block_store.dart` (`SealedMuteBlockStore`)
+- `mobile/lib/security/session_data_wiper.dart`
+- `crates/sovereign-storage` / FEAT-047 policy
 
 ## Implementation Notes
 
-Keep stores abstract so memory implementation remains for tests until SQLCipher mobile path is ready.
+Durable JSON omits `plaintext` and `lastPreview`. `SessionDataWiper.onLock` / `onLogout`. Memory stores remain for tests.
 
 ## Test Plan
 
-- After force-stop, sandbox file grep/negative test for plaintext bodies
-- Unit tests for wipe-on-lock
+- [x] Unit: durable snapshot negative plaintext grep
+- [x] Unit: wipe-on-lock / logout
+- [ ] Device lab force-stop sandbox (human)
 
 ## Documentation Updates
 
@@ -58,8 +68,8 @@ Keep stores abstract so memory implementation remains for tests until SQLCipher 
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

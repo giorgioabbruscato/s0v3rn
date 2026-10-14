@@ -1,8 +1,9 @@
 import 'conversation_models.dart';
 
-/// Local conversation index + message history (FEAT-070).
+/// Local conversation index + message history (FEAT-070 / TASK-097).
 ///
-/// Wave A: in-memory / device-sealed path. Server stores ciphertext only.
+/// Durable implementations must persist ciphertext + non-sensitive metadata
+/// only (never plaintext bodies or previews). Server stores ciphertext only.
 /// Security: do not log plaintext previews or message bodies.
 abstract class ConversationStore {
   Future<List<ConversationSummary>> listConversations();
@@ -18,6 +19,12 @@ abstract class ConversationStore {
   Future<void> updateMessage(ChatMessage message);
 
   Future<void> clearUnread(String conversationId);
+
+  /// Lock: strip in-memory plaintext / previews; keep durable ciphertext.
+  Future<void> clearSessionSecrets();
+
+  /// Logout: delete durable sealed state and memory.
+  Future<void> wipe();
 }
 
 /// In-memory store for CI / unit tests (not production persistence).
@@ -67,5 +74,42 @@ class MemoryConversationStore implements ConversationStore {
     if (c != null) {
       _conversations[conversationId] = c.copyWith(unreadCount: 0);
     }
+  }
+
+  @override
+  Future<void> clearSessionSecrets() async {
+    for (final id in _conversations.keys.toList()) {
+      final c = _conversations[id]!;
+      if (c.lastPreview != null) {
+        _conversations[id] = ConversationSummary(
+          id: c.id,
+          title: c.title,
+          kind: c.kind,
+          peerOrGroupId: c.peerOrGroupId,
+          unreadCount: c.unreadCount,
+        );
+      }
+    }
+    for (final entry in _messages.entries) {
+      for (var i = 0; i < entry.value.length; i++) {
+        final m = entry.value[i];
+        if (m.plaintext != null) {
+          entry.value[i] = ChatMessage(
+            id: m.id,
+            conversationId: m.conversationId,
+            ciphertext: m.ciphertext,
+            sentAt: m.sentAt,
+            direction: m.direction,
+            status: m.status,
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  Future<void> wipe() async {
+    _conversations.clear();
+    _messages.clear();
   }
 }

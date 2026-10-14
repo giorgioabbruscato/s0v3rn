@@ -43,10 +43,18 @@ class _GatedHomeState extends State<GatedHome> {
       widget.store ??
       (widget.useSecureStore ? SecureSealedStore() : MemorySealedStore());
 
+  void _lock() {
+    setState(() => _unlockedId = null);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.skipUnlockForTests || _unlockedId != null) {
-      return const HomeShell();
+      return HomeShell(
+        // Tests that skip unlock keep memory stores; production uses sealed.
+        useSealedPersistence: !widget.skipUnlockForTests,
+        onLockRequested: widget.skipUnlockForTests ? null : _lock,
+      );
     }
     return UnlockScreen(
       controller: widget.controller ??

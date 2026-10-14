@@ -143,7 +143,8 @@ class ConversationService {
     return out;
   }
 
-  /// Seal via FFI bridge, send ciphertext to node, persist local plaintext.
+  /// Seal via FFI bridge, send ciphertext to node, keep plaintext in session
+  /// memory only (durable stores strip plaintext — TASK-097).
   ///
   /// When [queueIfOffline] is true (FEAT-073), enqueue pending instead of
   /// throwing [ConversationErrorCode.offline].

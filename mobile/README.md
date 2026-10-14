@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Sealed conversation persistence (TASK-097)
+
+Durable chat/safety state uses Keystore/Keychain-sealed ciphertext-only blobs
+(`SealedConversationStore` / `SealedMuteBlockStore`). Plaintext bodies and
+previews stay in RAM; lock strips session secrets; logout wipes durable keys.
+Native SQLCipher `local.db` (FEAT-047) is a soft gap — same policy when wired.
+CI: `./scripts/check_sealed_conversation_persistence.sh`.
+
 ## Sensitive clipboard (TASK-096)
 
 Invite / device copy paths use `SensitiveClipboard` (`sovereign.clipboard`):

@@ -50,6 +50,9 @@ jobs:
       - name: Assert sensitive clipboard hardening (TASK-096)
         run: ./scripts/check_sensitive_clipboard.sh
 
+      - name: Assert sealed conversation persistence (TASK-097)
+        run: ./scripts/check_sealed_conversation_persistence.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest
