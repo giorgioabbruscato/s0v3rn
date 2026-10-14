@@ -1,7 +1,7 @@
 # FEAT-079: Four-domain security audit remediation
 
 **ID:** FEAT-079  
-**Status:** In progress  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -51,12 +51,12 @@ Integration: sample key → refuse start; unsigned push → `401`; store without
 - Phase: `_config/phases/04_PHASE_4_SERVER_DATABASE.md`
 - Tasks: TASK-104 … TASK-110 (new); P0 authz/TLS via TASK-078 … TASK-085
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
-- Partial Done: TASK-104…108; TASK-109 (breach appendix, retention GC, DPA checklist)
-- Remaining P1: TASK-110
-- Changelog: Unreleased item referencing FEAT-079 / TASK-104…109
+- Done: TASK-104…110 (lab key, DSAR, signed push, blahaj/rustls, CI scans, privacy ops, `.env.example`/docs)
+- Changelog: Unreleased items referencing FEAT-079 / TASK-104…110
 - Runbook: `_config/privacy/dsar-operator-runbook.md`
 - Privacy ops: `_config/privacy/breach-notification-appendix.md`, `sub-processor-dpa-checklist.md`
 - Scans: `_config/security-scans.md`
+- Env: [`.env.example`](../../.env.example)
 
 
 ## How to Operate / Debug

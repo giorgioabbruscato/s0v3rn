@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-079 TASK-110 Done: `.env.example` with `SOVEREIGN_*` placeholders; deployment/quickstart/README aligned (no stale `NODE_PRIVATE_KEY` / Grafana defaults); lab Compose banners unchanged (Secrets P1 docs)
 - FEAT-079 TASK-109 Done: Art. 33/34 breach appendix (72h), prekey/OPK/swarm/rate_limit retention GC, sub-processor/DPA checklist before live push/hosted beta (PRIV-006–008); counsel [#8] remains human
 - FEAT-079 TASK-108 Done: CI/local security scan gates — `cargo audit`, `npm audit` (web/desktop high+), gitleaks; Action SHA pins; `scripts/security_scans.sh` + `_config/security-scans.md` (SC-MED-008)
 - FEAT-079 TASK-107 Done: replace `sharks` 0.5.0 with `blahaj` 0.6 (RUSTSEC-2024-0398); bump `rustls` to 0.23.46 (SC-HIGH-006)

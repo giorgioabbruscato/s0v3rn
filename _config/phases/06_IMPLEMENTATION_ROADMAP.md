@@ -263,6 +263,11 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.14: Privacy breach / retention / DPA → [TASK-109](../tasks/TASK-109-privacy-breach-retention-dpa.md) **Done**
 - [x] Art. 33/34 appendix; prekey/OPK/swarm/rate_limit GC; sub-processor checklist (PRIV-006–008); counsel [#8] human
 
-1. **Continue autonomous loop** on security-audit P1 (next: TASK-110 `.env.example` / deployment docs).
+### Roadmap Task 12.15: Env / deployment docs → [TASK-110](../tasks/TASK-110-env-example-deployment-docs.md) **Done**
+- [x] `.env.example` (`SOVEREIGN_*` placeholders); deployment/quickstart aligned; no stale `NODE_PRIVATE_KEY` / Grafana defaults
+
+### Sprint 12 P1 / FEAT-079
+- [x] Closed (TASK-104…110)
+
+1. **Continue autonomous loop:** TASK-086 OpenAPI inventory, or promote FEAT-087 mobile MASVS drafts.
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
-3. Optional: TASK-086 OpenAPI inventory; promote mobile MASVS drafts (FEAT-087 + TASK-087…103).

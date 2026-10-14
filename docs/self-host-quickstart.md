@@ -31,8 +31,10 @@ docker compose -f docker-compose.grpc-tls.yml up --build
 ## Configuration
 
 - Defaults: `server/config/default.toml` (loopback REST/gRPC; federation **off**; lab sample key only with `SOVEREIGN_LAB`)
-- Secrets via env: `SOVEREIGN_DB_KEY_HEX`, `SOVEREIGN_GRPC_TLS_*`, `SOVEREIGN_HTTP_TLS_TERMINATED`, `SOVEREIGN_HTTP_CORS_ORIGINS`, `SOVEREIGN_IPFS_*`
+- Env template: copy [`.env.example`](../.env.example) → `.env` (gitignored); placeholders only — `openssl rand -hex 32` for `SOVEREIGN_DB_KEY_HEX`
+- Secrets via env: `SOVEREIGN_DB_KEY_HEX`, `SOVEREIGN_GRPC_TLS_*`, `SOVEREIGN_HTTP_TLS_TERMINATED`, `SOVEREIGN_HTTP_CORS_ORIGINS`, `SOVEREIGN_IPFS_*` (full list in `.env.example`)
 - Public REST: terminate TLS at a reverse proxy + HSTS, then set `SOVEREIGN_HTTP_TLS_TERMINATED=true` (TASK-084). See `_config/deployment.md`.
+- Lab Compose overlays embed sample keys under **LAB ONLY** banners — never reuse for production.
 - Operator guide: `_config/deployment.md`
 - GDPR ops: `_config/gdpr-fadp-ops.md`
 

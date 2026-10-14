@@ -4,7 +4,7 @@
 **Feature:** FEAT-079  
 **Sprint:** security-audit-2026-10-14 P1  
 **Priority:** Medium  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -14,12 +14,12 @@ Remove stale deployment guidance: either add a real `.env.example` with `SOVEREI
 
 ## Acceptance Criteria
 
-- [ ] `_config/deployment.md` (and README self-host paths) match reality: TOML + `SOVEREIGN_*` env — no instructions to copy a missing `.env.example` unless the file exists
-- [ ] If `.env.example` is added: placeholders only (never real keys); listed in `!.env.example` gitignore exception from TASK-104
-- [ ] Production-oriented Compose examples do not embed the lab `db_key_hex` / sample `SOVEREIGN_DB_KEY_HEX` without a loud lab-only banner and non-prod profile
-- [ ] Stale `NODE_PRIVATE_KEY` / unrelated Grafana credential copy-paste paths removed or clearly out-of-scope
-- [ ] Audit refs: Secrets P1 docs gap; executive summary P1 #10; companion TASK-104
-- [ ] FEAT/TASK docs + CHANGELOG cite FEAT-079 / TASK-110
+- [x] `_config/deployment.md` (and README self-host paths) match reality: TOML + `SOVEREIGN_*` env — no instructions to copy a missing `.env.example` unless the file exists
+- [x] If `.env.example` is added: placeholders only (never real keys); listed in `!.env.example` gitignore exception from TASK-104
+- [x] Production-oriented Compose examples do not embed the lab `db_key_hex` / sample `SOVEREIGN_DB_KEY_HEX` without a loud lab-only banner and non-prod profile
+- [x] Stale `NODE_PRIVATE_KEY` / unrelated Grafana credential copy-paste paths removed or clearly out-of-scope
+- [x] Audit refs: Secrets P1 docs gap; executive summary P1 #10; companion TASK-104
+- [x] FEAT/TASK docs + CHANGELOG cite FEAT-079 / TASK-110
 
 ## Scope
 
@@ -35,18 +35,18 @@ Remove stale deployment guidance: either add a real `.env.example` with `SOVEREI
 
 ## Files and Crates
 
-`_config/deployment.md`, `.env.example` (optional), `docker-compose*.yml`, `README.md` / `docs/self-host-quickstart.md` as applicable
+`_config/deployment.md`, `.env.example`, `docker-compose*.yml` banners, `README.md` / `docs/self-host-quickstart.md`, `scripts/docs_site_dry_run.sh`
 
 ## Implementation Notes
 
 1. Source: `security-audit-2026-10-14/03-secrets-audit.md` P1 docs alignment.
-2. Prefer one source of truth: either env-example **or** pure TOML docs — not both conflicting.
-3. Depends on TASK-104 gitignore exception if adding `.env.example`.
+2. Added `.env.example` with `SOVEREIGN_*` placeholders only; rewritten Quick Start to lab Compose overlays (no fictional generate-keys / Grafana stack).
+3. Lab Compose files already carry **LAB ONLY** banners + `SOVEREIGN_LAB=true`.
 
 ## Test Plan
 
-- Doc grep: no `cp .env.example` unless file present
-- Manual: follow quickstart on clean clone without inventing missing files
+- [x] `./scripts/docs_site_dry_run.sh` — requires `.env.example`; rejects stale `NODE_PRIVATE_KEY` / Grafana admin credentials / lab key in example
+- [x] Doc grep: `cp .env.example` only with file present
 
 ## Documentation Updates
 
@@ -54,10 +54,10 @@ Remove stale deployment guidance: either add a real `.env.example` with `SOVEREI
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code (docs + env template)
+- [x] Tests (dry-run gates)
+- [x] Coverage meets harness thresholds (N/A)
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes (N/A)
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

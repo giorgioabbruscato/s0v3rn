@@ -9,7 +9,7 @@ Related features:
 | FEAT | Scope | Status |
 |------|--------|--------|
 | [FEAT-078](../features/FEAT-078-api-security-hardening.md) | Capability auth, recovery, prekeys, rate/PoW/logs, gRPC mTLS, secure defaults, federation | P0 Done (TASK-086 OpenAPI remains) |
-| [FEAT-079](../features/FEAT-079-security-audit-remediation.md) | DB-key/gitignore, DSAR/GDPR claims, signed push, `sharks`/`rustls`, CI scans, privacy ops, env docs | In progress |
+| [FEAT-079](../features/FEAT-079-security-audit-remediation.md) | DB-key/gitignore, DSAR/GDPR claims, signed push, `sharks`/`rustls`, CI scans, privacy ops, env docs | **Done** |
 
 ---
 
@@ -31,7 +31,7 @@ Related features:
 | 7 | Replace/mitigate `sharks`; bump `rustls` ≥ 0.23.46 | SC-HIGH-006 | [107](../tasks/TASK-107-sharks-rustls-advisory-mitigation.md) **Done** | High | **Done** |
 | 8 | CI: `cargo audit` + `npm audit` + gitleaks; pin Action SHAs | SC-MED-008; Secrets P1 | [108](../tasks/TASK-108-ci-secret-dependency-scan-gates.md) **Done** | Medium | **Done** |
 | 9 | Breach appendix 72h; retention jobs; DPA checklist | PRIV-006–008 | [109](../tasks/TASK-109-privacy-breach-retention-dpa.md) **Done** | Medium | **Done** |
-| 10 | Align `.env.example` / deployment docs | Secrets P1 docs | [110](../tasks/TASK-110-env-example-deployment-docs.md) | Medium | Proposed |
+| 10 | Align `.env.example` / deployment docs | Secrets P1 docs | [110](../tasks/TASK-110-env-example-deployment-docs.md) **Done** | Medium | **Done** |
 
 Also promoted (inventory): [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) (OpenAPI).
 
@@ -43,5 +43,5 @@ FEAT-087 + TASK-087…103 remain under `stages/01_spec/output/` until a dedicate
 
 ## Next implement
 
-1. Next P1: TASK-110 (`.env.example` / deployment docs alignment).
+1. FEAT-079 P1 closed. Next agent work: [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) (OpenAPI) or promote FEAT-087 mobile MASVS drafts from `stages/01_spec/output/`.
 2. Keep human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) out of agent scope.

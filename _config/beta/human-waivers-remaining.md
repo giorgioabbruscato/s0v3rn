@@ -2,7 +2,7 @@
 
 Sprint 7–10 engineering checklists are **Done**. Sprint 11 agent-doable engineering is **closed** (066/069 Done; 067/068 prep Done + live residuals **waived**).
 
-**Autonomous loop continues** on Sprint 12 security-audit remediation (FEAT-078/079). See [`../sprints/15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md).
+**Autonomous loop continues** after FEAT-078/079 closeout (TASK-086 OpenAPI and/or FEAT-087 promote). See [`../sprints/15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md).
 
 Closeout steps for humans: [`human-waiver-closeout-playbook.md`](human-waiver-closeout-playbook.md).  
 Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md).
@@ -33,5 +33,5 @@ Do **not** close soft-gap issues until live evidence exists. Human-only issues c
 
 | Item | Specs |
 |------|--------|
-| Security-audit remediation | FEAT-078/079 promoted; Sprint 12 P0 **Done**; TASK-106–109 **Done**; remaining P1: TASK-110 in `15_SECURITY_AUDIT_TASKS.md` |
+| Security-audit remediation | FEAT-078 P0 **Done**; FEAT-079 P1 **Done** (TASK-104…110); next: TASK-086 or FEAT-087 promote |
 | Mobile MASVS drafts | FEAT-087 + TASK-087…103 still in `stages/01_spec/output/` (promote next or after P0) |

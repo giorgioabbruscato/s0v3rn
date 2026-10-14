@@ -10,59 +10,62 @@
 - 8GB RAM minimum (16GB recommended)
 - 100GB SSD storage minimum
 
-## Quick Start (Docker Compose)
+## Quick Start (self-host / lab)
 
-Polished FEAT-065 path: see also [`docs/self-host-quickstart.md`](../docs/self-host-quickstart.md) and the static docs site under `docs/`.
+Polished FEAT-065 path: [`docs/self-host-quickstart.md`](../docs/self-host-quickstart.md) and the static docs site under `docs/`.  
+**Config model:** TOML (`server/config/default.toml`) + optional `SOVEREIGN_*` env (TASK-110). There is **no** root `docker-compose.yml` production stack and **no** `NODE_PRIVATE_KEY` / `generate-keys` CLI in this repo.
 
-### Step 1: Clone Repository
+### Step 1: Clone
 ```bash
 git clone https://github.com/giorgioabbruscato/s0v3rn.git
 cd s0v3rn
 ```
 
-### Step 2: Generate Node Keys
-```bash
-docker run --rm -v $(pwd)/config:/config sovereignchat/node:latest generate-keys
-# Saves node_id and node_private_key to config/
-```
-
-### Step 3: Configure Environment
+### Step 2: Environment file (placeholders only)
 ```bash
 cp .env.example .env
-# Edit .env with your settings:
-# - NODE_ID (from step 2)
-# - NODE_PRIVATE_KEY (from step 2)
-# - BIND_ADDRESS (your server IP)
-# - LOG_LEVEL (info/recommended)
+# Set SOVEREIGN_DB_KEY_HEX=$(openssl rand -hex 32) for non-lab
+# Leave SOVEREIGN_LAB unset/false on any reachable host
+# Enable SOVEREIGN_CAPABILITY_AUTH_REQUIRE=true for non-lab
 ```
 
-### Step 4: Start Services
+`.env` is gitignored; `.env.example` is tracked (TASK-104). Never paste real keys into docs or Compose without a **LAB ONLY** banner.
+
+### Step 3: Local lab Compose (optional overlays)
+
+| File | Purpose |
+|------|---------|
+| `docker-compose.grpc-tls.yml` | gRPC mTLS lab (FEAT-048) — **LAB ONLY** sample DB key |
+| `docker-compose.federation.yml` | Multi-node federation lab (FEAT-050) — **LAB ONLY** |
+| `docker-compose.ipfs.yml` | Local Kubo for Large-tier (FEAT-049) |
+
 ```bash
-docker-compose up -d
-# Starts: node, prometheus, grafana
+docker build -f server/Dockerfile -t sovereign-node:local .
+docker compose -f docker-compose.grpc-tls.yml up --build
+./scripts/grpc_tls_smoke.sh
+curl -sS http://127.0.0.1:8443/health
 ```
 
-### Step 5: Verify Deployment
-```bash
-docker-compose logs -f node
-# Should show: "Node started on 0.0.0.0:8443"
-curl https://your-server:8443/health
-# Should return: {"status":"healthy"}
-```
+### Step 4: Non-lab / internet-facing (operator-owned)
 
-## Configuration Options
+1. Unique `SOVEREIGN_DB_KEY_HEX` (not the lab samples in `default.toml`).
+2. Loopback bind **or** reverse-proxy TLS + `SOVEREIGN_HTTP_TLS_TERMINATED=true` (TASK-084).
+3. gRPC mTLS off-loopback: `SOVEREIGN_GRPC_TLS_REQUIRE=true` + cert/key/client CA (TASK-083).
+4. Capability auth on: `SOVEREIGN_CAPABILITY_AUTH_REQUIRE=true` (TASK-078).
+5. Federation off until `peer_keys` + signing key enrolled (TASK-085).
+6. Do **not** copy lab Compose `SOVEREIGN_DB_KEY_HEX` / `SOVEREIGN_LAB=true` into production.
+
+## Configuration Options (`SOVEREIGN_*`)
+
+Primary knobs live in TOML; env overrides at load time (`Config::load`). Full placeholder list: [`.env.example`](../.env.example).
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| NODE_ID | auto | Unique node identifier |
-| NODE_PRIVATE_KEY | auto | Ed25519 private key |
-| BIND_ADDRESS | 0.0.0.0:8443 | API listen address |
-| LOG_LEVEL | info | Logging verbosity |
-| MAX_CONNECTIONS | 1000 | Concurrent connection limit |
-| BANDWIDTH_LIMIT_GB | 1000 | Monthly bandwidth cap |
-| SWARM_ASSIGNMENT | hash-based | Swarm assignment algorithm |
 | `SOVEREIGN_DB_KEY_HEX` | (from TOML) | 32-byte hex SQLCipher key for `data_dir/node.db` (FEAT-047). **Required unique value for non-lab** (TASK-104); never log. |
 | `SOVEREIGN_LAB` | `false` | When `true` / `1`, allows documented sample lab DB keys (local Compose/smoke only). Non-lab refuses sample keys (SC-HIGH-003). |
+| `SOVEREIGN_NODE_ID` | auto-generate | Opaque node id string (not an Ed25519 private key). |
+| `SOVEREIGN_BIND_ADDRESS` | `127.0.0.1:8443` (TOML) | REST listen address |
+| `SOVEREIGN_GRPC_ADDRESS` | `127.0.0.1:8444` (TOML) | gRPC listen address |
 | `SOVEREIGN_CAPABILITY_AUTH_REQUIRE` | `false` (lab default) | When `true`, REST `/api/v1/*` and `/federation/v1/*` require Ed25519 capability headers (TASK-078). Non-lab must enable (fail-closed). |
 | `SOVEREIGN_DATA_DIR` | (from TOML) | Directory containing encrypted `node.db` |
 | `SOVEREIGN_GRPC_TLS_REQUIRE` | `false` | When `true`, refuse start without cert/key **and** client CA (mTLS; FEAT-048 / TASK-083) |
@@ -72,9 +75,11 @@ curl https://your-server:8443/health
 | `SOVEREIGN_HTTP_TLS_TERMINATED` | `false` | When `true`, operator asserts reverse-proxy TLS+HSTS for REST (TASK-084). Required for non-lab non-loopback REST binds. |
 | `SOVEREIGN_HTTP_CORS_ORIGINS` | (empty) | Comma-separated CORS allow-list; empty = no browser ACAO (never mirrors Origin) |
 | `SOVEREIGN_FEDERATION_ENABLED` | `false` | Federation endpoints/outbound (default off; enable only with enrolled `peer_keys` + signing key) |
+| `SOVEREIGN_FEDERATION_PEERS` | (empty) | Comma-separated peer base URLs |
 | `SOVEREIGN_FEDERATION_SIGNING_KEY_HEX` | (empty) | 32-byte hex master entropy for federation Ed25519 signing (TASK-085); never log |
 | `SOVEREIGN_IPFS_LIVE` | `false` | When `true`, Large-tier uses live Kubo HTTP API (FEAT-049) |
 | `SOVEREIGN_IPFS_API` | `http://127.0.0.1:5001` | Kubo API base URL (local/compose only; not a public-cloud sole path) |
+| `RUST_LOG` | (unset) | Tracing filter; use `sovereign_node::access` for audit lines (no bodies/tokens) |
 
 ### Database encryption (FEAT-047 / ADR-002)
 
@@ -238,57 +243,51 @@ docker compose -f docker-compose.federation.yml up --build -d
 
 ## Monitoring
 
-### Prometheus Metrics
-- Access at: http://your-server:9090
-- Key metrics:
-  - `sc_messages_stored_total`
-  - `sc_active_connections`
-  - `sc_bandwidth_bytes_total`
-  - `sc_uptime_seconds`
+This repository does **not** ship a bundled Prometheus/Grafana Compose stack. Operators may scrape their own metrics/exporters; do not assume default Grafana `admin` passwords from this guide.
 
-### Grafana Dashboards
-- Access at: http://your-server:3000
-- Default credentials: admin / (from .env)
-- Pre-configured dashboards included
+Useful local signals:
+
+- `GET /health` — minimal status
+- `RUST_LOG=…,sovereign_node::access=info` — structured access audit (TASK-082; no bodies/tokens)
+- Compose logs: `docker compose -f docker-compose.grpc-tls.yml logs -f`
 
 ## Maintenance
 
 ### Backup Database
 ```bash
 # Encrypted node.db — back up the file and store SOVEREIGN_DB_KEY_HEX offline separately.
-docker-compose exec node tar -czf /backups/db-$(date +%Y%m%d).tar.gz /var/lib/sovereignchat
+# Example against the grpc-tls lab service (adjust overlay/service as needed):
+docker compose -f docker-compose.grpc-tls.yml exec sovereign-node \
+  tar -czf /tmp/db-$(date +%Y%m%d).tar.gz /var/lib/sovereignchat
 ```
 
 ### Update Node
 ```bash
-docker-compose pull
-docker-compose up -d --force-recreate
+docker compose -f docker-compose.grpc-tls.yml pull   # if using a registry image
+docker compose -f docker-compose.grpc-tls.yml up -d --build --force-recreate
 ```
 
-### Rotate Node Keys (90 days)
-```bash
-docker-compose down
-docker run --rm -v $(pwd)/config:/config sovereignchat/node:latest rotate-keys
-docker-compose up -d
-```
+### Rotate SQLCipher DB key
+There is no `rotate-keys` image command in-repo. Create a new encrypted DB under a new `SOVEREIGN_DB_KEY_HEX`, migrate offline (`Db::migrate_from_plaintext` only for soft-gap plaintext), and retire the old key (FEAT-047). Rotate gRPC PEMs by replacing cert/key/CA paths and restarting.
 
 ## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| Node won't start | Check logs: `docker-compose logs node` |
-| High memory usage | Reduce MAX_CONNECTIONS |
-| Database corruption | Restore from backup |
-| TLS certificate expired | Renew with Let's Encrypt |
+| Node won't start | Check logs; refuse messages often cite missing `SOVEREIGN_DB_KEY_HEX`, TLS, or capability auth |
+| Sample DB key refused | Non-lab profile — set a unique key or use lab Compose with `SOVEREIGN_LAB=true` only locally |
+| Database corruption | Restore encrypted backup + key; do not commit keys |
+| TLS certificate expired | Renew PEMs / reverse-proxy certs; restart node |
 
 ## Security Checklist
 
-- [ ] Firewall configured (only 8443, 9443, 10443 open)
+- [ ] Firewall configured (expose only intentional REST/gRPC ports behind TLS)
 - [x] TLS 1.3 enabled — gRPC tonic-native TLS (FEAT-048); smoke `scripts/grpc_tls_smoke.sh` / verify-notes-feat-048
-- [ ] Node keys backed up offline
+- [ ] Unique `SOVEREIGN_DB_KEY_HEX` backed up offline (never lab samples on reachable hosts)
 - [ ] Regular security updates applied
 - [x] Dependency + secret scan gates — `./scripts/security_scans.sh` / TASK-108 (SC-MED-008)
-- [ ] Monitoring alerts configured
+- [x] `.env.example` / deployment docs aligned — TASK-110 (Secrets P1 docs)
+- [ ] Operator monitoring/alerts configured (bring-your-own; not bundled)
 - [ ] Backup tested (restore procedure verified)
 
 ## Support

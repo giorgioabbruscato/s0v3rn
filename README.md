@@ -113,9 +113,9 @@ docker compose -f docker-compose.grpc-tls.yml up --build
 curl -sS http://127.0.0.1:8443/health
 ```
 
-Operator detail: [`_config/deployment.md`](_config/deployment.md) · GDPR ops: [`_config/gdpr-fadp-ops.md`](_config/gdpr-fadp-ops.md)
+Operator detail: [`_config/deployment.md`](_config/deployment.md) · Env template: [`.env.example`](.env.example) · GDPR ops: [`_config/gdpr-fadp-ops.md`](_config/gdpr-fadp-ops.md)
 
-> **Note:** Compose overlays are for **local / lab** use. Do not treat default example keys in `server/config/default.toml` as production secrets.
+> **Note:** Compose overlays are for **local / lab** use (`SOVEREIGN_LAB`). Do not treat sample keys in `server/config/default.toml` or lab Compose as production secrets. Non-lab: set a unique `SOVEREIGN_DB_KEY_HEX` from `.env.example`.
 
 ### Develop from source
 
