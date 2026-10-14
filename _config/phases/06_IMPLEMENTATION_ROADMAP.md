@@ -243,11 +243,14 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.9: Secure node defaults → [TASK-084](../tasks/TASK-084-secure-node-defaults.md) **Done**
 - [x] Loopback REST/gRPC defaults; federation off; public-bind fail-closed; CORS + security headers
 
-### Remaining P0 (agent-doable)
-- [ ] Federation peer auth → TASK-085
+### Roadmap Task 12.10: Federation peer auth → [TASK-085](../tasks/TASK-085-federation-peer-auth.md) **Done**
+- [x] Allow-list + signed handshake; lookup 404; outbound integrity; no redirects
+
+### Sprint 12 P0
+- [x] Closed (TASK-078…085 + TASK-104/105)
 
 ## Next Steps
 
-1. **Continue autonomous loop** on Sprint 12 / security-audit P0 (next: TASK-085 federation peer auth).
+1. **Continue autonomous loop** on security-audit P1 (next: TASK-106 device-signed push) or promote FEAT-087 drafts.
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).
-3. Later: promote mobile MASVS drafts (FEAT-087 + TASK-087…103) from `stages/01_spec/output/`.
+3. Optional: TASK-086 OpenAPI inventory; promote mobile MASVS drafts (FEAT-087 + TASK-087…103).

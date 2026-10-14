@@ -9,6 +9,7 @@ pub mod access_log;
 pub mod api;
 pub mod config;
 pub mod db;
+pub mod federation_auth;
 pub mod federation_client;
 pub mod grpc;
 pub mod nonce_cache;

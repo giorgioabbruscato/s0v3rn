@@ -101,6 +101,7 @@ pub fn test_app() -> (axum::Router, AppState) {
         federation: FederationConfig {
             enabled: true,
             peers: vec![],
+            ..Default::default()
         },
         ipfs: IpfsConfig::default(),
         abuse: server::config::AbuseConfig::default(),
@@ -145,6 +146,7 @@ pub fn test_app_auth_required() -> (axum::Router, AppState) {
         federation: FederationConfig {
             enabled: true,
             peers: vec![],
+            ..Default::default()
         },
         ipfs: IpfsConfig::default(),
         abuse: server::config::AbuseConfig::default(),
@@ -332,6 +334,7 @@ mod tests {
             .unwrap();
         assert_eq!(res.status(), StatusCode::OK);
 
+        // TASK-085: random / unenrolled peer must not honor-system admit.
         let hs = serde_json::json!({"peer_server":"peer.example","dpa_accepted":true});
         let res = app
             .oneshot(
@@ -344,7 +347,7 @@ mod tests {
             )
             .await
             .unwrap();
-        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(res.status(), StatusCode::FORBIDDEN);
     }
 
     #[tokio::test]

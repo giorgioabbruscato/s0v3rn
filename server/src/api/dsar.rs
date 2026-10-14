@@ -236,9 +236,10 @@ mod tests {
                 rotation_hours: 24,
             },
             federation: FederationConfig {
-                enabled: false,
-                peers: vec![],
-            },
+            enabled: false,
+            peers: vec![],
+            ..Default::default()
+        },
             ipfs: IpfsConfig::default(),
             abuse: crate::config::AbuseConfig::default(),
             http: crate::config::HttpConfig::default(),

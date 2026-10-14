@@ -71,7 +71,8 @@ curl https://your-server:8443/health
 | `SOVEREIGN_GRPC_TLS_CLIENT_CA` | (empty) | Pinned client CA PEM for mutual TLS (TASK-083) |
 | `SOVEREIGN_HTTP_TLS_TERMINATED` | `false` | When `true`, operator asserts reverse-proxy TLS+HSTS for REST (TASK-084). Required for non-lab non-loopback REST binds. |
 | `SOVEREIGN_HTTP_CORS_ORIGINS` | (empty) | Comma-separated CORS allow-list; empty = no browser ACAO (never mirrors Origin) |
-| `SOVEREIGN_FEDERATION_ENABLED` | `false` | Federation endpoints/outbound (default off until TASK-085 peer auth) |
+| `SOVEREIGN_FEDERATION_ENABLED` | `false` | Federation endpoints/outbound (default off; enable only with enrolled `peer_keys` + signing key) |
+| `SOVEREIGN_FEDERATION_SIGNING_KEY_HEX` | (empty) | 32-byte hex master entropy for federation Ed25519 signing (TASK-085); never log |
 | `SOVEREIGN_IPFS_LIVE` | `false` | When `true`, Large-tier uses live Kubo HTTP API (FEAT-049) |
 | `SOVEREIGN_IPFS_API` | `http://127.0.0.1:5001` | Kubo API base URL (local/compose only; not a public-cloud sole path) |
 
@@ -194,23 +195,25 @@ Engineering readiness pack (local only; no cloud prod / store upload):
 - Evidence: `stages/03_verify/output/verify-notes-feat-052.md`
 - Human-owned: security sign-off [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7), legal copy [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8), stores [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
 
-### Live multi-node federation (FEAT-050)
+### Live multi-node federation (FEAT-050 / TASK-085)
 
-Outbound peer URLs (`http://` or `https://`) via `[federation].peers` / `SOVEREIGN_FEDERATION_PEERS`. Automated proof does not require Docker:
+Outbound peer URLs (`http://` or `https://`) via `[federation].peers` / `SOVEREIGN_FEDERATION_PEERS`. **Peer auth (TASK-085):** enroll each peer under `[federation.peer_keys]` (node_id → Ed25519 verifying key), map URLs in `[federation.peer_node_ids]`, and set `signing_key_hex` / `SOVEREIGN_FEDERATION_SIGNING_KEY_HEX`. Random `peer_server` → `403`; unknown lookup → `404`; outbound client rejects unsigned/tampered JSON and does not follow redirects.
+
+Automated proof does not require Docker:
 
 ```bash
 ./scripts/federation_live_smoke.sh
 # or: cargo test -p server --test federation_live -- --nocapture
 ```
 
-Optional compose (≥2 containers, local only):
+Optional compose (≥2 containers, local only) uses lab configs with fixture keys:
 
 ```bash
 docker compose -f docker-compose.federation.yml up --build -d
-# node-a :18443  node-b :28443 — then re-run the smoke script
+# node-a :18443  node-b :28443 — configs: server/config/federation-lab-node-*.toml
 ```
 
-- TLS-aware: use `https://` peer bases (reqwest/rustls). Pair with FEAT-048 for gRPC TLS PEMs.
+- TLS-aware: prefer `https://` peer bases (reqwest/rustls). Pair with FEAT-048 for gRPC TLS PEMs.
 - Logs: federation target is `sovereign_node::federation` — URLs and byte lengths only; never ciphertext or sovereign IDs at info.
 - Evidence: `stages/03_verify/output/verify-notes-feat-050.md`
 

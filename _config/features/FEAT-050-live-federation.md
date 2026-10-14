@@ -18,7 +18,7 @@ Edge cases:
 
 - Peer down → timeout/retry per existing policy; clear errors.
 - TLS mismatch → fail safely; no cleartext fallback on public compose profiles.
-- Lookup miss → not-found without leaking user PII.
+- Lookup miss → HTTP `404` without claiming local home (TASK-085); no PII leak.
 
 ## Architecture
 
@@ -33,12 +33,15 @@ Extends `server/src/api/federation.rs` (FEAT-043) with outbound `FederationClien
 ## Security and Privacy
 
 - TLS-aware federation (`https://` peers); no PII in logs.
+- TASK-085: enrolled `peer_keys` + Ed25519 signed handshake/lookup/relay; outbound client verifies signatures; redirects disabled.
 - Encrypted blobs only at rest (FEAT-047).
 - Do not log recovery material or message plaintext.
 
 ## Configuration, Limits, and TTLs
 
 - Peer list / seed nodes via TOML `[federation].peers` or `SOVEREIGN_FEDERATION_PEERS`
+- Enrollment: `[federation.peer_keys]`, `[federation.peer_node_ids]`, `signing_key_hex` / `SOVEREIGN_FEDERATION_SIGNING_KEY_HEX`
+- Lab Compose configs: `server/config/federation-lab-node-*.toml`
 - Existing TTLs and rate limits unchanged
 
 ## Testing

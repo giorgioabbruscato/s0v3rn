@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-078 TASK-085 Done: federation peer auth — `peer_keys` allow-list + Ed25519 signed handshake/lookup/relay; unknown lookup `404`; outbound JSON integrity; `redirect::Policy::none()` (SC-HIGH-001 federation)
 - FEAT-078 TASK-084 Done: secure-by-default networking — loopback REST/gRPC defaults, federation off, non-lab public bind fail-closed (`http.tls_terminated` + `grpc_tls.require`), CORS allow-list, baseline security headers, explicit body limit (SC-HIGH-004)
 - FEAT-078 TASK-083 Done: gRPC mTLS (`client_ca_path` / `SOVEREIGN_GRPC_TLS_CLIENT_CA`); `require=true` mandates mutual TLS; `ReportNodeStatus` bound to peer cert SAN/CN with reputation clamp; non-lab cleartext/non-mTLS loopback-only; opaque gRPC internals (SC-HIGH-001 / SC-HIGH-004 gRPC)
 - FEAT-078 TASK-082 Done: abuse controls — per-route rate limits, message-store PoW verify, TTL/ciphertext/body caps, push capacity/TTL, structured access audit logs (SC-HIGH-005 / SC-MED-009)

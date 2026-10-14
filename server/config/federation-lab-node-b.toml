@@ -1,0 +1,37 @@
+# LAB ONLY — TASK-085 federation peer auth fixtures (not for production).
+
+[node]
+id = "node-b"
+bind_address = "0.0.0.0:8443"
+grpc_address = "0.0.0.0:8444"
+data_dir = "/var/lib/sovereignchat"
+lab = true
+db_key_hex = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+
+[node.capability_auth]
+require = false
+
+[swarm]
+assignment = "hash-based"
+rotation_hours = 24
+
+[federation]
+enabled = true
+peers = ["http://node-a:8443"]
+# 32× 0xB2
+signing_key_hex = "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+
+[federation.peer_keys]
+node-a = "188458bd8a760ac16a9dbd876879da8ea9052b8a12e047e7ff2a65ae7fedaa44"
+
+[federation.peer_node_ids]
+"http://node-a:8443" = "node-a"
+
+[http]
+tls_terminated = false
+
+[ipfs]
+live = false
+
+[abuse]
+pow_required = true

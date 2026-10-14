@@ -37,6 +37,7 @@ fn router_with_abuse(abuse: AbuseConfig) -> axum::Router {
         federation: FederationConfig {
             enabled: true,
             peers: vec![],
+            ..Default::default()
         },
         ipfs: IpfsConfig::default(),
         abuse,

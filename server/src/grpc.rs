@@ -363,9 +363,10 @@ mod tls_tests {
                 rotation_hours: 24,
             },
             federation: FederationConfig {
-                enabled: true,
-                peers: vec![],
-            },
+            enabled: true,
+            peers: vec![],
+            ..Default::default()
+        },
             ipfs: crate::config::IpfsConfig::default(),
             abuse: crate::config::AbuseConfig::default(),
             http: crate::config::HttpConfig::default(),

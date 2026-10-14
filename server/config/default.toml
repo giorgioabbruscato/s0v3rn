@@ -34,12 +34,20 @@ client_ca_path = ""
 assignment = "hash-based"
 rotation_hours = 24
 
-# TASK-084: federation off until peer auth (TASK-085). Lab Compose sets enabled=true.
+# TASK-084/085: federation off by default. Enable only with enrolled peer_keys + signing_key_hex.
+# Env: SOVEREIGN_FEDERATION_ENABLED, SOVEREIGN_FEDERATION_PEERS, SOVEREIGN_FEDERATION_SIGNING_KEY_HEX
 [federation]
 enabled = false
 # Seed peers for outbound federation (FEAT-050). Comma-separated via SOVEREIGN_FEDERATION_PEERS.
 # Use https:// for TLS-aware peers (FEAT-048). Example compose: http://node-b:8443
 peers = []
+signing_key_hex = ""
+# Allow-list: peer node_id → Ed25519 verifying key (32-byte hex). Random peer_server → 403.
+# [federation.peer_keys]
+# node-b = "<64 hex>"
+# URL → node_id for outbound response verification:
+# [federation.peer_node_ids]
+# "http://node-b:8443" = "node-b"
 
 # TASK-084: REST hardening. Non-lab non-loopback requires tls_terminated=true (reverse-proxy TLS+HSTS).
 # Env: SOVEREIGN_HTTP_TLS_TERMINATED, SOVEREIGN_HTTP_CORS_ORIGINS (comma-separated)

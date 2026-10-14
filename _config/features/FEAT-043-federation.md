@@ -22,7 +22,7 @@ See `server/src/api/federation.rs`.
 
 ## Security and Privacy
 
-Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher soft-gap: portable bundled SQLite + app-level seal). No PII logs.
+Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher soft-gap: portable bundled SQLite + app-level seal). No PII logs. Peer admit requires TASK-085 allow-list + signed challenge (not DPA alone).
 
 ## Configuration, Limits, and TTLs
 

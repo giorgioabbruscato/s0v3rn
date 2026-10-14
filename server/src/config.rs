@@ -1,5 +1,6 @@
 //! Node configuration (TOML + environment overrides).
 
+use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -312,12 +313,22 @@ pub struct SwarmConfig {
 /// `[federation]` table.
 #[derive(Clone, Debug, Deserialize)]
 pub struct FederationConfig {
-    /// Whether federation endpoints are enabled (default **false** until TASK-085 peer auth).
+    /// Whether federation endpoints are enabled (default **false** until peer auth is configured).
     #[serde(default)]
     pub enabled: bool,
     /// Seed peer base URLs (`http://` or `https://`) for outbound handshake/relay/lookup (FEAT-050).
     #[serde(default)]
     pub peers: Vec<String>,
+    /// Allow-listed peer `node_id` → Ed25519 verifying key (32-byte hex) (TASK-085).
+    #[serde(default)]
+    pub peer_keys: HashMap<String, String>,
+    /// Normalized peer base URL → `node_id` for outbound response verification (TASK-085).
+    #[serde(default)]
+    pub peer_node_ids: HashMap<String, String>,
+    /// This node's 32-byte hex master entropy for federation Ed25519 signing (TASK-085).
+    /// Never log. Lab Compose may use documented fixtures; non-lab must be unique.
+    #[serde(default)]
+    pub signing_key_hex: String,
 }
 
 impl Default for FederationConfig {
@@ -325,7 +336,46 @@ impl Default for FederationConfig {
         Self {
             enabled: false,
             peers: Vec::new(),
+            peer_keys: HashMap::new(),
+            peer_node_ids: HashMap::new(),
+            signing_key_hex: String::new(),
         }
+    }
+}
+
+impl FederationConfig {
+    /// Whether `node_id` is enrolled (allow-listed with a verifying key).
+    pub fn is_enrolled(&self, node_id: &str) -> bool {
+        self.peer_keys.contains_key(node_id)
+    }
+
+    /// Parse enrolled verifying key for `node_id`.
+    pub fn verifying_key(&self, node_id: &str) -> Option<[u8; 32]> {
+        let hex = self.peer_keys.get(node_id)?;
+        let bytes = hex::decode(hex).ok()?;
+        if bytes.len() != 32 {
+            return None;
+        }
+        let mut out = [0u8; 32];
+        out.copy_from_slice(&bytes);
+        Some(out)
+    }
+
+    /// Resolve peer URL → enrolled node id (normalized trim / no trailing slash).
+    pub fn node_id_for_url(&self, url: &str) -> Option<&str> {
+        let n = url.trim().trim_end_matches('/');
+        self.peer_node_ids
+            .get(n)
+            .map(|s| s.as_str())
+            .or_else(|| {
+                self.peer_node_ids.iter().find_map(|(k, v)| {
+                    if k.trim().trim_end_matches('/') == n {
+                        Some(v.as_str())
+                    } else {
+                        None
+                    }
+                })
+            })
     }
 }
 
@@ -411,6 +461,9 @@ impl Config {
                 v.to_ascii_lowercase().as_str(),
                 "1" | "true" | "yes" | "on"
             );
+        }
+        if let Ok(v) = env::var("SOVEREIGN_FEDERATION_SIGNING_KEY_HEX") {
+            cfg.federation.signing_key_hex = v;
         }
         if let Ok(v) = env::var("SOVEREIGN_HTTP_TLS_TERMINATED") {
             cfg.http.tls_terminated = matches!(
@@ -854,6 +907,18 @@ rotation_hours = 24
             "unexpected: {msg}"
         );
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn federation_lab_toml_loads() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        for name in ["federation-lab-node-a.toml", "federation-lab-node-b.toml"] {
+            let path = root.join("config").join(name);
+            let cfg = Config::load(&path).unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(cfg.federation.enabled);
+            assert!(!cfg.federation.peer_keys.is_empty());
+            assert!(!cfg.federation.signing_key_hex.is_empty());
+        }
     }
 
     #[test]
