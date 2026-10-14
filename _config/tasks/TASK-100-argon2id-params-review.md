@@ -43,6 +43,12 @@ Revisit Argon2id memory/iterations/parallelism for the offline PIN threat model,
 
 **Raise** for new seals to **v2** (32 MiB, t=3, p=1); keep **v1** open path for existing blobs. Lockout (TASK-088) remains required. Details: `_config/crypto/argon2id-pin-kdf.md`.
 
+## Implementation Notes
+
+1. `PinKdfParams` + `PIN_KDF_V1` / `PIN_KDF_V2` / `PIN_KDF_CURRENT` in `master.rs`.
+2. Seal version byte selects params on `unseal_with_pin`; new seals write v2.
+3. No Dart KDF; FFI continues to call Rust seal/unseal.
+
 ## Dependencies
 
 - Prefer TASK-088 lockout landed or scheduled first — **Done**
