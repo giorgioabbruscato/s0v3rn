@@ -3,7 +3,7 @@
 **ID:** TASK-073  
 **Feature:** FEAT-073  
 **Sprint:** Post-M6 Wave A  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 

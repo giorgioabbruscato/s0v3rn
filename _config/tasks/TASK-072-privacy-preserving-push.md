@@ -13,12 +13,12 @@ Implement wake-only mobile push registration/dispatch and desktop notifications 
 
 ## Acceptance Criteria
 
-- [ ] Client registers opaque push token with home node
-- [ ] Provider payload contains no message body / server display names
-- [ ] Background wake → fetch → local notification (or generic “New message”)
-- [ ] Permission denied → polling-only mode documented in UI
-- [ ] Mute (FEAT-075) suppresses notifications when available
-- [ ] Unit test asserts payload allowlist; FEAT/TASK-072 Done; CHANGELOG
+- [x] Client registers opaque push token with home node
+- [x] Provider payload contains no message body / server display names
+- [x] Background wake → fetch → local notification (or generic “New message”)
+- [x] Permission denied → polling-only mode documented in UI
+- [x] Mute (FEAT-075) suppresses notifications when available
+- [x] Unit test asserts payload allowlist; FEAT/TASK-072 Done; CHANGELOG
 
 ## Scope
 
@@ -57,10 +57,10 @@ Implement wake-only mobile push registration/dispatch and desktop notifications 
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

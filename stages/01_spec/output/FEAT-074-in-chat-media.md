@@ -1,7 +1,7 @@
 # FEAT-074: In-chat media send and view
 
 **ID:** FEAT-074  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

@@ -1,7 +1,7 @@
 # FEAT-077: Self-host client node configuration
 
 **ID:** FEAT-077  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

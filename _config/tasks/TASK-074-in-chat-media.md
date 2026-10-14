@@ -13,12 +13,12 @@ Wire file crypto/tiers/IPFS into conversation composer and bubbles so users can 
 
 ## Acceptance Criteria
 
-- [ ] Attach image/file within tier limits from composer
-- [ ] Progress UI for upload/download
-- [ ] Peer can open/decrypt in-thread viewer
-- [ ] Oversize and expired states handled safely
-- [ ] Tests/fixtures without requiring real camera roll in CI
-- [ ] FEAT/TASK-074 Done; CHANGELOG
+- [x] Attach image/file within tier limits from composer
+- [x] Progress UI for upload/download
+- [x] Peer can open/decrypt in-thread viewer
+- [x] Oversize and expired states handled safely
+- [x] Tests/fixtures without requiring real camera roll in CI
+- [x] FEAT/TASK-074 Done; CHANGELOG
 
 ## Scope
 
@@ -52,10 +52,10 @@ Wire file crypto/tiers/IPFS into conversation composer and bubbles so users can 
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

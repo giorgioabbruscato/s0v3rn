@@ -1,7 +1,7 @@
 # FEAT-070: Conversation UI (list, thread, composer)
 
 **ID:** FEAT-070  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

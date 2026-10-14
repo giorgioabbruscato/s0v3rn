@@ -1,7 +1,7 @@
 # FEAT-073: Delivery status and offline send queue UX
 
 **ID:** FEAT-073  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

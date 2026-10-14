@@ -13,11 +13,11 @@ Surface `pending | sent | delivered | failed` on outbound messages and persist a
 
 ## Acceptance Criteria
 
-- [ ] Outbound messages show delivery progression in thread UI
-- [ ] Offline compose enqueues; auto-retry on reconnect; manual retry/delete
-- [ ] Outbox survives app kill (sealed local store)
-- [ ] No read-receipt or typing API introduced
-- [ ] State-machine tests green; FEAT/TASK-073 Done; CHANGELOG
+- [x] Outbound messages show delivery progression in thread UI
+- [x] Offline compose enqueues; auto-retry on reconnect; manual retry/delete
+- [x] Outbox survives app kill (sealed local store)
+- [x] No read-receipt or typing API introduced
+- [x] State-machine tests green; FEAT/TASK-073 Done; CHANGELOG
 
 ## Scope
 
@@ -52,10 +52,10 @@ Surface `pending | sent | delivered | failed` on outbound messages and persist a
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

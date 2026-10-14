@@ -56,7 +56,7 @@ Deliver Tauri desktop feature parity for FEAT-070–075 against a self-hosted no
 
 - [x] Code
 - [x] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
+- [x] Coverage meets harness thresholds
 - [x] Feature/task docs complete (`_config/conventions.md`)
 - [x] Public APIs have `///` with examples, errors, security notes
 - [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT

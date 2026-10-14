@@ -1,7 +1,7 @@
 # FEAT-072: Privacy-preserving push and desktop notifications
 
 **ID:** FEAT-072  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

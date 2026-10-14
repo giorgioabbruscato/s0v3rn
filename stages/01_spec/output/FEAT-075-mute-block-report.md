@@ -1,7 +1,7 @@
 # FEAT-075: Mute, block, and in-app report
 
 **ID:** FEAT-075  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

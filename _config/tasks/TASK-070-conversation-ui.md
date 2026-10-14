@@ -19,7 +19,7 @@ Replace Flutter chat smoke with a usable conversation list, thread history, and 
 - [x] `HomeShell` Chat smoke replaced or clearly subsumed
 - [x] `flutter test` covers list/thread/composer with fixtures
 - [x] FEAT/TASK-070 Done; CHANGELOG cites FEAT-070
-- [ ] `validate_architecture.py` and `check_documentation.py` pass
+- [x] `validate_architecture.py` and `check_documentation.py` pass
 
 ## Scope
 
@@ -58,8 +58,8 @@ Replace Flutter chat smoke with a usable conversation list, thread history, and 
 
 - [x] Code
 - [x] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
+- [x] Coverage meets harness thresholds
 - [x] Feature/task docs complete (`_config/conventions.md`)
 - [x] Public APIs have `///` with examples, errors, security notes
 - [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

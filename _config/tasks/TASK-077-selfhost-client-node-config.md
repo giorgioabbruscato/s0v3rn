@@ -13,12 +13,12 @@ Add in-app node URL settings with health check and docs link so operators and us
 
 ## Acceptance Criteria
 
-- [ ] Settings UI saves validated node base URL
-- [ ] Health check success/fail surfaced; insecure HTTP requires explicit ack
-- [ ] Chat traffic uses configured URL after save
-- [ ] In-app link to self-host quickstart / FEAT-065 docs
-- [ ] No SSO, directory, or admin plaintext features added
-- [ ] Tests for URL validation/health mock; FEAT/TASK-077 Done; CHANGELOG
+- [x] Settings UI saves validated node base URL
+- [x] Health check success/fail surfaced; insecure HTTP requires explicit ack
+- [x] Chat traffic uses configured URL after save
+- [x] In-app link to self-host quickstart / FEAT-065 docs
+- [x] No SSO, directory, or admin plaintext features added
+- [x] Tests for URL validation/health mock; FEAT/TASK-077 Done; CHANGELOG
 
 ## Scope
 
@@ -54,10 +54,10 @@ Add in-app node URL settings with health check and docs link so operators and us
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

@@ -13,11 +13,11 @@ Add user-facing mute, block, and report actions backed by local ID lists and FEA
 
 ## Acceptance Criteria
 
-- [ ] Mute suppresses notifications for that conversation
-- [ ] Block refuses outbound and hides/rejects inbound from that ID
-- [ ] Report submits opaque spam signal (FEAT-010); no message body attached
-- [ ] Blocked list UI shows crypto IDs / local labels only
-- [ ] Tests cover mute/block/report payload assertions; FEAT/TASK-075 Done; CHANGELOG
+- [x] Mute suppresses notifications for that conversation
+- [x] Block refuses outbound and hides/rejects inbound from that ID
+- [x] Report submits opaque spam signal (FEAT-010); no message body attached
+- [x] Blocked list UI shows crypto IDs / local labels only
+- [x] Tests cover mute/block/report payload assertions; FEAT/TASK-075 Done; CHANGELOG
 
 ## Scope
 
@@ -51,10 +51,10 @@ Add user-facing mute, block, and report actions backed by local ID lists and FEA
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

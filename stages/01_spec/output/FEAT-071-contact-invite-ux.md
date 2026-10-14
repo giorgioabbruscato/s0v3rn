@@ -1,7 +1,7 @@
 # FEAT-071: Contact invite UX (Sov_ ID / QR / deep link)
 
 **ID:** FEAT-071  
-**Status:** Proposed  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated

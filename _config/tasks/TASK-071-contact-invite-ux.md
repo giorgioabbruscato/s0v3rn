@@ -13,12 +13,12 @@ Ship share/add-contact UX via `Sov_` ID, QR, and deep link so users can start ch
 
 ## Acceptance Criteria
 
-- [ ] Share screen shows ID + QR; copy works
-- [ ] Add contact via paste and scan; opens/creates 1:1 thread
-- [ ] Invalid ID and lookup failure show safe errors
-- [ ] Deep link cold-start routes through unlock then confirm
-- [ ] Tests for parse/QR fixtures; no PII in artifacts
-- [ ] FEAT/TASK-071 Done; CHANGELOG cites FEAT-071
+- [x] Share screen shows ID + QR; copy works
+- [x] Add contact via paste and scan; opens/creates 1:1 thread
+- [x] Invalid ID and lookup failure show safe errors
+- [x] Deep link cold-start routes through unlock then confirm
+- [x] Tests for parse/QR fixtures; no PII in artifacts
+- [x] FEAT/TASK-071 Done; CHANGELOG cites FEAT-071
 
 ## Scope
 
@@ -55,10 +55,10 @@ Ship share/add-contact UX via `Sov_` ID, QR, and deep link so users can start ch
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

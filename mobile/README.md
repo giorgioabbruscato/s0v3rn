@@ -60,17 +60,19 @@ Manual lighting + 5-participant residuals: GitHub issues [#3](https://github.com
 
 CI proxy asserts payload decode under the &lt;3s good-lighting budget and paints QR under dim/glare `ColorFilter`s. Live optical bright/dim/glare on a physical camera remains soft gap [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3). Device timing: `QrCameraScannerPage.lastDecodeLatency`. Evidence: `stages/03_verify/output/camera-lighting-qa.md`.
 
-## Mobile beta M5 (FEAT/TASK-051)
+## Mobile beta M5 / Wave A chat (FEAT/TASK-051, FEAT-070)
 
-Home shell tabs: **Identity** (Keychain/Keystore sealed blobs) · **Verify** · **Chat smoke** (local node).
+Home shell tabs: **Identity** (Keychain/Keystore sealed blobs) · **Verify** · **Chat** (conversation list / thread / composer via FEAT-070) · **Devices**.
+
+`ChatSmokeClient` remains the ciphertext REST transport adapter for conversation send/fetch (and `./scripts/mobile_chat_smoke.sh` for local-node transport tests). It is not the HomeShell Chat tab UI.
 
 ```bash
 cd mobile && flutter test
 ./scripts/mobile_device_builds.sh android   # host APK
-./scripts/mobile_chat_smoke.sh              # local sovereign-node send+receive
+./scripts/mobile_chat_smoke.sh              # local sovereign-node ciphertext send+receive
 ```
 
-Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); Rust AEAD cdylib not in APK (`FixtureIdentityFfi`); chat smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`.
+Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); Rust AEAD cdylib not in APK (`FixtureIdentityFfi`); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
 ## Tests
 
