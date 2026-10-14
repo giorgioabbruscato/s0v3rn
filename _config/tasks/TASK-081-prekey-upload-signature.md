@@ -4,7 +4,7 @@
 **Feature:** FEAT-078  
 **Sprint:** security-audit-2026-10-14 P0  
 **Priority:** Critical  
-**Status:** Proposed  
+**Status:** Done  
 
 Status values: Proposed | In progress | Done | Cancelled
 
@@ -14,12 +14,12 @@ Require Ed25519 signature by the bundle’s identity key over canonical bundle b
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/prekeys/upload` verifies Phase-4 `signature` (identity key) before replace; forge without key → `401`
-- [ ] Reject identity_key / sovereign_id mismatch when registration binding exists
-- [ ] `consume_opk_id` only honored on identity-signed upload (or move to separate authenticated claim)
-- [ ] Clients continue to reject MITM via existing `verify_signatures` paths
-- [ ] Audit refs: **[Critical] API1: Prekey upload overwrites arbitrary sovereign_id bundles**; **[Medium] API1: Unauthorized OPK consume via upload body**; security-audit **SC-CRIT-002**; Hunt H4
-- [ ] Extends Done TASK-039; CHANGELOG
+- [x] `POST /api/v1/prekeys/upload` verifies Phase-4 `signature` (identity key) before replace; forge without key → `401`
+- [x] Reject identity_key / sovereign_id mismatch when registration binding exists
+- [x] `consume_opk_id` only honored on identity-signed upload (or move to separate authenticated claim)
+- [x] Clients continue to reject MITM via existing `verify_signatures` paths
+- [x] Audit refs: **[Critical] API1: Prekey upload overwrites arbitrary sovereign_id bundles**; **[Medium] API1: Unauthorized OPK consume via upload body**; security-audit **SC-CRIT-002**; Hunt H4
+- [x] Extends Done TASK-039; CHANGELOG
 
 ## Scope
 
@@ -39,8 +39,10 @@ Require Ed25519 signature by the bundle’s identity key over canonical bundle b
 
 ## Implementation Notes
 
-1. Align with TASK-022 client-side SPK verification — server must not accept unsigned directory writes.
-2. Compose with TASK-078 if envelope also wraps upload.
+1. Canonical: `UPLOAD|{sovereign_id}|{sha256(bundle_json)}|{consume_opk_id|-}`.
+2. `identity_key` (hex) must match `verifying_key_from_public_id(sovereign_id)`; prior bundle replace requires same identity.
+3. `consume_opk_id` applied only after signature verifies.
+4. Client SPK `verify_signatures` unchanged (TASK-022).
 
 ## Test Plan
 
@@ -53,10 +55,10 @@ Require Ed25519 signature by the bundle’s identity key over canonical bundle b
 
 ## Definition of Done
 
-- [ ] Code
-- [ ] Tests (Red-Green-Refactor complete)
-- [ ] Coverage meets harness thresholds
-- [ ] Feature/task docs complete (`_config/conventions.md`)
-- [ ] Public APIs have `///` with examples, errors, security notes
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass
+- [x] Code
+- [x] Tests (Red-Green-Refactor complete)
+- [x] Coverage meets harness thresholds
+- [x] Feature/task docs complete (`_config/conventions.md`)
+- [x] Public APIs have `///` with examples, errors, security notes
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] `python3 scripts/validate_architecture.py` and `python3 scripts/check_documentation.py` pass

@@ -10,7 +10,7 @@ Pre-key upload/download with rate limiting. Sprint 6 Task 6.4.
 
 ## Behavior
 
-GET/POST prekeys; 100/min rate; OPK consume.
+GET/POST prekeys; 100/min rate; OPK consume. Upload requires identity-signed Phase-4 `signature` over canonical upload bytes; `identity_key` must match `sovereign_id` (TASK-081 / SC-CRIT-002).
 
 ## Architecture
 
@@ -22,7 +22,7 @@ See `server/src/api/prekeys.rs`.
 
 ## Security and Privacy
 
-Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher soft-gap: portable bundled SQLite + app-level seal). No PII logs.
+Encrypted blobs only; AEAD for sensitive DB columns (SQLCipher). Unsigned/forged directory writes and unauthenticated `consume_opk_id` rejected. Client SPK `verify_signatures` still required. No PII/signature logs.
 
 ## Configuration, Limits, and TTLs
 

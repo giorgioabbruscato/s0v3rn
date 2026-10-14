@@ -4,7 +4,7 @@ pub mod capability_auth;
 mod federation;
 mod health;
 pub mod messages;
-mod prekeys;
+pub mod prekeys;
 mod push;
 mod recovery;
 mod swarm;

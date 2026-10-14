@@ -78,6 +78,13 @@ curl https://your-server:8443/health
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
+### Prekey upload identity signature (TASK-081 / SC-CRIT-002)
+
+- `POST /api/v1/prekeys/upload` requires `signature` (hex Ed25519) over `UPLOAD|{sovereign_id}|{sha256(bundle_json)}|{consume_opk_id|-}`.
+- Bundle `identity_key` (32-byte hex) must match the verifying key embedded in `sovereign_id` (`Sov_…`).
+- Forged/missing signature → `401`. `consume_opk_id` is applied only after signature verifies.
+- Clients still verify SPK signatures locally (`verify_signatures`).
+
 ### Message object authorization (TASK-080 / SC-CRIT-001)
 
 - Store requires capability proof and `owner_public_id` matching the caller; persists `owner_id`.

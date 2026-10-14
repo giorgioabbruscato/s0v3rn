@@ -238,14 +238,22 @@ mod tests {
 
     #[tokio::test]
     async fn prekeys_swarm_recovery_federation() {
+        use server::api::prekeys::{bundle_hash_hex, canonical_upload_message};
+        use sovereign_crypto::Identity;
+
         let (app, _) = test_app();
+        let identity = Identity::generate().unwrap();
+        let sid = identity.public_id().to_string();
         let bundle = serde_json::json!({
-            "identity_key": "aa",
+            "identity_key": hex::encode(identity.verifying_key_bytes()),
             "signed_pre_keys": [{"id":1}]
         });
+        let hash = bundle_hash_hex(&bundle).unwrap();
+        let msg = canonical_upload_message(&sid, &hash, None);
         let up = serde_json::json!({
-            "sovereign_id": "Sov_t",
+            "sovereign_id": sid,
             "bundle": bundle,
+            "signature": hex::encode(identity.sign(&msg)),
         });
         let res = app
             .clone()
@@ -265,7 +273,7 @@ mod tests {
             .clone()
             .oneshot(
                 Request::builder()
-                    .uri("/api/v1/prekeys/Sov_t")
+                    .uri(format!("/api/v1/prekeys/{sid}"))
                     .body(Body::empty())
                     .unwrap(),
             )
@@ -274,7 +282,7 @@ mod tests {
         assert_eq!(res.status(), StatusCode::OK);
 
         let dir: Vec<_> = (0..8).map(|i| format!("n{i}")).collect();
-        let rot = serde_json::json!({"sovereign_id":"Sov_t","directory":dir});
+        let rot = serde_json::json!({"sovereign_id": sid, "directory": dir});
         let res = app
             .clone()
             .oneshot(
