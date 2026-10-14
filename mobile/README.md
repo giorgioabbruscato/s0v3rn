@@ -52,6 +52,14 @@ Permissions: Android `CAMERA` in `AndroidManifest.xml`; iOS `NSCameraUsageDescri
 
 Manual lighting + 5-participant residuals: GitHub issues [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3), [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4). Evidence: `stages/03_verify/output/verify-notes-feat-045.md`.
 
+### Camera lighting QA (FEAT/TASK-066)
+
+```bash
+./scripts/camera_lighting_qa.sh   # CI proxy + verification tests
+```
+
+CI proxy asserts payload decode under the &lt;3s good-lighting budget and paints QR under dim/glare `ColorFilter`s. Live optical bright/dim/glare on a physical camera remains soft gap [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3). Device timing: `QrCameraScannerPage.lastDecodeLatency`. Evidence: `stages/03_verify/output/camera-lighting-qa.md`.
+
 ## Mobile beta M5 (FEAT/TASK-051)
 
 Home shell tabs: **Identity** (Keychain/Keystore sealed blobs) · **Verify** · **Chat smoke** (local node).

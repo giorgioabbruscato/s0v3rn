@@ -10,15 +10,15 @@
 2. Device builds (FEAT-044) use default `useLiveCamera: true` → `QrCameraScannerPage` (`MobileScanner`).
 3. Decoded payloads must be `sovvk1:` public verifying keys (`QrPayload`); no Dart crypto.
 
-## Camera / lighting matrix (human-owned)
+## Camera / lighting matrix (FEAT-066)
 
 | Condition | Target | Status |
 |-----------|--------|--------|
-| Bright indoor | Decode <3s | **WAIVED** — [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
-| Dim light | Record outcome | **WAIVED** — [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
-| Glare / outdoor sun | Record outcome | **WAIVED** — [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
+| Bright indoor | Decode <3s | **CI proxy PASS** (FEAT-066); live optical soft gap [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
+| Dim light | Record outcome | **CI proxy + methodology** (FEAT-066); live soft gap [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
+| Glare / outdoor sun | Record outcome | **CI proxy + methodology** (FEAT-066); live soft gap [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) |
 
-Post anonymized results on issue #3 when devices are available. No face photos or PII.
+See `stages/03_verify/output/camera-lighting-qa.md`. Post live-camera anonymized results on #3 when devices are available. No face photos or PII.
 
 ## 5-participant usability (human-owned)
 

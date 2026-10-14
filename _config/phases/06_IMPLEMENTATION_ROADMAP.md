@@ -52,7 +52,8 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 |------|---------|
 | Sprint 1–6 / FEAT-001–043 | Done (code + `_config` Status Done) |
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
-| Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065); remaining = human waivers only — see `_config/beta/human-waivers-remaining.md` |
+| Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
+| Sprint 11 (soft-gap closeout) | **In progress** — FEAT-066 Done; FEAT-067–069 drafts → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -163,8 +164,44 @@ Sprint 7 closed. Sprint 8 starts with promoted FEAT-053+; remaining `Roadmap Tas
 - [x] Self-host quickstart polished from Docker path
 - [x] Links from launch checklist and store listings
 
+## Sprint 11 — Soft-gap closeout + launch ops residuals
+
+**Duration:** 4 weeks  
+**Phase:** Post-M6  
+**Goal:** Close device-lab / host soft gaps deferred from Sprint 7–10; run human waiver closeout in parallel  
+**Authoritative checkboxes:** [`_config/sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md)
+
+### Roadmap Task 11.1: Camera lighting QA → [FEAT-066](../features/FEAT-066-camera-lighting-qa.md) / [TASK-066](../tasks/TASK-066-camera-lighting-qa.md) **Done** (live optical residual [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+- [x] Complete bright / dim / glare rows in `_config/verification-qa-checklist.md` (CI proxy + methodology)
+- [x] Successful QR decode in under 3 seconds under good lighting (CI proxy asserts)
+- [x] Anonymized evidence in verify-notes; no PII
+- [x] Update [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3) with outcomes path (comment template; live residual until device lab)
+
+### Roadmap Task 11.2: Five-participant verification study → [FEAT-067](../../stages/01_spec/output/FEAT-067-five-participant-verification.md) / [TASK-067](../../stages/01_spec/output/TASK-067-five-participant-verification.md) (closes [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)) — draft pending promote
+- [ ] Five anonymized participants complete emoji readability + match/mismatch
+- [ ] Results recorded on [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4) / verify-notes
+- [ ] CI proxy (`verification_test.dart`) remains green
+- [ ] No names, phones, or face photos in artifacts
+
+### Roadmap Task 11.3: Cover-traffic Energy Log on device → [FEAT-068](../../stages/01_spec/output/FEAT-068-cover-energy-log.md) / [TASK-068](../../stages/01_spec/output/TASK-068-cover-energy-log.md) (closes [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)) — draft pending promote
+- [ ] Real Android `batterystats` and/or iOS Energy Log per `cover-battery-profile.md` methodology
+- [ ] Confirm or adjust `CoverPolicy::beta_default()` from device evidence
+- [ ] Synthetic harness remains available; no PII in artifacts
+- [ ] Close or update [#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10)
+
+### Roadmap Task 11.4: Tauri WebView / `tauri build` → [FEAT-069](../../stages/01_spec/output/FEAT-069-tauri-webview-build.md) / [TASK-069](../../stages/01_spec/output/TASK-069-tauri-webview-build.md) (closes [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)) — draft pending promote
+- [ ] Host (or CI with WebKit) runs `tauri build` / GUI path per `desktop/README.md`
+- [ ] Identity + chat smoke via WebView or documented equivalent
+- [ ] Rust `sovereign-desktop-smoke` stays green without WebKit
+- [ ] Close or update [#12](https://github.com/giorgioabbruscato/s0v3rn/issues/12)
+
+### Parallel (non-engineering): Human waiver closeout
+
+Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) for [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) (security), [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8) (legal), [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) (store / acquisition / hosting / outreach). Not a FEAT ID; agents do not execute live hire, store upload, or user recruit.
+
 ## Next Steps
 
-1. **Engineering loop (Sprint 7–10): STOP** — checklists Done or waived; see [`_config/beta/human-waivers-remaining.md`](../beta/human-waivers-remaining.md)
-2. Humans close [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) (security), [#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8) (legal), [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) (store/acquisition/hosting/outreach)
-3. Optional soft-gap device lab items remain non-blocking (#3/#4/#10/#12)
+1. **Promote** FEAT/TASK-067–069 from `stages/01_spec/output/` when each Sprint 11 task starts (066 Done)
+2. Execute remaining Sprint 11 checklists in [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md) (11.2–11.4)
+3. Humans run [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) for [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); live lighting residual [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)
+4. Track remaining open items in [`human-waivers-remaining.md`](../beta/human-waivers-remaining.md)

@@ -28,7 +28,20 @@ class _QrCameraScannerPageState extends State<QrCameraScannerPage> {
     detectionSpeed: DetectionSpeed.normal,
     facing: CameraFacing.back,
   );
+  final Stopwatch _openWatch = Stopwatch();
   bool _handled = false;
+
+  /// Last successful live-scan decode latency (FEAT-066 device lab; no PII).
+  ///
+  /// Cleared on each page open. Operators record milliseconds only.
+  static Duration? lastDecodeLatency;
+
+  @override
+  void initState() {
+    super.initState();
+    lastDecodeLatency = null;
+    _openWatch.start();
+  }
 
   @override
   void dispose() {
@@ -49,6 +62,8 @@ class _QrCameraScannerPageState extends State<QrCameraScannerPage> {
         continue;
       }
       _handled = true;
+      _openWatch.stop();
+      lastDecodeLatency = _openWatch.elapsed;
       Navigator.of(context).pop<Uint8List>(key);
       return;
     }

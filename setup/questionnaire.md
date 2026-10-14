@@ -1,4 +1,4 @@
 # Session questionnaire
-- **Last finished:** FEAT-065 / TASK-065 (Sprint 10 Task 10.5 — public docs + self-host); Sprint 7–10 engineering loop complete
-- **Next:** None for roadmap engineering — human waivers only (`_config/beta/human-waivers-remaining.md`)
-- **Continue?** No — loop-complete readiness. Remaining ONLY human: #5/#7 security, #8 legal counsel, #9 store/acquisition/docs hosting/outreach. Soft gaps #3/#4/#10/#12 non-blocking.
+- **Last finished:** FEAT-066 / TASK-066 (Sprint 11 Task 11.1 camera lighting QA; live optical soft gap #3)
+- **Next:** Sprint 11 / FEAT-067 (five-participant verification) — promote from `stages/01_spec/output/` then implement
+- **Continue?** Yes — Sprint 11.2–11.4 remaining; parallel human playbook for #5/#7/#8/#9; live lighting residual #3

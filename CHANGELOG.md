@@ -10,6 +10,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 
 ### Added
 
+- FEAT-066 Camera lighting QA: CI proxy matrix (&lt;3s budget), ColorFilter smoke, device-lab runbook; live optical soft gap [#3] (TASK-066)
 - FEAT-065 Public docs site (`docs/`) + polished Docker self-host quickstart; external hosting waived [#9] (TASK-065)
 - FEAT-064 Node sponsorship/adoption pack: program overview, onboarding checklist, no-PII metrics (TASK-064)
 - FEAT-063 GDPR/FADP legal pack: DPIA/processing records + retention/export claims; counsel waived [#8] (TASK-063)

@@ -17,10 +17,12 @@ Record results in verify-notes when run.
 
 ## Camera / lighting (manual)
 
-- [x] Scan peer QR in bright indoor light — **waived** pending device lab ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)); plugin path wired (`mobile_scanner`)
-- [x] Scan in dim light — **waived** ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
-- [x] Scan with glare / outdoor sun — **waived** ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
-- Target: successful decode in <3 seconds when camera plugin is wired (tracked in #3)
+- [x] Scan peer QR in bright indoor light — **CI proxy PASS** (FEAT-066 `LightingQaMatrix`); live optical soft gap ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)); plugin path wired (`mobile_scanner`)
+- [x] Scan in dim light — **CI proxy row + device methodology** (FEAT-066); live optical soft gap ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+- [x] Scan with glare / outdoor sun — **CI proxy row + device methodology** (FEAT-066); live optical soft gap ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+- Target: successful decode in <3 seconds — **CI proxy asserts** payload path; live camera timing via `QrCameraScannerPage.lastDecodeLatency` when device lab available ([#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3))
+
+Evidence: `stages/03_verify/output/camera-lighting-qa.md`, `./scripts/camera_lighting_qa.sh`.
 
 ## User testing (5 participants)
 
@@ -32,3 +34,5 @@ Record results in verify-notes when run.
 ## Notes
 
 FEAT-045: live camera via `mobile_scanner` (`QrCameraScannerPage`); CI retains simulate-scan / `QrScanSession.simulate`. See `mobile/README.md` and `stages/03_verify/output/verify-notes-feat-045.md`.
+
+FEAT-066: lighting matrix CI proxy + device-lab runbook; live optical residual [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3). See `stages/03_verify/output/verify-notes-feat-066.md`.
