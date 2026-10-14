@@ -87,6 +87,14 @@ cd mobile && flutter test
 
 Soft gaps: host iOS needs full Xcode (CI `ios-no-codesign`); iOS FFI staticlib soft-gap (TASK-087); transport smoke is ciphertext REST only. Evidence: `stages/03_verify/output/verify-notes-feat-051.md`, `stages/02_implement/output/implement-notes-wave-a.md`.
 
+## Invite App Links (TASK-098)
+
+Primary share URL: `https://invite.sovereign.chat/u/<Sov_ID>` (Android App
+Links + iOS Universal Links). Custom `sovereign://u/…` is secondary. Links
+capture into `DeepLinkRouter`; after unlock, `PendingInviteHost` confirms —
+never silent add. Ops hosting: `_config/ops/invite-app-links.md` (soft gap
+until assetlinks / AASA published). CI: `./scripts/check_app_links.sh`.
+
 ## Sealed conversation persistence (TASK-097)
 
 Durable chat/safety state uses Keystore/Keychain-sealed ciphertext-only blobs

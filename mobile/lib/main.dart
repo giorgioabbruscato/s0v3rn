@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'identity/identity_ffi_bridge.dart';
+import 'invite/invite_link_listener.dart';
 import 'security/biometric_gate.dart';
 import 'security/device_integrity.dart';
 import 'security/gated_home.dart';
@@ -28,16 +29,19 @@ class SovereignChatApp extends StatelessWidget {
       // Soft gap: Host* gates need platform plugins on device lab; absent → PIN path.
       // TASK-092: obscure UI in app switcher / inactive (plus native FLAG_SECURE).
       home: ScreenPrivacyGuard(
-        child: GatedHome(
-          controller: UnlockController(
-            integrity: HostIntegrityChecker(),
-            biometric: HostBiometricGate(),
-            // TASK-087: native FFI; fixture fallback only in debug.
-            ffi: IdentityFfiBridge.forApp(),
-            // TASK-088: persist attempt counters across process kill.
-            attemptStore: SecurePinAttemptStore(),
+        // TASK-098: capture App / Universal Links before unlock; confirm after.
+        child: InviteLinkListener(
+          child: GatedHome(
+            controller: UnlockController(
+              integrity: HostIntegrityChecker(),
+              biometric: HostBiometricGate(),
+              // TASK-087: native FFI; fixture fallback only in debug.
+              ffi: IdentityFfiBridge.forApp(),
+              // TASK-088: persist attempt counters across process kill.
+              attemptStore: SecurePinAttemptStore(),
+            ),
+            useSecureStore: true,
           ),
-          useSecureStore: true,
         ),
       ),
     );

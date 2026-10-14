@@ -3,7 +3,7 @@
 **ID:** TASK-098  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Medium  
 **Audit findings:** M-13  
 **MASVS:** MASVS-PLATFORM-1  
@@ -21,11 +21,18 @@ Dart `InviteId` / `DeepLinkRouter` exist, but manifests lack `intent-filter` / `
 
 ## Acceptance Criteria
 
-- [ ] HTTPS App Links (Android) + Universal Links (iOS) registered for invite URLs
-- [ ] Custom `sovereign://` secondary only, with same confirm-after-unlock
-- [ ] Opening link after unlock shows confirm UI only (no silent add)
-- [ ] Document assetlinks / apple-app-site-association hosting requirements
-- [ ] CHANGELOG / FEAT-087 when Done
+- [x] HTTPS App Links (Android) + Universal Links (iOS) registered for invite URLs
+- [x] Custom `sovereign://` secondary only, with same confirm-after-unlock
+- [x] Opening link after unlock shows confirm UI only (no silent add)
+- [x] Document assetlinks / apple-app-site-association hosting requirements
+- [x] CHANGELOG / FEAT-087 when Done
+
+## Soft gaps
+
+| Gap | Path |
+|-----|------|
+| Live DNS + `assetlinks.json` / AASA hosting | Ops — `_config/ops/invite-app-links.md` |
+| Upload cert SHA-256 / Apple Team ID in templates | Human — Play Console / Apple Developer |
 
 ## Scope
 
@@ -38,27 +45,28 @@ Dart `InviteId` / `DeepLinkRouter` exist, but manifests lack `intent-filter` / `
 
 ## Files and Crates
 
-- `mobile/lib/invite/invite_id.dart`, `deep_link_router.dart`
-- `AndroidManifest.xml`, `Info.plist`, entitlements
-- Association files (docs or `docs/` hosting notes)
+- `mobile/lib/invite/invite_id.dart`, `deep_link_router.dart`, `invite_link_listener.dart`, `pending_invite_host.dart`
+- `AndroidManifest.xml`, `Info.plist`, `Runner.entitlements`
+- `_config/ops/invite-app-links.md` + association templates
 
 ## Implementation Notes
 
-Do not register custom scheme without the unlock-then-confirm gate already designed.
+Primary share: `https://invite.sovereign.chat/u/<Sov_ID>`. `app_links` captures URIs. `PendingInviteHost` after unlock.
 
 ## Test Plan
 
-- Manual: sibling-app spoof attempt notes; happy-path open → confirm
-- Unit tests for router remain green
+- [x] Unit/widget: HTTPS parse; confirm-not-silent-add
+- [x] Static check script
+- [ ] Device lab + live association host (human)
 
 ## Documentation Updates
 
-- FEAT-071 / FEAT-087; CHANGELOG
+- FEAT-071 / FEAT-087; CHANGELOG; ops hosting notes
 
 ## Definition of Done
 
-- [ ] Code + platform config
-- [ ] Verification notes
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Code + platform config
+- [x] Verification notes
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

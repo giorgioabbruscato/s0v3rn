@@ -286,7 +286,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-095 Done — `local_auth` OS biometric gate; PIN remains AEAD root; Keystore wrap deferred
 - [x] TASK-096 Done — sensitive clipboard (`EXTRA_IS_SENSITIVE` / iOS TTL); recovery never on path
 - [x] TASK-097 Done — sealed ciphertext-only chat/safety persistence + wipe-on-lock; SQLCipher mobile soft gap
-- [ ] Implement Medium next: TASK-098…
+- [x] TASK-098 Done — App Links / Universal Links for invites; unlock-then-confirm; association hosting soft gap
+- [ ] Implement Medium next: TASK-099…
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-098](../tasks/TASK-098-app-links-universal-links.md) (App Links / Universal Links).
+1. **Continue autonomous loop** on FEAT-087 — next: [TASK-099](../tasks/TASK-099-integrity-checker-policy.md) (integrity checker policy).
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).

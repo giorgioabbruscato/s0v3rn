@@ -19,7 +19,8 @@ class InviteShareScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final link = InviteId.deepLink(localPublicId);
+    // Primary: verified HTTPS App / Universal Link (TASK-098).
+    final link = InviteId.httpsInviteLink(localPublicId);
     final qr = InviteId.qrPayload(localPublicId);
     return Scaffold(
       key: const Key('invite-share'),
@@ -68,7 +69,13 @@ class InviteShareScreen extends StatelessWidget {
               }
             },
             icon: const Icon(Icons.link),
-            label: const Text('Copy deep link'),
+            label: const Text('Copy invite link'),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Link uses https://${InviteId.inviteHost}/u/… (App Links). '
+            'Custom sovereign:// is secondary and spoofable.',
+            style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 24),
           Center(

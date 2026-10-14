@@ -5,6 +5,7 @@ import '../identity/identity_ffi_bridge.dart';
 import '../identity/memory_sealed_store.dart';
 import '../identity/sealed_identity_store.dart';
 import '../identity/secure_sealed_store.dart';
+import '../invite/pending_invite_host.dart';
 import 'biometric_gate.dart';
 import 'device_integrity.dart';
 import 'secure_pin_attempt_store.dart';
@@ -50,10 +51,18 @@ class _GatedHomeState extends State<GatedHome> {
   @override
   Widget build(BuildContext context) {
     if (widget.skipUnlockForTests || _unlockedId != null) {
-      return HomeShell(
+      final shell = HomeShell(
         // Tests that skip unlock keep memory stores; production uses sealed.
         useSealedPersistence: !widget.skipUnlockForTests,
         onLockRequested: widget.skipUnlockForTests ? null : _lock,
+      );
+      if (widget.skipUnlockForTests || _unlockedId == null) {
+        return shell;
+      }
+      // TASK-098: unlock-then-confirm — never silent add from invite links.
+      return PendingInviteHost(
+        localPublicId: _unlockedId!,
+        child: shell,
       );
     }
     return UnlockScreen(

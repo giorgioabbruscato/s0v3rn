@@ -1,12 +1,13 @@
 import 'invite_id.dart';
 
-/// Cold-start deep link handling (FEAT-071).
+/// Cold-start deep link handling (FEAT-071 / TASK-098).
 ///
-/// Flow: parse link → require unlock → present add-contact confirm.
+/// Flow: parse link → require unlock → present add-contact confirm
+/// ([PendingInviteHost]). Never silently adds a contact.
 ///
 /// Example:
 /// ```dart
-/// final pending = DeepLinkRouter.capture('sovereign://u/Sov_x');
+/// DeepLinkRouter.capture('https://invite.sovereign.chat/u/Sov_x');
 /// // after unlock:
 /// final id = DeepLinkRouter.consume();
 /// ```
@@ -14,7 +15,7 @@ import 'invite_id.dart';
 /// Errors: invalid links are ignored (no oracle).
 ///
 /// Security: stores peer id only in memory until confirm; never logs full URI
-/// with future one-time tokens.
+/// with future one-time tokens. Custom `sovereign://` is secondary/spoofable.
 class DeepLinkRouter {
   DeepLinkRouter._();
 

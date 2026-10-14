@@ -34,7 +34,8 @@ Dependencies: FEAT-002, FEAT-011 (QR primitives), FEAT-039, FEAT-043, FEAT-070.
 ## Public APIs / UI Surfaces
 
 - Screens: `InviteShareScreen`, `AddContactScreen` (paste/scan)
-- Deep link scheme documented (e.g. `sovereign://u/<Sov_ID>` — final scheme in TASK)
+- Primary invite URL: `https://invite.sovereign.chat/u/<Sov_ID>` (App Links / Universal Links — TASK-098)
+- Secondary custom scheme: `sovereign://u/<Sov_ID>` (spoofable; unlock-then-confirm required)
 - Errors: `INVALID_ID`, `LOOKUP_FAILED`, `CAMERA_DENIED`
 
 ## Security and Privacy

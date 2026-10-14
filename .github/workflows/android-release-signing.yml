@@ -53,6 +53,9 @@ jobs:
       - name: Assert sealed conversation persistence (TASK-097)
         run: ./scripts/check_sealed_conversation_persistence.sh
 
+      - name: Assert App Links / Universal Links (TASK-098)
+        run: ./scripts/check_app_links.sh
+
   release-signed-apk:
     name: build + apksigner (secrets optional)
     runs-on: ubuntu-latest

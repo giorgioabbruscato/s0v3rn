@@ -41,6 +41,7 @@ dependencies:
   # Digests only (SPKI pin SHA-256). No AEAD/keys — those stay in Rust (TASK-090).
   crypto: ^3.0.6
   local_auth: ^3.0.2
+  app_links: ^7.2.2
 
 dev_dependencies:
   flutter_test:

@@ -17,16 +17,36 @@ void main() {
     expect(DeepLinkRouter.peek(), isNull);
   });
 
+  test('HTTPS App Link capture (primary)', () {
+    DeepLinkRouter.clear();
+    expect(
+      DeepLinkRouter.capture('https://invite.sovereign.chat/u/Sov_https'),
+      'Sov_https',
+    );
+    expect(DeepLinkRouter.consume(), 'Sov_https');
+  });
+
   test('parse Sov_ id and deep link; reject invalid', () {
     expect(InviteId.parse('Sov_alice'), 'Sov_alice');
     expect(InviteId.parse('sovereign://u/Sov_bob'), 'Sov_bob');
+    expect(
+      InviteId.parse('https://invite.sovereign.chat/u/Sov_bob'),
+      'Sov_bob',
+    );
     expect(InviteId.parse('  Sov_x  '), 'Sov_x');
     expect(InviteId.parse('not-an-id'), isNull);
     expect(InviteId.parse('sovereign://u/bad'), isNull);
+    expect(InviteId.parse('https://invite.sovereign.chat/u/bad'), isNull);
     expect(InviteId.parse('sovvk1:abc'), isNull); // verify QR, not invite
   });
 
-  test('deep link encode round-trip', () {
+  test('HTTPS invite encode round-trip (primary share)', () {
+    final link = InviteId.httpsInviteLink('Sov_carol');
+    expect(link, 'https://invite.sovereign.chat/u/Sov_carol');
+    expect(InviteId.parse(link), 'Sov_carol');
+  });
+
+  test('custom scheme remains secondary', () {
     final link = InviteId.deepLink('Sov_carol');
     expect(link, 'sovereign://u/Sov_carol');
     expect(InviteId.parse(link), 'Sov_carol');

@@ -20,6 +20,7 @@ class AddContactScreen extends StatefulWidget {
     this.onConversationReady,
     this.lookup,
     this.safety,
+    this.initialPeerId,
   });
 
   final String localPublicId;
@@ -32,14 +33,23 @@ class AddContactScreen extends StatefulWidget {
   /// Optional mute/block store (FEAT-075) — blocked peers cannot be added.
   final MuteBlockStore? safety;
 
+  /// Prefill from deep link (TASK-098). Still requires explicit Confirm — never auto-add.
+  final String? initialPeerId;
+
   @override
   State<AddContactScreen> createState() => _AddContactScreenState();
 }
 
 class _AddContactScreenState extends State<AddContactScreen> {
-  final _field = TextEditingController();
+  late final TextEditingController _field;
   String? _error;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _field = TextEditingController(text: widget.initialPeerId ?? '');
+  }
 
   @override
   void dispose() {
@@ -120,7 +130,8 @@ class _AddContactScreenState extends State<AddContactScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Paste a Sov_ ID, invite QR payload (sovid1:), or deep link. '
+              'Paste a Sov_ ID, invite QR (sovid1:), HTTPS invite link, or '
+              'sovereign:// deep link. Confirm is required — links never auto-add. '
               'Camera scan falls back to paste if permission is denied.',
             ),
             const SizedBox(height: 12),
