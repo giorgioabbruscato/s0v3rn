@@ -1,7 +1,7 @@
 # Verify notes — TASK-091 Android backup disabled
 
 **Date:** 2026-10-15  
-**Commit:** (filled at land)
+**Commit:** 8c39c5bbde6199d577eed6eec7eee201815ac57a
 
 ## Automated
 
