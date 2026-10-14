@@ -33,11 +33,15 @@ Operators must publish their own privacy notice if they offer a public node. Thi
 
 ## Data subject requests
 
-Because the design avoids PII directories, “export my account” is largely **client-side** (mnemonic / sealed identity). Operators should:
+See **`_config/privacy/dsar-operator-runbook.md`** (TASK-105).
 
-1. Confirm they do not hold plaintext identities.
-2. Delete ciphertext rows on request when a user provides message/swarm identifiers they control.
-3. Never invent a central user registry.
+Because the design avoids PII directories:
+
+1. **Erase:** `POST /api/v1/dsar/erase` with capability proof matching `sovereign_id` (fan-out: messages, prekeys, OPKs, swarm, push).
+2. **Node-held access:** `GET /api/v1/dsar/export` (opaque rows only).
+3. **Full Art. 15/20 portability:** client mnemonic / sealed backup — operators must not claim completeness from the node API.
+4. Never invent a central user registry; erasure receipts use `subject_hash` + counts only.
+5. Legal marketing copy remains blocked on counsel [#8].
 
 ## Cross-border / Switzerland
 

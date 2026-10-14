@@ -1,6 +1,7 @@
 //! REST API routers (Axum). Handlers depend only on [`crate::state::AppState`].
 
 pub mod capability_auth;
+pub mod dsar;
 mod federation;
 mod health;
 pub mod messages;
@@ -28,6 +29,7 @@ pub fn router(state: AppState) -> Router {
         .merge(recovery::router())
         .merge(federation::router())
         .merge(push::router())
+        .merge(dsar::router())
         .layer(middleware::from_fn_with_state(
             state.clone(),
             capability_middleware,

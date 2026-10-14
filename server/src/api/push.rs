@@ -19,6 +19,9 @@ pub struct RegisterBody {
     push_token: String,
     #[serde(default = "default_provider")]
     provider: String,
+    /// Optional owner `Sov_…` for DSAR unregister fan-out (TASK-105).
+    #[serde(default)]
+    owner_public_id: String,
 }
 
 fn default_provider() -> String {
@@ -41,6 +44,7 @@ async fn register(
             device_id: body.device_id,
             push_token: body.push_token,
             provider: body.provider,
+            owner_id: body.owner_public_id,
         })
         .map_err(|_| StatusCode::BAD_REQUEST)?;
     Ok(Json(RegisterOut { ok: true }))

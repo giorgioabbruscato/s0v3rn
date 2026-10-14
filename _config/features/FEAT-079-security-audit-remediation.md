@@ -51,8 +51,9 @@ Integration: sample key → refuse start; unsigned push → `401`; store without
 - Phase: `_config/phases/04_PHASE_4_SERVER_DATABASE.md`
 - Tasks: TASK-104 … TASK-110 (new); P0 authz/TLS via TASK-078 … TASK-085
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
-- Partial Done: TASK-104 (lab key refuse + `.env` gitignore)
-- Changelog: Unreleased item referencing FEAT-079 / TASK-104
+- Partial Done: TASK-104 (lab key refuse); TASK-105 (DSAR erase/export + claim alignment)
+- Changelog: Unreleased item referencing FEAT-079 / TASK-104 / TASK-105
+- Runbook: `_config/privacy/dsar-operator-runbook.md`
 
 
 ## How to Operate / Debug

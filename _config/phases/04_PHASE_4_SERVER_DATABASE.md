@@ -147,12 +147,15 @@ service NodeCommunication {
 
 ### 4.5 GDPR API Endpoints
 
-| Endpoint | GDPR Right | Implementation |
-|----------|------------|----------------|
-| `DELETE /messages/{id}` | Article 17 (Erasure) | Immediate deletion |
-| `GET /user/data` | Article 15 (Access) | Export all data |
-| `POST /data/portability` | Article 20 (Portability) | JSON export |
-| `POST /consent/withdraw` | Article 7 (Withdraw) | Account deletion |
+| Endpoint | GDPR Right | Implementation (TASK-105) |
+|----------|------------|---------------------------|
+| `DELETE /api/v1/messages/{id}` | Article 17 (per-message) | Capability + `deletion_signature` (TASK-080) |
+| `POST /api/v1/dsar/erase` | Article 17 (subject fan-out) | Capability-bound erase of node-held rows |
+| `GET /api/v1/dsar/export` | Article 15 (node-held access) | Opaque ciphertext/metadata for caller only |
+| Portability (Art. 20) | Article 20 | **Client-only** mnemonic/sealed backup — not operator-complete JSON |
+| `POST /consent/withdraw` | Article 7 | Not shipped (no account/consent registry); use erase + client wipe |
+
+Counsel [#8] gates marketing claims. Operator runbook: `_config/privacy/dsar-operator-runbook.md`.
 
 ## Deliverables
 

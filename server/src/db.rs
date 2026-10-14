@@ -40,6 +40,56 @@ pub struct Db {
     key: [u8; 32],
 }
 
+/// Row counts removed by [`Db::erase_subject`] (TASK-105).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct EraseCounts {
+    /// Messages with matching `owner_id`.
+    pub messages: u64,
+    /// Prekey bundle rows.
+    pub prekeys: u64,
+    /// Used OPK marker rows.
+    pub used_opks: u64,
+    /// Swarm assignment rows.
+    pub swarm: u64,
+}
+
+/// Swarm slice in a subject export.
+#[derive(Debug, Clone)]
+pub struct SwarmExport {
+    /// Nodes JSON as stored.
+    pub nodes_json: String,
+    /// Assignment epoch.
+    pub epoch: u64,
+}
+
+/// One message row in a subject export (ciphertext opaque to the node).
+#[derive(Debug, Clone)]
+pub struct MessageExport {
+    /// Message id.
+    pub message_id: String,
+    /// Swarm id.
+    pub swarm_id: String,
+    /// Ciphertext hex.
+    pub ciphertext_hex: String,
+    /// Expiry unix seconds.
+    pub expires_at: i64,
+}
+
+/// Node-held export for a `Sov_…` subject (not a full Art. 20 package).
+#[derive(Debug, Clone)]
+pub struct SubjectExport {
+    /// Subject public id.
+    pub sovereign_id: String,
+    /// Sealed prekey bundle JSON as hex, if present.
+    pub prekeys_bundle_hex: Option<String>,
+    /// Swarm assignment, if present.
+    pub swarm: Option<SwarmExport>,
+    /// Undelivered non-expired messages owned by the subject.
+    pub messages: Vec<MessageExport>,
+    /// Consumed OPK ids recorded for the subject.
+    pub used_opk_ids: Vec<u32>,
+}
+
 /// DB errors.
 #[derive(Debug, Error)]
 pub enum DbError {
@@ -408,6 +458,89 @@ impl Db {
             params![now],
         )? as u64;
         Ok(a + b)
+    }
+
+    /// Erase node-held rows for a subject (`Sov_…`) — DSAR Art. 17 engineering path (TASK-105).
+    ///
+    /// Removes messages owned by the subject, prekeys, used OPKs, and swarm assignment.
+    /// Does not create a PII registry; callers may hash `sovereign_id` for receipts only.
+    pub fn erase_subject(&self, sovereign_id: &str) -> Result<EraseCounts, DbError> {
+        if sovereign_id.is_empty() {
+            return Err(DbError::Invalid);
+        }
+        let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
+        let messages = conn.execute(
+            "DELETE FROM messages WHERE owner_id=?1",
+            params![sovereign_id],
+        )? as u64;
+        let prekeys = conn.execute(
+            "DELETE FROM prekeys WHERE sovereign_id=?1",
+            params![sovereign_id],
+        )? as u64;
+        let used_opks = conn.execute(
+            "DELETE FROM used_opks WHERE sovereign_id=?1",
+            params![sovereign_id],
+        )? as u64;
+        let swarm = conn.execute(
+            "DELETE FROM swarm_assign WHERE sovereign_id=?1",
+            params![sovereign_id],
+        )? as u64;
+        Ok(EraseCounts {
+            messages,
+            prekeys,
+            used_opks,
+            swarm,
+        })
+    }
+
+    /// Export node-held rows for a subject (opaque ciphertext / metadata only).
+    ///
+    /// Not a complete Art. 15/20 portability package — see DSAR runbook (client mnemonic).
+    pub fn export_subject(&self, sovereign_id: &str) -> Result<SubjectExport, DbError> {
+        if sovereign_id.is_empty() {
+            return Err(DbError::Invalid);
+        }
+        let prekeys_hex = match self.get_prekeys(sovereign_id) {
+            Ok(b) => Some(hex::encode(b)),
+            Err(DbError::NotFound) => None,
+            Err(e) => return Err(e),
+        };
+        let swarm = match self.get_swarm(sovereign_id) {
+            Ok((nodes, epoch)) => Some(SwarmExport { nodes_json: nodes, epoch }),
+            Err(DbError::NotFound) => None,
+            Err(e) => return Err(e),
+        };
+        let now = Self::now();
+        let conn = self.conn.lock().map_err(|_| DbError::Lock)?;
+        let mut stmt = conn.prepare(
+            "SELECT message_id, swarm_id, ciphertext, expires_at FROM messages
+             WHERE owner_id=?1 AND expires_at>?2",
+        )?;
+        let messages = stmt
+            .query_map(params![sovereign_id, now], |r| {
+                Ok(MessageExport {
+                    message_id: r.get(0)?,
+                    swarm_id: r.get(1)?,
+                    ciphertext_hex: hex::encode(r.get::<_, Vec<u8>>(2)?),
+                    expires_at: r.get(3)?,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut opk_stmt =
+            conn.prepare("SELECT opk_id FROM used_opks WHERE sovereign_id=?1 ORDER BY opk_id")?;
+        let used_opk_ids = opk_stmt
+            .query_map(params![sovereign_id], |r| r.get::<_, i64>(0))?
+            .collect::<Result<Vec<_>, _>>()?
+            .into_iter()
+            .map(|i| i as u32)
+            .collect();
+        Ok(SubjectExport {
+            sovereign_id: sovereign_id.to_string(),
+            prekeys_bundle_hex: prekeys_hex,
+            swarm,
+            messages,
+            used_opk_ids,
+        })
     }
 
     /// Upload sealed prekey bundle JSON.

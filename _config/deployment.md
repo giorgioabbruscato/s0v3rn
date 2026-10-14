@@ -78,6 +78,12 @@ curl https://your-server:8443/health
 - Soft-gap (plaintext) DBs: one-way migrate with `Db::migrate_from_plaintext` (see server docs / verify-notes-feat-047).
 - Rotate by creating a new encrypted DB under a new key and migrating offline; keep the key in a secret mount/env, not in git.
 
+### DSAR erase / export (TASK-105 / SC-HIGH-007–009)
+
+- `POST /api/v1/dsar/erase` — capability must match `sovereign_id`; removes messages (by owner), prekeys, used OPKs, swarm, push regs.
+- `GET /api/v1/dsar/export` — node-held opaque rows for the caller only.
+- Full Art. 15/20 portability = client mnemonic/sealed backup. Runbook: `_config/privacy/dsar-operator-runbook.md`. Counsel [#8] for marketing.
+
 ### Prekey upload identity signature (TASK-081 / SC-CRIT-002)
 
 - `POST /api/v1/prekeys/upload` requires `signature` (hex Ed25519) over `UPLOAD|{sovereign_id}|{sha256(bundle_json)}|{consume_opk_id|-}`.

@@ -29,6 +29,8 @@ pub struct PushRegistration {
     pub push_token: String,
     /// `fcm` | `apns` | `mock`.
     pub provider: String,
+    /// Optional owner `Sov_…` for DSAR unregister (TASK-105); empty if unbound.
+    pub owner_id: String,
 }
 
 /// Build a wake-only JSON object for FCM/APNs data messages.
@@ -170,6 +172,25 @@ impl PushDirectory {
         Ok(())
     }
 
+    /// Remove all registrations bound to `owner_id` (DSAR erase). Returns count removed.
+    pub fn unregister_owner(&self, owner_id: &str) -> Result<u64, String> {
+        if owner_id.is_empty() {
+            return Ok(0);
+        }
+        let mut guard = self.by_device.lock().map_err(|_| "lock".to_string())?;
+        let before = guard.len();
+        guard.retain(|_, reg| reg.owner_id != owner_id);
+        Ok((before - guard.len()) as u64)
+    }
+
+    /// Whether any device remains for `owner_id`.
+    pub fn owner_registered(&self, owner_id: &str) -> bool {
+        self.by_device
+            .lock()
+            .map(|g| g.values().any(|r| r.owner_id == owner_id))
+            .unwrap_or(false)
+    }
+
     /// Wake all registered devices via `provider` (wake-only payload).
     pub fn dispatch_wake<P: PushProvider + ?Sized>(
         &self,
@@ -205,6 +226,7 @@ mod tests {
             device_id: "dev-1".into(),
             push_token: "fcm-opaque-token-xyz".into(),
             provider: "mock".into(),
+            owner_id: "Sov_test".into(),
         })
         .unwrap();
         let mock = MockPushProvider::default();
@@ -213,6 +235,9 @@ mod tests {
         assert_eq!(sent.len(), 1);
         assert!(validate_wake_only(&sent[0].1));
         assert!(!sent[0].0.contains("opaque-token-xyz"));
+        assert!(dir.owner_registered("Sov_test"));
+        assert_eq!(dir.unregister_owner("Sov_test").unwrap(), 1);
+        assert!(!dir.owner_registered("Sov_test"));
     }
 
     #[test]

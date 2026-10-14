@@ -270,11 +270,11 @@ let session = X3DH::initiate(&my_identity, &their_prekeys)?;
 
 | Regulation            | Implementation                          | Status                |
 | --------------------- | --------------------------------------- | --------------------- |
-| **GDPR** (EU)         | Data minimization, E2EE, auto-deletion  | ✅ By Design           |
-| **Swiss FADP**        | Swiss-hosted nodes, enhanced protection | ✅ By Design           |
-| **Privacy by Design** | Article 25 GDPR                         | ✅ Core Architecture   |
-| **Data Portability**  | Article 20 GDPR                         | ✅ JSON Export         |
-| **Right to Erasure**  | Article 17 GDPR                         | ✅ TTL + Manual Delete |
+| **GDPR** (EU)         | Data minimization, E2EE, auto-deletion  | 🟡 Engineering (counsel [#8] open) |
+| **Swiss FADP**        | Swiss-hosted nodes, enhanced protection | 🟡 Engineering (counsel [#8] open) |
+| **Privacy by Design** | Article 25 GDPR                         | 🟡 Core architecture; legal clearance pending [#8] |
+| **Data Portability**  | Article 20 GDPR                         | 🟡 Client mnemonic/sealed backup; node export = opaque rows only ([TASK-105](tasks/TASK-105-dsar-erase-export-gdpr-claims.md)) |
+| **Right to Erasure**  | Article 17 GDPR                         | 🟡 TTL + proof-of-possession DSAR erase ([TASK-105](tasks/TASK-105-dsar-erase-export-gdpr-claims.md)); counsel [#8] |
 
 
 ---
@@ -344,7 +344,7 @@ sovereignchat/
 - [ ] Account recovery without central server
 - [ ] Self-hostable node (Docker)
 - [ ] Multi-device sync working
-- [ ] GDPR compliance features (export, delete, portability)
+- [x] GDPR engineering features (DSAR erase/export-by-proof — TASK-105); legal clearance [#8]
 - [ ] Modules reusable as independent crates
 - [ ] Clear module boundaries (no circular dependencies)
 
