@@ -13,7 +13,7 @@
 ## Quick Start (self-host / lab)
 
 Polished FEAT-065 path: [`docs/self-host-quickstart.md`](../docs/self-host-quickstart.md) and the static docs site under `docs/`.  
-**Config model:** TOML (`server/config/default.toml`) + optional `SOVEREIGN_*` env (TASK-110). There is **no** root `docker-compose.yml` production stack and **no** `NODE_PRIVATE_KEY` / `generate-keys` CLI in this repo.
+**Config model:** TOML (`server/config/default.toml`) + optional `SOVEREIGN_*` env (TASK-110). There is **no** root `docker-compose.yml` production stack and **no** legacy node private-key / `generate-keys` CLI in this repo.
 
 ### Step 1: Clone
 ```bash

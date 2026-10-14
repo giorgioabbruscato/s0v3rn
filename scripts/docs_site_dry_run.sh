@@ -28,8 +28,10 @@ grep -q 'self-host-quickstart' _config/store/listing-assets-checklist.md || {
 # TASK-110: deployment docs match SOVEREIGN_* + existing .env.example
 grep -q 'SOVEREIGN_DB_KEY_HEX' .env.example || { echo "MISSING SOVEREIGN_DB_KEY_HEX in .env.example"; exit 1; }
 grep -q 'cp \.env\.example' _config/deployment.md || { echo "MISSING cp .env.example in deployment.md"; exit 1; }
-if grep -qE 'NODE_PRIVATE_KEY|Default credentials: admin' _config/deployment.md; then
-  echo "STALE: NODE_PRIVATE_KEY or Grafana default credentials still in deployment.md"; exit 1
+# Stale instruction patterns only (mentions in "removed/no longer" prose are OK).
+if grep -nE 'NODE_PRIVATE_KEY|Default credentials: admin' _config/deployment.md \
+  | grep -vE 'no legacy|removed|not ship|do not assume'; then
+  echo "STALE: NODE_PRIVATE_KEY or Grafana default credentials still instructed in deployment.md"; exit 1
 fi
 if grep -qE '0123456789abcdef0123456789abcdef' .env.example; then
   echo "LAB KEY must not appear in .env.example"; exit 1
