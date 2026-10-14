@@ -48,7 +48,7 @@ Safe: `public_id`, sealed blob *length*, error enum variant names, timing metric
 
 | Threat | Mitigation in-tree | Residual |
 |--------|--------------------|----------|
-| Disk theft of sealed blob | PIN/AEAD; OS keychain; UI progressive lockout (TASK-088: 1–300s backoff, 10 fails → 15m); Argon2id v2 cost (TASK-100) | Short-PIN offline still feasible with huge compute; prefer longer PIN/passphrase; Auto-Wipe after N deferred (TASK-103) |
+| Disk theft of sealed blob | PIN/AEAD; OS keychain; UI progressive lockout (TASK-088: 1–300s backoff, 10 fails → 15m); Argon2id v2 cost (TASK-100) | Short-PIN offline still feasible with huge compute; prefer longer PIN/passphrase; Auto-Wipe after N **not shipped** (Phase 5 ⬜ product-gated) |
 | Lost device | Mnemonic + Shamir guardians | Social engineering of guardians |
 | Malicious guardian | Needs K=3; shares AEAD-sealed to guardian | Collusion of ≥3 guardians |
 | Log scraping | Redacted Debug; fixed errors | Misconfigured app logging outside crates |

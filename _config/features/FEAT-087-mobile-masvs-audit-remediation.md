@@ -1,7 +1,7 @@
 # FEAT-087: Mobile MASVS L2 audit remediation
 
 **ID:** FEAT-087  
-**Status:** In progress  
+**Status:** Done  
 **Owners:** mobile / crypto / android / ios / build  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -41,19 +41,24 @@ Device-lab seal/unseal and release fail-closed tests; `adb backup` / screenshot 
 ## Related Documents
 
 - ADRs: `_config/architecture-decisions.md` (ADR-001 key storage); `_config/ffi-flutter-identity.md`
-- Phase: `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md`
+- Phase: `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md` (§5.5 evidence matrix — TASK-103)
 - Audit: `stages/03_verify/output/mobile-security-audit.md`
 - Index (promoted): `_config/sprints/16_MOBILE_MASVS_TASKS.md`
 - Legacy draft checklist: `stages/03_verify/output/mobile-audit-tasks.md` (points here after promote)
 - Tasks: TASK-087 … TASK-103 under `_config/tasks/`
-- Changelog: Unreleased item referencing FEAT-087 when work lands
 - Network transport: `_config/security/mobile-network-transport.md` (TASK-102 / TASK-093 / TASK-090)
+- Changelog: Unreleased items referencing FEAT-087 / TASK-087…103
 
-## Progress (Sprint 13)
+## Progress (Sprint 13) — closed
 
-- TASK-087…102 **Done** (see `_config/sprints/16_MOBILE_MASVS_TASKS.md`)
-- Remaining: TASK-103 Phase 5 checklist alignment
+- TASK-087…103 **Done** (see `_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- Soft / human residuals (do **not** block FEAT engineering Done):
+  - Device-lab rows (biometric, integrity, screenshot, HTTPS smoke)
+  - iOS Xcode staticlib packaging soft gap (TASK-087)
+  - Native SQLCipher mobile soft gap (TASK-097 / FEAT-047)
+  - Auto-Wipe product-gated open (Phase 5 ⬜; lockout shipped)
+  - Store / upload key / audit / legal: [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13)
 
 ## How to Operate / Debug
 
-Re-run findings against the audit verification bullets; confirm release APK/IPA has native seal/unseal symbols and non-debug signing; document waivers only under human review with risk acceptance.
+Re-run findings against the audit verification bullets; confirm release APK/IPA has native seal/unseal symbols and non-debug signing; document waivers only under human review with risk acceptance. Do not claim store-ready MASVS L2 until human store/signing/audit residuals close.

@@ -38,7 +38,7 @@ Unlock UI submits PIN with no attempt counter, backoff, or wipe policy (`unlock_
 
 ## Residual
 
-- **Auto-Wipe after N failures** deferred — product-gated under Phase 5 Auto-Wipe / [TASK-103](TASK-103-phase5-checklist-alignment.md); not enabled in this TASK. UI notes the residual when lockout is active.
+- **Auto-Wipe after N failures** not shipped — product-gated under Phase 5 §5.5 ⬜ ([TASK-103](TASK-103-phase5-checklist-alignment.md) aligned); progressive lockout remains. UI notes the residual when lockout is active.
 
 ## Scope
 

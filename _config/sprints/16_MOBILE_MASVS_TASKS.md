@@ -7,7 +7,7 @@
 
 | FEAT | Scope | Status |
 |------|--------|--------|
-| [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) | Mobile MASVS L2 hardening (M-01–M-18 + Low) | In progress |
+| [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) | Mobile MASVS L2 hardening (M-01–M-18 + Low) | **Done** |
 
 IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
@@ -41,7 +41,7 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 | 14 | Argon2id params review | M-15 | [100](../tasks/TASK-100-argon2id-params-review.md) | Low | **Done** |
 | 15 | R8 + Dart obfuscation | M-16 | [101](../tasks/TASK-101-r8-dart-obfuscation.md) | Low | **Done** |
 | 16 | Release INTERNET + ATS alignment | M-17 | [102](../tasks/TASK-102-release-internet-ats-alignment.md) | Low | **Done** |
-| 17 | Phase 5 checklist alignment | M-21 | [103](../tasks/TASK-103-phase5-checklist-alignment.md) | Low | **In progress** |
+| 17 | Phase 5 checklist alignment | M-21 | [103](../tasks/TASK-103-phase5-checklist-alignment.md) | Low | **Done** |
 
 ## Intentionally no TASK
 
@@ -53,5 +53,6 @@ IDs **087…103** follow API-audit FEAT/TASK-078…086 without collision.
 
 ## Next implement
 
-1. **TASK-103** (Phase 5 checklist alignment) next — Low (last FEAT-087 TASK).
-2. Human waivers [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); TASK-089 upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
+Sprint 13 engineering **closed** (TASK-087…103 Done). No further agent TASK under FEAT-087.
+
+Human-owned residuals: [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9); TASK-089 upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13); device-lab soft gaps on FEAT-060 / TASK-092 / TASK-102.

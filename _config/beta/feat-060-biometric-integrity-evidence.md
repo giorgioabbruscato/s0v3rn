@@ -29,6 +29,7 @@ Details: [`../security/integrity-policy.md`](../security/integrity-policy.md)
 - Heuristics are **bypassable** (residual) — PIN/AEAD remain primary.
 - Soft gap does **not** waive PIN / Keychain sealed-blob path (FEAT-051 / TASK-087).
 - Play Integrity / DeviceCheck not wired (future / soft gap).
+- Phase 5 matrix (TASK-103): biometric / integrity rows are **🟡 soft gap** until device-lab; Auto-Wipe remains **⬜** product-gated — see [`../phases/05_PHASE_5_CLIENT_SYSTEMS.md`](../phases/05_PHASE_5_CLIENT_SYSTEMS.md) §5.5.
 
 ## Key hierarchy (Phase 5 / ADR-001) — invariant
 

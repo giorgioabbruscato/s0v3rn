@@ -91,20 +91,25 @@ CREATE TABLE group_members (
 
 ### 5.3 Key Hierarchy
 
-```
-Master Key (Device-Specific)
-  → Source: Biometric + PIN + Secure Element
-  → Storage: Never leaves secure enclave
-  → Usage: Derives all other keys
+**Authoritative (ADR-001 / FEAT-060 evidence):** PIN derives AEAD for the sealed
+identity blob; OS Keychain/Keystore holds the **opaque sealed blob** only;
+biometrics are an optional session gate (never AEAD root). See
+[`../beta/feat-060-biometric-integrity-evidence.md`](../beta/feat-060-biometric-integrity-evidence.md).
 
-Identity Key (Ed25519)
-  → Derived from: Master Key + optional Password
-  → Backup: Shamir fragments + Seed
+```
+Sealed identity blob (device-local)
+  → Unlock: PIN → Rust AEAD (sovereign-crypto FFI)
+  → Storage: OS Keychain / Keystore (opaque ciphertext)
+  → Optional gate: OS biometric (local_auth); does not unwrap AEAD
+
+Identity Key (Ed25519 / X25519)
+  → Unsealed in-process after PIN; never logged
+  → Backup: Shamir fragments + BIP-39 seed (recovery flows)
   → Rotation: Only on recovery
 
 Session Keys (Double Ratchet)
   → Derived from: X3DH handshake
-  → Backup: Encrypted in local DB
+  → Backup: Encrypted in local DB (SQLCipher path / sealed persistence)
   → Rotation: Every message
 
 File Keys (AES-256)
@@ -136,40 +141,44 @@ File Keys (AES-256)
 
 ### 5.5 Platform Security Features
 
-| Feature | iOS | Android | Desktop | Web |
-|---------|-----|---------|---------|-----|
-| Secure Enclave | ✅ | ✅ | ⚠️ | ❌ |
-| Biometric Auth | ✅ | ✅ | ⚠️ | ❌ |
-| Screenshot Prevention | ✅ | ✅ | ❌ | ❌ |
-| Jailbreak Detection | ✅ | ✅ | ⚠️ | ❌ |
-| Auto-Wipe | ✅ | ✅ | ⚠️ | ✅ |
-| Recommended Use | Primary | Primary | Secondary | Emergency |
+**Legend:** ✅ CI/static evidence · 🟡 soft gap / residual · ⬜ not shipped
+(product-gated) · ⚠️ limited secondary · ❌ not claimed
 
-Screenshot Prevention evidence (TASK-092 / FEAT-087): Android `FLAG_SECURE` in
-`MainActivity`; iOS privacy cover in `AppDelegate` + `SceneDelegate`; Flutter
-`ScreenPrivacyGuard` on app inactive/background. Device app-switcher / `adb
-screencap` lab notes: `stages/03_verify/output/verify-notes-task-092.md`. iOS
-device verify needs full Xcode (CLT soft gap). Auto-Wipe remains product-gated
-(TASK-103 / TASK-088 residual).
+| Feature | iOS | Android | Desktop | Web | Evidence |
+|---------|-----|---------|---------|-----|----------|
+| OS sealed store (Keychain/Keystore) | 🟡 | 🟡 | ⚠️ | ❌ | FEAT-051 / TASK-094; biometric-bound wrap **not** enabled (TASK-095) |
+| Biometric session gate | 🟡 | 🟡 | ⚠️ | ❌ | TASK-095 / FEAT-060; CI fixtures; device-lab human |
+| Screenshot / app-switcher | 🟡 | ✅ | ❌ | ❌ | TASK-092; iOS Xcode device-lab soft gap |
+| Jailbreak / root integrity | 🟡 | 🟡 | ⚠️ | ❌ | TASK-099 heuristics + policy; Play Integrity / DeviceCheck not wired; bypassable residual |
+| Auto-Wipe after N fails | ⬜ | ⬜ | ⬜ | ⬜ | **Not shipped** — product-gated (TASK-088 residual); progressive PIN lockout **is** shipped |
+| Recommended Use | Primary | Primary | Secondary | Emergency | Web = emergency-only with security warnings |
+
+Cross-links: [FEAT-060 evidence](../beta/feat-060-biometric-integrity-evidence.md) ·
+[FEAT-087 index](../sprints/16_MOBILE_MASVS_TASKS.md) · TASK-088 / 092 / 094 / 095 / 099.
+
+**L2 / production claims:** FEAT-087 Critical/High engineering TASKs are closed.
+Store publish, Play upload key, external audit sign-off, and device-lab rows remain
+**human-owned** ([#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13)).
+Do not claim store-ready MASVS L2 until those human residuals close.
 
 ## Deliverables
 
 | Item | Format | Location |
 |------|--------|----------|
-| Rust Core Library | Rust crate | `core/` |
+| Rust Core Library | Rust crates | `crates/` (`sovereign-crypto`, …) |
 | Flutter Mobile App | Dart | `mobile/` |
 | Tauri Desktop App | Rust + JS | `desktop/` |
 | React Web App | TypeScript | `web/` |
-| FFI Bindings | Rust | `core/ffi/` |
+| FFI Bindings | Rust | `crates/sovereign-mobile-ffi` (+ Flutter MethodChannels) |
 
 ## Acceptance Criteria
 
-- [ ] App launches in <2 seconds
-- [ ] Message send <1 second (local to network)
-- [ ] Biometric auth works on all supported devices
-- [ ] Offline mode fully functional
-- [ ] Multi-device sync completes in <30 seconds
-- [ ] Web client shows security warning
+- [ ] App launches in <2 seconds (perf — device-lab)
+- [ ] Message send <1 second local to network (perf — device-lab)
+- [x] Biometric session gate wired; PIN remains AEAD root (TASK-095 / FEAT-060); device-lab enroll = human soft gap
+- [ ] Offline mode fully functional (product/perf residual)
+- [ ] Multi-device sync completes in <30 seconds (perf — device-lab)
+- [x] Web client shows security warning (FEAT-058 emergency web)
 
 ## Dependencies
 - `flutter` (mobile UI)

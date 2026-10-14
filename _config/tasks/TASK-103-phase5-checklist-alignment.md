@@ -3,7 +3,7 @@
 **ID:** TASK-103  
 **Feature:** FEAT-087  
 **Sprint:** Post-M5 / mobile L2 hardening  
-**Status:** In progress  
+**Status:** Done  
 **Priority:** Low  
 **Audit findings:** M-21  
 **MASVS:** MASVS-AUTH-2, MASVS-RESILIENCE-1, MASVS-STORAGE-2  
@@ -21,10 +21,18 @@ Phase 5 marks several controls ✅ while mobile code shows intentional soft gaps
 
 ## Acceptance Criteria
 
-- [ ] `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md` §5.5 matches evidence or marks items open/soft-gap
-- [ ] Cross-links to FEAT-060 evidence pack and closed FEAT-087 TASKs
-- [ ] No L2 production claim language left unchecked against open Critical/High TASKs
-- [ ] CHANGELOG docs note when Done
+- [x] `_config/phases/05_PHASE_5_CLIENT_SYSTEMS.md` §5.5 matches evidence or marks items open/soft-gap
+- [x] Cross-links to FEAT-060 evidence pack and closed FEAT-087 TASKs
+- [x] No L2 production claim language left unchecked against open Critical/High TASKs
+- [x] CHANGELOG docs note when Done
+
+## Soft gaps (documented, not blocking this TASK)
+
+| Gap | Owner |
+|-----|-------|
+| Auto-Wipe after N PIN fails | Product-gated ⬜ — not shipped; lockout (TASK-088) covers progressive backoff |
+| Device-lab biometric / integrity / screenshot verify | Human soft gaps on FEAT-060 evidence + TASK-092 |
+| Store / upload key / external audit | [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13)/[#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7) |
 
 ## Scope
 
@@ -43,19 +51,23 @@ Phase 5 marks several controls ✅ while mobile code shows intentional soft gaps
 
 ## Implementation Notes
 
-Prefer “soft gap / not verified” over false ✅ until device-lab packs exist.
+1. §5.5 legend: ✅ / 🟡 / ⬜ / ⚠️ / ❌ — Auto-Wipe demoted to ⬜ product-gated.
+2. §5.3 key hierarchy aligned to ADR-001 (PIN AEAD root; OS sealed blob; biometric gate optional).
+3. Deliverables paths corrected to `crates/` + `sovereign-mobile-ffi`.
+4. Explicit “no store-ready L2 claim” until human residuals close.
 
 ## Test Plan
 
-- Doc review only; `check_documentation.py` if it covers phase refs
+- [x] Doc review; `python3 scripts/check_documentation.py`
+- [x] `python3 scripts/validate_architecture.py`
 
 ## Documentation Updates
 
-- Phase 5; FEAT-087; CHANGELOG
+- Phase 5; FEAT-087; CHANGELOG; crypto-security Auto-Wipe residual note
 
 ## Definition of Done
 
-- [ ] Docs aligned
-- [ ] Feature/task docs complete
-- [ ] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
-- [ ] Architecture/documentation scripts pass
+- [x] Docs aligned
+- [x] Feature/task docs complete
+- [x] `CHANGELOG.md` Unreleased lists this TASK or its FEAT
+- [x] Architecture/documentation scripts pass

@@ -2,7 +2,7 @@
 
 Sprint 7–10 engineering checklists are **Done**. Sprint 11 agent-doable engineering is **closed** (066/069 Done; 067/068 prep Done + live residuals **waived**).
 
-**Autonomous loop continues** on FEAT-087 mobile MASVS (TASK-103 next). See [`../sprints/16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md).
+**Autonomous engineering loop stopped** — FEAT-087 / Sprint 13 **Done** (TASK-087…103). Remaining work is human-owned (table below) or Proposed+waived soft gaps (FEAT-067/068). See [`../sprints/16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md).
 
 Closeout steps for humans: [`human-waiver-closeout-playbook.md`](human-waiver-closeout-playbook.md).  
 Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md).
@@ -30,9 +30,9 @@ Sprint 11 checklists: [`../sprints/14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_
 
 Do **not** close soft-gap issues until live evidence exists. Human-only issues close only via the playbook.
 
-## Agent follow-on (in progress)
+## Agent follow-on
 
 | Item | Specs |
 |------|--------|
-| Security-audit remediation | FEAT-078/079 **Done**; FEAT-087 **In progress** — TASK-087…102 Done; TASK-103 (`16_MOBILE_MASVS_TASKS.md`) |
-| Mobile MASVS | FEAT-087 promoted; implement High/Medium/Low TASKs |
+| Security-audit remediation | FEAT-078/079 **Done**; FEAT-087 **Done** (TASK-087…103) |
+| Mobile MASVS | Sprint 13 closed; device-lab / store / audit residuals human-owned |

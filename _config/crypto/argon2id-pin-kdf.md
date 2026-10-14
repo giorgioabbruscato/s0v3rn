@@ -48,4 +48,4 @@ cargo test -p sovereign-crypto --lib v2_derive_under_two_seconds_on_host
 
 ## Residual
 
-Short PINs remain guessable offline given unlimited compute; users should use longer PINs/passphrases. Auto-wipe after N fails is TASK-103 (separate).
+Short PINs remain guessable offline given unlimited compute; users should use longer PINs/passphrases. Auto-wipe after N fails is **not shipped** (Phase 5 ⬜ product-gated; progressive lockout via TASK-088).

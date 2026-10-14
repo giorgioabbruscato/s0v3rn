@@ -11,6 +11,7 @@ Unreleased bullets that describe real work must cite `FEAT-XXX` or `TASK-XXX`.
 ### Added
 
 - FEAT-087 + TASK-087…103 promoted: mobile MASVS L2 audit remediation specs (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
+- FEAT-087 + TASK-103 Done: Phase 5 §5.5/§5.3 aligned to mobile evidence (Auto-Wipe ⬜ product-gated; no false store L2 claim); Sprint 13 closed
 - FEAT-087 TASK-102 Done: main-manifest `INTERNET` + iOS ATS `NSAllowsArbitraryLoads=false`; paired with TASK-093 NSC/HTTPS-only; transport doc + CI assert
 - FEAT-087 TASK-101 Done: Android R8 minify/shrink + Flutter `--obfuscate --split-debug-info`; mapping/symbols gitignored / CI private artifacts
 - FEAT-087 TASK-100 Done: Argon2id PIN KDF v2 (32 MiB/t=3) for new seals; v1 open retained; TASK-088 lockout still required

@@ -55,7 +55,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
 | Sprint 11 (soft-gap closeout) | **Engineering closed** — FEAT-066/069 Done; FEAT-067/068 Proposed + **waived** soft gaps [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
 | Sprint 12 (security-audit remediation) | **Done** — FEAT-078/079 + TASK-086 OpenAPI; see [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
-| Sprint 13 (mobile MASVS L2) | **In progress** — FEAT-087 + TASK-087…103 **promoted**; implement → [`16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md) |
+| Sprint 13 (mobile MASVS L2) | **Done** — FEAT-087 + TASK-087…103; soft/human residuals documented → [`16_MOBILE_MASVS_TASKS.md`](../sprints/16_MOBILE_MASVS_TASKS.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -273,10 +273,10 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Roadmap Task 12.16: OpenAPI inventory → [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) **Done**
 - [x] `server/openapi.yaml` + Axum drift gate; Phase-4 `by-swarm` reconciliation; FEAT-078 **Done**
 
-### Roadmap Task 13.0: Mobile MASVS L2 → [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) **In progress**
+### Roadmap Task 13.0: Mobile MASVS L2 → [FEAT-087](../features/FEAT-087-mobile-masvs-audit-remediation.md) **Done**
 - [x] FEAT-087 + TASK-087…103 promoted (`_config/sprints/16_MOBILE_MASVS_TASKS.md`)
 - [x] TASK-087 Done — Android `sovereign-mobile-ffi` jniLibs + MethodChannels; iOS Xcode soft-gap + `mobile-ffi.yml`
-- [x] TASK-088 Done — progressive PIN lockout (1–300s / 10→15m); Auto-Wipe residual → TASK-103
+- [x] TASK-088 Done — progressive PIN lockout (1–300s / 10→15m); Auto-Wipe residual → Phase 5 ⬜ product-gated
 - [x] TASK-089 Done — release signing fail-closed + CI gate; human upload key [#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13) / store [#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)
 - [x] TASK-090 Done — SPKI primary+backup pinning for HTTPS node clients; rotation runbook
 - [x] TASK-091 Done — `allowBackup=false` + data extraction / backup exclusion rules + CI assert
@@ -291,7 +291,7 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 - [x] TASK-100 Done — Argon2id v2 (32 MiB/t=3) new seals; v1 open retained; lockout still required
 - [x] TASK-101 Done — R8 minify + Dart `--obfuscate` / split-debug-info; symbols private
 - [x] TASK-102 Done — main INTERNET + ATS `NSAllowsArbitraryLoads=false`; NSC/HTTPS-only paired
-- [ ] Implement Low next: TASK-103…
+- [x] TASK-103 Done — Phase 5 §5.5/§5.3 aligned to mobile evidence; Auto-Wipe ⬜; no false L2 store claim
 
-1. **Continue autonomous loop** on FEAT-087 — next: [TASK-103](../tasks/TASK-103-phase5-checklist-alignment.md) (Phase 5 checklist alignment).
-2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13).
+1. **Autonomous engineering loop:** no further agent-doable FEAT/TASK open (Sprint 13 closed).
+2. Humans (non-blocking for agent loop): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9)/[#13](https://github.com/giorgioabbruscato/s0v3rn/issues/13); FEAT-067/068 stay Proposed until live evidence.
