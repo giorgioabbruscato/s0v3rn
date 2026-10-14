@@ -95,44 +95,44 @@ CREATE TABLE recovery_vaults (
 
 ### 4.3 API Specification
 
-**Client-Server (REST):**
+**Authoritative REST inventory (TASK-086):** [`../../server/openapi.yaml`](../../server/openapi.yaml) · operator table [`../api-inventory.md`](../api-inventory.md).  
+Drift gate: `python3 scripts/check_openapi_routes.py`.
+
+**Client-Server (REST) — live sketch:**
 ```yaml
 POST /api/v1/messages
-  Request: { recipient_swarm_id, message_blob, ttl_seconds }
-  Response: { message_id, status }
+  Request: { swarm_id, ciphertext, ttl, owner_public_id, pow_*, ... }
+  Auth: capability (TASK-078); PoW/rates (TASK-082)
 
-GET /api/v1/messages/{swarm_id}
-  Request: { swarm_id, last_message_id, limit }
-  Response: { messages: [...] }
+GET /api/v1/messages/by-swarm/{swarm_id}   # LIVE (TASK-080)
+  # Historical Phase-4 name GET /api/v1/messages/{swarm_id} is NOT deployed (no redirect).
+  Response: owner-filtered sealed messages
 
 DELETE /api/v1/messages/{message_id}
-  Request: { message_id, deletion_signature }
-  Response: { status: "deleted" }
+  Request: { deletion_signature }   # shipped (TASK-080)
 
 GET /api/v1/prekeys/{sovereign_id}
-  Response: { identity_key, signed_pre_keys, one_time_pre_keys }
-
 POST /api/v1/prekeys/upload
-  Request: { sovereign_id, pre_keys, signature }
-  Response: { status: "uploaded", count }
+  Request: { sovereign_id, bundle, signature, ... }   # signature shipped (TASK-081)
 
 GET /api/v1/swarm/{sovereign_id}
-  Response: { swarm_id, node_list, public_keys }
+POST /api/v1/swarm/rotate
 
 POST /api/v1/recovery/vault
-  Request: { user_id, fragment_blob, guardian_id, ttl_hours }
-  Response: { vault_id, expires_at }
+GET /api/v1/recovery/vault/{vault_id}   # X-Sovereign-Guardian-Token (TASK-079)
+
+POST|DELETE /api/v1/devices/push       # device-signed (TASK-106)
+POST /api/v1/dsar/erase
+GET /api/v1/dsar/export
+POST /federation/v1/handshake
+POST /federation/v1/message/relay
+GET /federation/v1/user/lookup
+GET /health                            # unauthenticated
 ```
 
-**Node-Node (gRPC):**
-```protobuf
-service NodeCommunication {
-  rpc RouteMessage (OnionPacket) returns (RouteResponse);
-  rpc SyncSwarmState (SwarmState) returns (SwarmAcknowledgment);
-  rpc ReportNodeStatus (NodeHeartbeat) returns (StatusResponse);
-  rpc RequestPreKey (PreKeyRequest) returns (PreKeyResponse);
-}
-```
+**Not shipped (Wave-B / counsel — do not invent plaintext export):** `GET /user/data`, full Art. 20 server JSON, `POST /consent/withdraw`. No GraphQL, webhooks, or `crates/sovereign-api` package.
+
+**Node-Node (gRPC):** tonic `NodeService` (FEAT-048 / TASK-083 mTLS) — not OpenAPI. Historical sketch name `NodeCommunication` is superseded by the implemented service.
 
 ### 4.4 Data Retention
 
@@ -153,9 +153,10 @@ service NodeCommunication {
 | `POST /api/v1/dsar/erase` | Article 17 (subject fan-out) | Capability-bound erase of node-held rows |
 | `GET /api/v1/dsar/export` | Article 15 (node-held access) | Opaque ciphertext/metadata for caller only |
 | Portability (Art. 20) | Article 20 | **Client-only** mnemonic/sealed backup — not operator-complete JSON |
-| `POST /consent/withdraw` | Article 7 | Not shipped (no account/consent registry); use erase + client wipe |
+| `POST /consent/withdraw` | Article 7 | **Not shipped** (no account/consent registry); Wave-B / counsel [#8]; use erase + client wipe |
+| `GET /user/data` | Article 15 (legacy sketch) | **Not shipped** — use `GET /api/v1/dsar/export` |
 
-Counsel [#8] gates marketing claims. Operator runbook: `_config/privacy/dsar-operator-runbook.md`.
+Counsel [#8] gates marketing claims. Operator runbook: `_config/privacy/dsar-operator-runbook.md`. OpenAPI: `server/openapi.yaml` (TASK-086).
 
 ## Deliverables
 

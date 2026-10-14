@@ -1,7 +1,7 @@
 # FEAT-078: API security hardening (OWASP API Top 10 audit)
 
 **ID:** FEAT-078  
-**Status:** In progress  
+**Status:** Done  
 **Owners:** SovereignChat maintainers  
 
 Status values: Proposed | In progress | Done | Deprecated
@@ -57,8 +57,8 @@ Integration tests: unauthenticated → reject; valid capability → success; cro
 - Index: `_config/sprints/15_SECURITY_AUDIT_TASKS.md`
 - Prior Done surfaces: TASK-036/038/039/040/041/042/043/048
 - P0 Done: TASK-078…085 (capability middleware; recovery guardian; message BOLA; prekey PoP; abuse/PoW/rates; gRPC mTLS; secure defaults; federation peer auth)
-- Remaining on FEAT-078: TASK-086 OpenAPI inventory (P2 inventory)
-- Changelog: Unreleased item referencing FEAT-078 / TASK-078…085
+- Inventory Done: TASK-086 (`server/openapi.yaml` + `scripts/check_openapi_routes.py` + `_config/api-inventory.md`)
+- Changelog: Unreleased item referencing FEAT-078 / TASK-078…086
 
 ## How to Operate / Debug
 

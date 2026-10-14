@@ -91,3 +91,14 @@ jobs:
 
       - name: gitleaks detect
         run: gitleaks detect --source . --config .gitleaks.toml --verbose
+
+  openapi-routes:
+    name: OpenAPI route inventory (TASK-086)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Axum routes == server/openapi.yaml
+        run: python3 scripts/check_openapi_routes.py

@@ -7,7 +7,8 @@ PR/push CI and local verify for dependency advisories and secret scanning.
 | Path | Role |
 |------|------|
 | `scripts/security_scans.sh` | **Required** local / verify-stage run (private repo may have Actions disabled) |
-| `.github/workflows/security-scans.yml` | GitHub Actions: `cargo audit`, `npm audit`, gitleaks; Actions pinned to full SHAs |
+| `.github/workflows/security-scans.yml` | GitHub Actions: `cargo audit`, `npm audit`, gitleaks, OpenAPI route drift (TASK-086); Actions pinned to full SHAs |
+| `scripts/check_openapi_routes.py` | Axum `.route` set must equal `server/openapi.yaml` |
 | `.gitleaks.toml` | Allowlist for Accepted-Risk lab fixtures only |
 | `.pre-commit-config.yaml` | Optional local gitleaks hook |
 

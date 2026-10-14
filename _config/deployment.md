@@ -147,6 +147,14 @@ proxy_pass http://127.0.0.1:8443;
 - Duplicate `vault_id` → `409`. Short client ids are replaced with a server-minted 128-bit hex id.
 - Never log guardian tokens or fragment plaintext.
 
+### REST inventory / OpenAPI (TASK-086 / FEAT-078)
+
+- Machine inventory: [`../server/openapi.yaml`](../server/openapi.yaml)
+- Operator table: [`api-inventory.md`](api-inventory.md)
+- Drift gate (local/CI): `python3 scripts/check_openapi_routes.py`
+- Live message retrieve path is `GET /api/v1/messages/by-swarm/{swarm_id}` (not Phase-4’s historical `{swarm_id}`-only path).
+- No GraphQL, webhooks, or published `sovereign-api` crate.
+
 ### Capability auth (TASK-078 / FEAT-078 / ADR §4.3)
 
 - Sensitive REST routes require headers: `X-Sovereign-Capability-Id`, `X-Sovereign-Timestamp`, `X-Sovereign-Nonce`, `X-Sovereign-Signature`.

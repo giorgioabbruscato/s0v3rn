@@ -36,6 +36,8 @@ fi
 if grep -qE '0123456789abcdef0123456789abcdef' .env.example; then
   echo "LAB KEY must not appear in .env.example"; exit 1
 fi
+python3 scripts/check_openapi_routes.py
 echo "OK: FEAT-065 docs site dry-run (local/static; no cloud publish)"
 echo "OK: TASK-110 env/deployment docs alignment"
+echo "OK: TASK-086 OpenAPI route inventory"
 echo "Human public hosting → #9"

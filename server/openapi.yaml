@@ -1,0 +1,310 @@
+openapi: 3.0.3
+info:
+  title: SovereignChat node REST API
+  version: 0.1.0
+  description: |
+    Live Axum REST inventory for `sovereign-node` (TASK-086 / FEAT-078).
+    **Source of truth for path list:** `server/src/api/**/*.rs` `.route(...)` registrations;
+    `scripts/check_openapi_routes.py` fails CI/local verify on drift.
+
+    Auth: when `capability_auth.require` / `SOVEREIGN_CAPABILITY_AUTH_REQUIRE` is true,
+    `/api/v1/*` and `/federation/v1/*` require Ed25519 capability headers
+    (`X-Sovereign-Capability-Id`, `X-Sovereign-Timestamp`, `X-Sovereign-Nonce`,
+    `X-Sovereign-Signature`). `GET /health` is unauthenticated.
+
+    **Not in this inventory:** GraphQL, webhooks, or a published `sovereign-api` crate
+    (none shipped). gRPC `NodeService` is separate (tonic; see FEAT-048 / TASK-083).
+
+    **Path drift (Phase-4 historical):** Phase-4 sketched `GET /api/v1/messages/{swarm_id}`.
+    **Deployed** path is `GET /api/v1/messages/by-swarm/{swarm_id}` (TASK-080). No redirect.
+x-not-shipped:
+  - method: GET
+    path: /api/v1/messages/{swarm_id}
+    note: Superseded by /api/v1/messages/by-swarm/{swarm_id}; do not implement alias without FEAT.
+  - method: GET
+    path: /user/data
+    note: Not shipped; use GET /api/v1/dsar/export (opaque node-held) + client mnemonic (TASK-105 / FEAT-063).
+  - method: POST
+    path: /consent/withdraw
+    note: Not shipped (no consent registry); Wave-B / counsel #8 if product needs it.
+servers:
+  - url: http://127.0.0.1:8443
+    description: Default loopback REST (TASK-084)
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Liveness / status (unauthenticated)
+      tags: [health]
+      responses:
+        "200":
+          description: Minimal status JSON
+  /api/v1/messages:
+    post:
+      operationId: messagesStore
+      summary: Store sealed message ciphertext
+      tags: [messages]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Stored
+        "400":
+          description: Validation / PoW
+        "401":
+          description: Capability auth failed
+        "413":
+          description: Body/ciphertext too large
+        "429":
+          description: Rate limited
+  /api/v1/messages/by-swarm/{swarm_id}:
+    get:
+      operationId: messagesBySwarm
+      summary: Retrieve undelivered messages for capability owner in swarm
+      description: |
+        Live path (not Phase-4 `GET /api/v1/messages/{swarm_id}`).
+        Returns only rows bound to the capability `owner_id` (TASK-080).
+      tags: [messages]
+      security:
+        - CapabilityAuth: []
+      parameters:
+        - $ref: "#/components/parameters/swarm_id"
+      responses:
+        "200":
+          description: Message list (may be empty)
+        "401":
+          description: Capability auth failed
+        "404":
+          description: No visible rows / unauthorized view
+  /api/v1/messages/{message_id}:
+    delete:
+      operationId: messagesDelete
+      summary: Delete message with deletion_signature
+      tags: [messages]
+      security:
+        - CapabilityAuth: []
+      parameters:
+        - $ref: "#/components/parameters/message_id"
+      responses:
+        "200":
+          description: Deleted
+        "401":
+          description: Auth or signature failed
+        "404":
+          description: Not found
+  /api/v1/prekeys/{sovereign_id}:
+    get:
+      operationId: prekeysDownload
+      summary: Download sealed prekey bundle
+      tags: [prekeys]
+      security:
+        - CapabilityAuth: []
+      parameters:
+        - $ref: "#/components/parameters/sovereign_id"
+      responses:
+        "200":
+          description: Bundle JSON
+        "401":
+          description: Capability auth failed
+        "404":
+          description: Not found
+  /api/v1/prekeys/upload:
+    post:
+      operationId: prekeysUpload
+      summary: Upload identity-signed prekey bundle
+      description: Body includes `signature` over canonical upload message (TASK-081).
+      tags: [prekeys]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Uploaded
+        "401":
+          description: Missing/invalid identity signature or capability
+  /api/v1/swarm/{sovereign_id}:
+    get:
+      operationId: swarmGet
+      summary: Get swarm assignment
+      tags: [swarm]
+      security:
+        - CapabilityAuth: []
+      parameters:
+        - $ref: "#/components/parameters/sovereign_id"
+      responses:
+        "200":
+          description: Assignment
+        "404":
+          description: Not found
+  /api/v1/swarm/rotate:
+    post:
+      operationId: swarmRotate
+      summary: Rotate swarm assignment (capability id must match body sovereign_id)
+      tags: [swarm]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Rotated
+        "401":
+          description: Capability auth failed
+        "403":
+          description: Capability id mismatch
+  /api/v1/recovery/vault:
+    post:
+      operationId: recoveryVaultCreate
+      summary: Create recovery vault fragment (24h TTL; guardian hash stored)
+      tags: [recovery]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Created
+        "409":
+          description: Duplicate vault_id
+  /api/v1/recovery/vault/{vault_id}:
+    get:
+      operationId: recoveryVaultRetrieve
+      summary: Single-take retrieve with X-Sovereign-Guardian-Token
+      tags: [recovery]
+      security:
+        - CapabilityAuth: []
+      parameters:
+        - $ref: "#/components/parameters/vault_id"
+      responses:
+        "200":
+          description: Fragment
+        "401":
+          description: Guardian token failed
+        "404":
+          description: Missing/expired/already retrieved
+  /api/v1/devices/push:
+    post:
+      operationId: pushRegister
+      summary: Register wake-only push token (device-signed PUSH-REG)
+      tags: [push]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Registered
+        "401":
+          description: Unsigned/forged
+        "403":
+          description: Foreign device overwrite
+        "507":
+          description: Directory capacity
+    delete:
+      operationId: pushUnregister
+      summary: Unregister push token (device-signed PUSH-UNREG)
+      tags: [push]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Unregistered
+        "401":
+          description: Unsigned/forged
+  /api/v1/dsar/erase:
+    post:
+      operationId: dsarErase
+      summary: Erase node-held rows for capability-bound sovereign_id
+      tags: [dsar]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Counts / subject_hash receipt
+        "401":
+          description: Capability auth failed
+  /api/v1/dsar/export:
+    get:
+      operationId: dsarExport
+      summary: Export opaque node-held rows for caller (not full Art. 20)
+      tags: [dsar]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Opaque export JSON
+        "401":
+          description: Capability auth failed
+  /federation/v1/handshake:
+    post:
+      operationId: federationHandshake
+      summary: Peer handshake (allow-list + signed challenge)
+      tags: [federation]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Accepted
+        "403":
+          description: Unknown/unauthorized peer
+  /federation/v1/message/relay:
+    post:
+      operationId: federationRelay
+      summary: Relay sealed blob to enrolled peer
+      tags: [federation]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Relayed
+        "403":
+          description: Peer auth failed
+  /federation/v1/user/lookup:
+    get:
+      operationId: federationLookup
+      summary: Home-server lookup for enrolled peers only
+      tags: [federation]
+      security:
+        - CapabilityAuth: []
+      responses:
+        "200":
+          description: Lookup result
+        "404":
+          description: Unknown (no home squat)
+components:
+  securitySchemes:
+    CapabilityAuth:
+      type: apiKey
+      in: header
+      name: X-Sovereign-Signature
+      description: |
+        Requires the full capability header set (TASK-078):
+        X-Sovereign-Capability-Id, X-Sovereign-Timestamp, X-Sovereign-Nonce,
+        X-Sovereign-Signature.
+  parameters:
+    swarm_id:
+      name: swarm_id
+      in: path
+      required: true
+      schema:
+        type: string
+    message_id:
+      name: message_id
+      in: path
+      required: true
+      schema:
+        type: string
+    sovereign_id:
+      name: sovereign_id
+      in: path
+      required: true
+      schema:
+        type: string
+    vault_id:
+      name: vault_id
+      in: path
+      required: true
+      schema:
+        type: string
+tags:
+  - name: health
+  - name: messages
+  - name: prekeys
+  - name: swarm
+  - name: recovery
+  - name: push
+  - name: dsar
+  - name: federation

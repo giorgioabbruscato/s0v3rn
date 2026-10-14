@@ -54,7 +54,7 @@ Months 17-20: Phase 5-6 - Clients + Deployment
 | Sprint 7 / FEAT-044–052 + ADR-002 | **Closed** — all Done; human-owned residuals [#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9) ([`13_SPRINT_7_TASKS.md`](../sprints/13_SPRINT_7_TASKS.md)) |
 | Post-M6 (Sprint 8–10) | Sprint 8–10 **engineering Done** (FEAT-053–065) |
 | Sprint 11 (soft-gap closeout) | **Engineering closed** — FEAT-066/069 Done; FEAT-067/068 Proposed + **waived** soft gaps [#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10) → [`14_SPRINT_11_TASKS.md`](../sprints/14_SPRINT_11_TASKS.md); human waivers parallel — [`human-waiver-closeout-playbook.md`](../beta/human-waiver-closeout-playbook.md) |
-| Sprint 12 (security-audit remediation) | **In progress** — FEAT-078/079 promoted; TASK-078…082 + TASK-104/105 **Done**; remaining P0/P1 → [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
+| Sprint 12 (security-audit remediation) | **Done** — FEAT-078/079 + TASK-086 OpenAPI; see [`15_SECURITY_AUDIT_TASKS.md`](../sprints/15_SECURITY_AUDIT_TASKS.md) |
 
 ## Sprint 7 — Soft gaps + M5/M6 readiness (pointer)
 
@@ -269,5 +269,8 @@ Owners follow [`_config/beta/human-waiver-closeout-playbook.md`](../beta/human-w
 ### Sprint 12 P1 / FEAT-079
 - [x] Closed (TASK-104…110)
 
-1. **Continue autonomous loop:** TASK-086 OpenAPI inventory, or promote FEAT-087 mobile MASVS drafts.
+### Roadmap Task 12.16: OpenAPI inventory → [TASK-086](../tasks/TASK-086-api-inventory-openapi.md) **Done**
+- [x] `server/openapi.yaml` + Axum drift gate; Phase-4 `by-swarm` reconciliation; FEAT-078 **Done**
+
+1. **Continue autonomous loop:** promote FEAT-087 + TASK-087…103 mobile MASVS drafts from `stages/01_spec/output/` into `_config/`.
 2. Humans (parallel, non-blocking): live residuals [#3](https://github.com/giorgioabbruscato/s0v3rn/issues/3)/[#4](https://github.com/giorgioabbruscato/s0v3rn/issues/4)/[#10](https://github.com/giorgioabbruscato/s0v3rn/issues/10); playbook [#5](https://github.com/giorgioabbruscato/s0v3rn/issues/5)/[#7](https://github.com/giorgioabbruscato/s0v3rn/issues/7)/[#8](https://github.com/giorgioabbruscato/s0v3rn/issues/8)/[#9](https://github.com/giorgioabbruscato/s0v3rn/issues/9).

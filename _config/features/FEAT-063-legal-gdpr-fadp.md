@@ -19,6 +19,7 @@ Engineering legal pack is complete and reviewable; counsel sign-off waived via [
 - `_config/legal/retention-deletion-export-claims.md`
 - Existing `_config/gdpr-fadp-ops.md`
 - Privacy ops (TASK-109): `_config/privacy/breach-notification-appendix.md`, `sub-processor-dpa-checklist.md`
+- REST DSAR inventory (TASK-086 / TASK-105): `_config/api-inventory.md` — `GET /user/data` not shipped
 - `scripts/legal_pack_dry_run.sh`
 
 ## Public APIs / UI Surfaces
