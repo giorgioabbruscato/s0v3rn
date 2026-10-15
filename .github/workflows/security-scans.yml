@@ -1,15 +1,19 @@
 # TASK-108 / SC-MED-008 — cargo audit, npm audit, gitleaks.
 # Actions pinned to full commit SHAs (tag comments are documentation only).
 #
-# Private-repo note: if org/repo Actions are disabled, run the same gates via:
-#   ./scripts/security_scans.sh
-# Policy: `_config/security-scans.md`
+# CI PAUSED (human request): push/PR triggers removed until explicitly re-enabled.
+# Re-enable by restoring:
+#   on:
+#     pull_request:
+#     push:
+#       branches: [main, master]
+#     workflow_dispatch:
+# Or: gh workflow enable security-scans (if previously disabled via gh).
+# Local gates: ./scripts/security_scans.sh — Policy: `_config/security-scans.md`
+# See also: .github/CI-PAUSED.md
 name: security-scans
 
 on:
-  pull_request:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 
 concurrency:

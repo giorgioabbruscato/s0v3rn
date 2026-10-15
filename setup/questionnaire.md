@@ -1,4 +1,5 @@
 # Session questionnaire
+- **CI:** paused — no auto push/PR Actions until human re-enables (see `.github/CI-PAUSED.md`)
 - **Last finished:** TASK-103 **Done** — Phase 5 checklist aligned; FEAT-087 **Done** (Sprint 13 closed)
 - **Sprint 12:** FEAT-078/079 **Done**; **Sprint 13:** FEAT-087 **Done** (TASK-087…103)
 - **Sprint 7–11:** Engineering Done / soft gaps waived; human-only residuals unchanged
